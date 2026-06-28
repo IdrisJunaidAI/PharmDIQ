@@ -1,0 +1,142 @@
+# Development Log
+
+## Project
+
+PharmDIQ
+
+## Current Version
+
+0.1.0
+
+## Current Branch
+
+feature/phase-2-microsoft-graph
+
+## Current Phase
+
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.2 is pending and must not begin until this development log is updated and the user explicitly approves continuation.
+
+## Journal Maintenance Rule
+
+After every future completed subfeature, update this document before stopping for user review. The phase completion report must reference the latest entry in this log.
+
+## Completed Subfeatures
+
+### Subfeature 2.1 Microsoft OAuth Setup
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** 2.1 Microsoft OAuth Setup
+
+**Objective:** Configure the Microsoft OAuth foundation required for future Outlook email and calendar ingestion while enforcing read-only Microsoft Graph scopes and preventing token exposure.
+
+**Files Added:**
+
+- `.env.example`
+- `docs/API_KEYS_SETUP.md`
+- `docs/API_KEY_SETUP.md`
+- `docs/MICROSOFT_GRAPH_SETUP.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `src/app/api/auth/microsoft/callback/route.ts`
+- `src/app/api/auth/microsoft/login/route.ts`
+- `src/app/api/integrations/microsoft/status/route.ts`
+- `src/lib/__tests__/microsoft-oauth.test.ts`
+- `src/lib/integrations/microsoft-graph.ts`
+- `src/lib/integrations/microsoft-status.ts`
+- `src/lib/integrations/microsoft-token-store.ts`
+
+**Files Modified:**
+
+- `README.md`
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm build`
+- Latest post-tooling validation also includes `pnpm lint`.
+
+**Validation Results:**
+
+- Microsoft OAuth route and helper tests are included in the passing test suite.
+- Latest validation passed with `3` test files and `10` tests.
+- Production build passed.
+- Linting passed after Development Tooling - ESLint Configuration was completed.
+
+**Git Commit Hash:** `72beecc`
+
+**Git Commit Message:** `feat: add Microsoft Graph OAuth setup`
+
+**Known Limitations:**
+
+- Microsoft tokens are not persisted.
+- Encrypted refresh token storage is still a placeholder.
+- Outlook email and calendar ingestion are not implemented yet.
+- OAuth credentials must be configured before live tenant testing.
+
+**Outstanding Tasks:**
+
+- Add encrypted token persistence.
+- Add live Microsoft Graph email ingestion.
+- Add source record storage for Outlook messages.
+- Add integration tests using mocked Microsoft Graph responses.
+- Add UAT checklist for Microsoft tenant connection.
+
+**Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion
+
+### Development Tooling - ESLint Configuration
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Development Tooling / Phase 2 Quality Gate
+
+**Subfeature:** ESLint Configuration
+
+**Objective:** Add a production-appropriate linting setup for PharmDIQ using the current Next.js and TypeScript ESLint configuration, then include linting in the standard validation sequence before Subfeature 2.2.
+
+**Files Added:**
+
+- `eslint.config.mjs`
+- `package.json`
+- `pnpm-lock.yaml`
+- `pnpm-workspace.yaml`
+
+**Files Modified:**
+
+- `README.md`
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `3` test files and `10` tests.
+- Production build passed.
+
+**Git Commit Hash:** `cc3b9c9`
+
+**Git Commit Message:** `chore: add ESLint configuration and lint script`
+
+**Known Limitations:**
+
+- ESLint is pinned to `9.39.4` because `eslint@latest` resolved to ESLint 10, which was incompatible with the current Next React plugin stack.
+- Linting is configured for the application codebase but does not replace security, integration, or end to end testing.
+
+**Outstanding Tasks:**
+
+- Keep linting in the required validation sequence for every future subfeature.
+- Reassess ESLint 10 compatibility after the Next.js ESLint plugin stack supports it.
+
+**Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion
