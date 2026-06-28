@@ -1,0 +1,304 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FOUNDER
+  EXECUTIVE_ASSISTANT
+  OPERATIONS_LEAD
+  COMPLIANCE_LEAD
+  ADMIN
+  VIEWER
+}
+
+enum IntegrationProvider {
+  MICROSOFT_GRAPH
+  MICROSOFT_TEAMS
+  ZOOM
+  TWILIO
+  MANUAL
+  DOCUMENT_UPLOAD
+}
+
+enum IntegrationStatus {
+  NOT_CONNECTED
+  CONNECTED
+  NEEDS_REAUTH
+  DISABLED
+  ERROR
+}
+
+enum TaskSource {
+  OUTLOOK_EMAIL
+  OUTLOOK_CALENDAR
+  MICROSOFT_TEAMS
+  ZOOM
+  SMS
+  CALL_LOG
+  MANUAL
+  MEETING_TRANSCRIPT
+  MEETING_NOTES
+  UPLOADED_DOCUMENT
+  DASHBOARD
+}
+
+enum TaskPriority {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum TaskStatus {
+  NEW
+  IN_PROGRESS
+  WAITING_ON_FOUNDER
+  WAITING_ON_STAFF
+  WAITING_ON_VENDOR
+  WAITING_ON_INVESTOR
+  WAITING_ON_CLIENT
+  SCHEDULED
+  OVERDUE
+  COMPLETED
+  DEFERRED
+  BLOCKED
+  ESCALATED
+  ARCHIVED
+}
+
+enum RiskLevel {
+  NONE
+  LOW
+  MODERATE
+  HIGH
+  SEVERE
+}
+
+enum BusinessImpact {
+  INFORMATIONAL
+  TEAM_PRODUCTIVITY
+  CUSTOMER_RELATIONSHIP
+  COMPLIANCE_EXPOSURE
+  FINANCIAL_EXPOSURE
+  STRATEGIC_OUTCOME
+  OPERATIONAL_CONTINUITY
+}
+
+enum ComplianceSensitivity {
+  NONE
+  LOW
+  QUALITY
+  REGULATORY
+  AUDIT
+  PATIENT_SAFETY
+  DATA_INTEGRITY
+  VENDOR_QUALIFICATION
+  CONTROLLED_DOCUMENT
+  CAPA
+  COMPLAINT
+  INSPECTION_READINESS
+}
+
+enum ApprovalStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SENT
+  CANCELLED
+}
+
+enum ExternalActionType {
+  EMAIL_REPLY
+  SMS_REPLY
+  CALENDAR_UPDATE
+  MEETING_RESPONSE
+  REMINDER
+  DELEGATION_MESSAGE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      UserRole @default(VIEWER)
+  timezone  String   @default("America/Chicago")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reportsPrepared Report[]  @relation("ReportPreparedBy")
+  approvals        Approval[] @relation("ApprovalRequestedBy")
+  auditLogs        AuditLog[]
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  businessUnit String?
+  domain      String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tasks        Task[]
+  integrations Integration[]
+}
+
+model Integration {
+  id                  String              @id @default(cuid())
+  provider            IntegrationProvider
+  status              IntegrationStatus   @default(NOT_CONNECTED)
+  displayName         String
+  companyId           String?
+  company             Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  scopes              String[]
+  tokenEncryptedBytes String?
+  refreshEncryptedBytes String?
+  expiresAt           DateTime?
+  lastSyncedAt        DateTime?
+  config              Json?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  sourceRecords SourceRecord[]
+
+  @@index([provider, status])
+}
+
+model Task {
+  id                    String                @id @default(cuid())
+  taskCode              String                @unique
+  title                 String
+  companyId             String?
+  company               Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  companyName           String
+  source                TaskSource
+  sourceReference       String?
+  sourceRecordId        String?
+  sourceRecord          SourceRecord?          @relation(fields: [sourceRecordId], references: [id], onDelete: SetNull)
+  ownerName             String?
+  requestor             String?
+  stakeholders          Json                  @default("[]")
+  priority              TaskPriority          @default(MEDIUM)
+  dueDate               DateTime?
+  status                TaskStatus            @default(NEW)
+  context               String                @db.Text
+  nextAction            String                @db.Text
+  dependencies          Json                  @default("[]")
+  riskLevel             RiskLevel             @default(LOW)
+  businessImpact        BusinessImpact        @default(TEAM_PRODUCTIVITY)
+  complianceSensitivity ComplianceSensitivity @default(NONE)
+  recommendedAction     String                @db.Text
+  lastUpdatedAt         DateTime              @updatedAt
+  createdAt             DateTime              @default(now())
+  completedAt           DateTime?
+  archivedAt            DateTime?
+
+  updates       TaskUpdate[]
+  auditLogs     AuditLog[]
+  approvals     Approval[]
+  notifications NotificationHistory[]
+
+  @@index([status, priority])
+  @@index([dueDate])
+  @@index([companyName])
+  @@index([source, sourceReference])
+}
+
+model TaskUpdate {
+  id           String   @id @default(cuid())
+  taskId       String
+  task         Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  previousData Json?
+  newData      Json
+  note         String?  @db.Text
+  createdBy    String?
+  createdAt    DateTime @default(now())
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  reportDate   DateTime
+  preparedFor  String
+  generatedAt  DateTime @default(now())
+  timezone     String
+  summary      String   @db.Text
+  sections     Json
+  preparedById String?
+  preparedBy   User?    @relation("ReportPreparedBy", fields: [preparedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([reportDate])
+}
+
+model Approval {
+  id             String             @id @default(cuid())
+  taskId         String?
+  task           Task?              @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  actionType     ExternalActionType
+  status         ApprovalStatus     @default(DRAFT)
+  draftPayload   Json
+  riskNote       String?            @db.Text
+  requestedById  String?
+  requestedBy    User?              @relation("ApprovalRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
+  approvedByName String?
+  approvedAt     DateTime?
+  sentAt         DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([status, actionType])
+}
+
+model SourceRecord {
+  id             String               @id @default(cuid())
+  integrationId  String?
+  integration    Integration?          @relation(fields: [integrationId], references: [id], onDelete: SetNull)
+  source         TaskSource
+  externalId     String
+  sourceCreatedAt DateTime?
+  sourceUpdatedAt DateTime?
+  rawPayload      Json
+  normalizedText  String               @db.Text
+  hash            String               @unique
+  createdAt       DateTime             @default(now())
+
+  tasks Task[]
+
+  @@index([source, externalId])
+}
+
+model NotificationHistory {
+  id         String   @id @default(cuid())
+  taskId     String?
+  task       Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  channel    String
+  recipient  String
+  payload    Json
+  wasSent    Boolean  @default(false)
+  approvalId String?
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorLabel String
+  action     String
+  entityType String
+  entityId   String?
+  taskId     String?
+  task       Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
