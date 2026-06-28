@@ -66,6 +66,7 @@ The UI can render without a database by using demo data, but persistent task sto
 
 ```bash
 pnpm typecheck
+pnpm lint
 pnpm test
 pnpm build
 ```
