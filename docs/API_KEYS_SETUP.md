@@ -48,3 +48,7 @@ PharmDIQ must not send email, modify calendar events, delete messages, or mark m
 Never commit `.env.local`, access tokens, refresh tokens, client secrets, tenant secrets, or OAuth authorization codes.
 
 Subfeature 2.1 stores no Microsoft tokens. Encrypted token persistence must be implemented before live ingestion.
+
+## Local Development
+
+The app renders with demo data when `DATABASE_URL` is not configured. Persistent task storage and Microsoft token persistence require a real PostgreSQL connection.

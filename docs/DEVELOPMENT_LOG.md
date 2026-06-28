@@ -140,3 +140,59 @@ After every future completed subfeature, update this document before stopping fo
 - Reassess ESLint 10 compatibility after the Next.js ESLint plugin stack supports it.
 
 **Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion
+
+### Pre-2.2 Cleanup and Microsoft Token Persistence Planning
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** Pre-2.2 Cleanup and Token Persistence Planning
+
+**Objective:** Consolidate duplicate API key documentation and define the Microsoft token storage strategy required before any live Outlook email ingestion is implemented.
+
+**Files Added:**
+
+- `docs/MICROSOFT_TOKEN_STORAGE_STRATEGY.md`
+
+**Files Modified:**
+
+- `docs/API_KEYS_SETUP.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Files Removed:**
+
+- `docs/API_KEY_SETUP.md`
+
+**Tests Performed:**
+
+- Documentation review.
+- Repository reference check for duplicate API key document links.
+
+**Validation Results:**
+
+- `README.md` already points to `docs/API_KEYS_SETUP.md`.
+- The redundant singular API key setup document was removed after its local-development note was merged into `docs/API_KEYS_SETUP.md`.
+- Microsoft token persistence requirements are documented before live Outlook email ingestion.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Token persistence is planned but not implemented.
+- No database migration has been created for token metadata.
+- No live Outlook email ingestion has been implemented.
+- No calendar ingestion has been implemented.
+
+**Outstanding Tasks:**
+
+- Implement encrypted token persistence before live Outlook email ingestion.
+- Add database fields or a dedicated token table for token metadata.
+- Add token refresh, revocation, and audit logging services.
+- Add mocked Microsoft Graph email ingestion tests before live credentials are used.
+
+**Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion, scoped safely only after token persistence strategy is approved.
