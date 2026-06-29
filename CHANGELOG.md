@@ -24,11 +24,43 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Source Record Persistence.
+- Awaiting review of Project Constitution and Engineering Standards.
 
 ### Next Milestone
 
-- v0.8.0: AI Task Candidate Extraction after approval.
+- v0.8.0: AI Gateway and AI Task Candidate Extraction after approval.
+
+## [0.7.1] - 2026-06-29
+
+### Added
+
+- Root governance reference in `README.md`.
+- `docs/PROJECT_CONSTITUTION.md` as the authoritative engineering governance document.
+
+### Changed
+
+- Clarified PharmDIQ's long-term architecture, documentation, testing, release, Git, migration, and Definition of Done standards.
+- Updated the development journal to reference the constitution alongside the official release history.
+
+### Security
+
+- Codified least privilege, server-side secrets, encrypted credentials, auditability, zero-trust domain boundaries, immutable source records, and read-only integration defaults.
+- Codified provider-agnostic AI rules, including advisory output, explainability, structured validation, and secret-safety requirements.
+
+### Validation
+
+- Passed `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Documentation and governance only.
+- No business logic changed.
+- Not deployed.
+
+### Next Milestone
+
+- v0.8.0: AI Gateway and AI Task Candidate Extraction after approval.
 
 ## [0.7.0] - 2026-06-29
 

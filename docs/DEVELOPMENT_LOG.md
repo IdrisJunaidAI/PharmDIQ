@@ -14,13 +14,15 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.5 Source Record Persistence is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.5.1 Project Constitution and Engineering Standards is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
 After every future completed subfeature, update this document before stopping for user review. The phase completion report must reference the latest entry in this log.
 
 `CHANGELOG.md` is the official release history. This development log remains the detailed engineering journal for subfeatures, validation gates, limitations, and next-step readiness.
+
+`docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
 
@@ -683,3 +685,57 @@ After every future completed subfeature, update this document before stopping fo
 - Add production authentication and RBAC before exposing source persistence workflows beyond local development.
 
 **Next Planned Subfeature:** Subfeature 2.6 AI Task Candidate Extraction may proceed only after user review and explicit approval.
+
+### Subfeature 2.5.1 Project Constitution and Engineering Standards
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Governance
+
+**Subfeature:** 2.5.1 Project Constitution and Engineering Standards
+
+**Objective:** Create the authoritative governance document for PharmDIQ covering product scope, architecture principles, domain-driven design, coding standards, documentation standards, security, AI principles, testing, versioning, Git workflow, Definition of Done, release process, technical debt, migrations, backward compatibility, and future architecture expectations.
+
+**Files Added:**
+
+- `docs/PROJECT_CONSTITUTION.md`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `9` test files and `55` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- This is a documentation and governance subfeature only.
+- No application functionality, business logic, source record behavior, AI workflow, deployment behavior, or production infrastructure was changed.
+- Future subfeatures must apply the constitution through implementation, review, and validation.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.5.1 before any Subfeature 2.6 work begins.
+- Use `docs/PROJECT_CONSTITUTION.md` as the governing standard for future subfeatures.
+- Implement AI Gateway and AI Task Candidate Extraction only after explicit approval.
+
+**Next Planned Subfeature:** Subfeature 2.6 AI Gateway and AI Task Candidate Extraction may proceed only after user review and explicit approval.

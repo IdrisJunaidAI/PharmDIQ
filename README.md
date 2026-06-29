@@ -99,6 +99,8 @@ Normalized Outlook email previews can be persisted through the source-record dom
 
 PharmDIQ follows a gated SDLC. Each phase must stop after completion for review, testing, security validation, documentation updates, bug fixes, and User Acceptance Testing readiness. Deployment is never automatic and requires an explicit user approval after a deployment readiness report.
 
+The authoritative engineering governance baseline is maintained in the [Project Constitution](docs/PROJECT_CONSTITUTION.md).
+
 ## Security Posture
 
 PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, and source record persistence: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, and duplicate detection. AI extraction remains blocked until review and approval.
@@ -106,6 +108,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 ## Project Documentation
 
 - [Changelog](CHANGELOG.md)
+- [Project Constitution](docs/PROJECT_CONSTITUTION.md)
 - [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [SDLC Governance](docs/SDLC_GOVERNANCE.md)
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
@@ -129,7 +132,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.5 Source Record Persistence. Next controlled subfeature: 2.6 AI Task Candidate Extraction.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.5.1 Project Constitution and Engineering Standards. Next controlled subfeature: 2.6 AI Gateway and AI Task Candidate Extraction.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.
