@@ -1,4 +1,14 @@
-import { Activity, Database, KeyRound, LockKeyhole, ServerCog, ShieldCheck, TimerReset } from "lucide-react";
+import {
+  Activity,
+  Database,
+  KeyRound,
+  LockKeyhole,
+  RefreshCw,
+  Repeat2,
+  ServerCog,
+  ShieldCheck,
+  TimerReset
+} from "lucide-react";
 import { getHealthSnapshot, type ConfigurationStatus, type HealthComponent } from "@/lib/health";
 
 export const dynamic = "force-dynamic";
@@ -7,14 +17,16 @@ const statusLabels: Record<ConfigurationStatus, string> = {
   configured: "Configured",
   missing: "Missing",
   placeholder: "Placeholder",
-  weak: "Weak"
+  healthy: "Healthy",
+  unavailable: "Unavailable"
 };
 
 const statusClassNames: Record<ConfigurationStatus, string> = {
   configured: "badge status-completed",
   missing: "badge status-overdue",
   placeholder: "badge status-scheduled",
-  weak: "badge status-overdue"
+  healthy: "badge status-completed",
+  unavailable: "badge status-overdue"
 };
 
 const componentIcons = {
@@ -24,6 +36,10 @@ const componentIcons = {
   credentialStorage: KeyRound,
   encryption: LockKeyhole,
   tokenRepository: KeyRound,
+  microsoftGraphClient: ShieldCheck,
+  retryPolicy: Repeat2,
+  paginationHelper: ServerCog,
+  tokenRefresh: RefreshCw,
   scheduler: TimerReset
 };
 
@@ -85,6 +101,10 @@ export default function AdminHealthPage() {
         <HealthCard title="Credential Storage" component={health.credentialStorage} icon="credentialStorage" />
         <HealthCard title="Encryption" component={health.encryption} icon="encryption" />
         <HealthCard title="Token Repository" component={health.tokenRepository} icon="tokenRepository" />
+        <HealthCard title="Microsoft Graph Client" component={health.microsoftGraphClient} icon="microsoftGraphClient" />
+        <HealthCard title="Retry Policy" component={health.retryPolicy} icon="retryPolicy" />
+        <HealthCard title="Pagination Helper" component={health.paginationHelper} icon="paginationHelper" />
+        <HealthCard title="Token Refresh" component={health.tokenRefresh} icon="tokenRefresh" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

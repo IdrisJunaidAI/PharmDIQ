@@ -33,6 +33,10 @@ describe("getHealthSnapshot", () => {
     expect(health.credentialStorage.status).toBe("configured");
     expect(health.encryption.status).toBe("configured");
     expect(health.tokenRepository.status).toBe("configured");
+    expect(health.microsoftGraphClient.status).toBe("configured");
+    expect(health.retryPolicy.status).toBe("configured");
+    expect(health.paginationHelper.status).toBe("configured");
+    expect(health.tokenRefresh.status).toBe("placeholder");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -57,10 +61,14 @@ describe("getHealthSnapshot", () => {
     expect(health.credentialStorage.status).toBe("missing");
     expect(health.encryption.status).toBe("missing");
     expect(health.tokenRepository.status).toBe("placeholder");
+    expect(health.microsoftGraphClient.status).toBe("configured");
+    expect(health.retryPolicy.status).toBe("configured");
+    expect(health.paginationHelper.status).toBe("configured");
+    expect(health.tokenRefresh.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
   });
 
-  it("reports weak encryption keys safely", () => {
+  it("reports weak encryption keys as placeholder safely", () => {
     const health = getHealthSnapshot(
       {
         NODE_ENV: "test",
@@ -69,7 +77,7 @@ describe("getHealthSnapshot", () => {
       new Date("2026-06-28T12:00:00.000Z")
     );
 
-    expect(health.encryption.status).toBe("weak");
+    expect(health.encryption.status).toBe("placeholder");
     expect(JSON.stringify(health)).not.toContain("replace_with_base64_32_byte_key");
   });
 });
@@ -93,6 +101,10 @@ describe("GET /api/health", () => {
         credentialStorage: expect.objectContaining({ status: expect.any(String) }),
         encryption: expect.objectContaining({ status: expect.any(String) }),
         tokenRepository: expect.objectContaining({ status: expect.any(String) }),
+        microsoftGraphClient: expect.objectContaining({ status: expect.any(String) }),
+        retryPolicy: expect.objectContaining({ status: expect.any(String) }),
+        paginationHelper: expect.objectContaining({ status: expect.any(String) }),
+        tokenRefresh: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

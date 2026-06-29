@@ -8,15 +8,16 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 
 1. Microsoft OAuth setup.
 2. Enterprise identity and credential management layer.
-3. Outlook email ingestion.
-4. Outlook calendar ingestion.
-5. Source records database model.
-6. Task candidate extraction.
-7. Task deduplication against task register.
-8. Audit logging.
-9. Integration UI updates.
-10. Testing and validation.
-11. Documentation cleanup and Phase 2 completion report.
+3. Microsoft Graph Client SDK.
+4. Outlook email retrieval.
+5. Outlook calendar ingestion.
+6. Source records database model.
+7. Task candidate extraction.
+8. Task deduplication against task register.
+9. Audit logging.
+10. Integration UI updates.
+11. Testing and validation.
+12. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -78,6 +79,26 @@ Implemented scope:
 - ADR documentation for architecture, authentication, token storage, and integration strategy.
 
 Subfeature 2.2 does not implement Outlook email ingestion, calendar ingestion, Microsoft Graph email retrieval, Teams, Zoom, SMS, or deployment.
+
+## Subfeature 2.3: Microsoft Graph Client SDK
+
+Implemented scope:
+
+- Reusable Microsoft Graph transport client.
+- Fixed Microsoft Graph v1.0 base URL.
+- Relative-path-only request abstraction.
+- Credential lookup through the provider-agnostic credential repository.
+- Token expiration detection with a refresh placeholder boundary.
+- Credential state machine integration for pending refresh handling.
+- Structured typed errors with provider name, status code, correlation ID, and retryable flag.
+- Safe logging hooks that do not include tokens or authorization headers.
+- Request timeout handling.
+- Retry policy for throttling and transient Microsoft Graph errors.
+- `Retry-After` support.
+- Pagination helper for `@odata.nextLink` with Microsoft Graph domain validation.
+- Health diagnostics for Graph client, retry policy, pagination helper, and token refresh placeholder readiness.
+
+Subfeature 2.3 does not implement Outlook email retrieval, calendar ingestion, Teams ingestion, source record persistence, AI task extraction, or deployment.
 
 ## Security Rules
 

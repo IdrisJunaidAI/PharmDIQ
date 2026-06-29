@@ -24,11 +24,45 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of the Phase 2 credential infrastructure work.
+- Awaiting review of the Microsoft Graph Client SDK work.
 
 ### Next Milestone
 
-- v0.5.0: Microsoft Graph Client SDK and credential persistence wiring, subject to SDLC approval.
+- v0.6.0: Outlook Email Retrieval after approval.
+
+## [0.5.0] - 2026-06-29
+
+### Added
+
+- Microsoft Graph Client SDK transport layer.
+- Safe request abstraction with fixed Microsoft Graph base URL.
+- Retry, throttling, timeout, and pagination helpers.
+- Typed Microsoft Graph errors with correlation IDs.
+
+### Changed
+
+- Extended health diagnostics with Graph client, retry policy, pagination helper, and token refresh placeholder status.
+
+### Security
+
+- Enforced relative Graph paths and rejected external or unsafe URLs.
+- Kept tokens out of SDK responses, logs, and typed errors.
+- Preserved refresh as a credential-state-machine placeholder.
+
+### Validation
+
+- Added SDK tests for safe paths, retry behavior, throttling, pagination, expired tokens, and secret-free errors.
+- Passed `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Outlook email retrieval not implemented.
+- Not deployed.
+
+### Next Milestone
+
+- v0.6.0: Outlook Email Retrieval after approval.
 
 ## [0.4.0] - 2026-06-29
 

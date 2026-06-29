@@ -10,6 +10,8 @@ PharmDIQ uses a provider-agnostic credential repository and provider-specific co
 
 The credential repository supports save, load, update, rotate, revoke, delete, list, secure retrieval, expiration detection, refresh placeholders, revocation placeholders, and status management.
 
+Subfeature 2.3 adds a Microsoft Graph Client SDK transport layer. Microsoft 365 services must call this SDK instead of constructing Microsoft Graph requests directly. The SDK fixes the base URL to Microsoft Graph, accepts only safe relative paths, retrieves tokens through the credential repository, exposes typed safe errors, supports retry and throttling rules, and provides a pagination helper for `@odata.nextLink`.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.
@@ -22,10 +24,11 @@ The credential repository supports save, load, update, rotate, revoke, delete, l
 - Provider integrations can be tested with mocked credentials before live access.
 - Repository abstractions make persistent and local-development behavior easier to separate.
 - Integration readiness can be reported through health checks without exposing secrets.
+- Future Microsoft 365 integrations share one request, retry, throttling, error, and pagination boundary.
 
 ## Future Considerations
 
-- Add provider-specific rate limit and retry policies.
+- Add provider-specific rate limit and retry policies beyond the Microsoft Graph SDK defaults.
 - Add connector-level source record normalization.
 - Add per-provider consent and scope governance.
 - Add integration-level operational dashboards.

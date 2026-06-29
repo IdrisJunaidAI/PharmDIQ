@@ -52,7 +52,7 @@ Subfeature 2.1 stores no Microsoft tokens. Encrypted token persistence must be i
 
 ## Credential Encryption Policy
 
-`MICROSOFT_TOKEN_ENCRYPTION_KEY` is required before Microsoft tokens can be persisted. The key must provide at least 32 bytes of key material and must not be a placeholder, short value, repeated string, or common weak secret. Health checks report only `Configured`, `Missing`, or `Weak`.
+`MICROSOFT_TOKEN_ENCRYPTION_KEY` is required before Microsoft tokens can be persisted. The key must provide at least 32 bytes of key material and must not be a placeholder, short value, repeated string, or common weak secret. Health checks report only safe configured, missing, placeholder, healthy, or unavailable status values.
 
 ## Local Development
 

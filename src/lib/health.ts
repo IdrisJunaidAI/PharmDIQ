@@ -1,8 +1,9 @@
 import packageJson from "../../package.json";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
+import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 
-export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "weak";
+export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "healthy" | "unavailable";
 export type OverallHealthStatus = "healthy" | "degraded";
 
 export interface HealthComponent {
@@ -22,6 +23,10 @@ export interface HealthSnapshot {
   credentialStorage: HealthComponent;
   encryption: HealthComponent;
   tokenRepository: HealthComponent;
+  microsoftGraphClient: HealthComponent;
+  retryPolicy: HealthComponent;
+  paginationHelper: HealthComponent;
+  tokenRefresh: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -88,7 +93,7 @@ function summarizeEncryption(env: Record<string, string | undefined>): HealthCom
   }
 
   if (validation.status === "weak") {
-    return component("weak", "Microsoft token encryption key is weak or uses a placeholder.");
+    return component("placeholder", "Microsoft token encryption key is weak or uses a placeholder.");
   }
 
   return component("missing", "Microsoft token encryption key is missing.");
@@ -117,6 +122,7 @@ export function getHealthSnapshot(
   const credentialStorage = summarizeCredentialStorage(env);
   const encryption = summarizeEncryption(env);
   const tokenRepository = summarizeTokenRepository(env);
+  const graphClientHealth = getMicrosoftGraphClientHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -124,7 +130,19 @@ export function getHealthSnapshot(
     branch: getConfigurationStatus(env.VERCEL_GIT_COMMIT_REF ?? env.GIT_BRANCH)
   };
 
-  const statuses = [microsoftGraph, database, openAI, credentialStorage, encryption, tokenRepository, scheduler];
+  const statuses = [
+    microsoftGraph,
+    database,
+    openAI,
+    credentialStorage,
+    encryption,
+    tokenRepository,
+    graphClientHealth.graphClient,
+    graphClientHealth.retryPolicy,
+    graphClientHealth.paginationHelper,
+    graphClientHealth.tokenRefresh,
+    scheduler
+  ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
     ? "healthy"
     : "degraded";
@@ -141,6 +159,10 @@ export function getHealthSnapshot(
     credentialStorage,
     encryption,
     tokenRepository,
+    microsoftGraphClient: graphClientHealth.graphClient,
+    retryPolicy: graphClientHealth.retryPolicy,
+    paginationHelper: graphClientHealth.paginationHelper,
+    tokenRefresh: graphClientHealth.tokenRefresh,
     scheduler,
     buildMetadata,
     overallHealth

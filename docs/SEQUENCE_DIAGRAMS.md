@@ -29,12 +29,37 @@ sequenceDiagram
     Callback->>Repository: Save encrypted credential metadata
     Repository->>Audit: Record credential saved
     Dashboard->>Health: Request safe readiness status
-    Health-->>Dashboard: Configured, Missing, Weak, or Placeholder only
+    Health-->>Dashboard: Configured, Missing, Placeholder, Healthy, or Unavailable only
 ```
 
-## B. Future Outlook Email Ingestion Flow
+## B. Microsoft Graph Client SDK Request Boundary
 
-This is future planned architecture. It is not implemented in Subfeature 2.2 or Subfeature 2.2.1.
+Subfeature 2.3 implements this reusable transport boundary only. It does not retrieve Outlook email, calendar events, Teams data, OneDrive files, SharePoint content, Planner tasks, or source records.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Service as Future Microsoft 365 Service
+    participant Client as Microsoft Graph Client SDK
+    participant Repository as Credential Repository
+    participant State as Credential State Machine
+    participant Graph as Microsoft Graph API
+    participant Logger as Safe Logger
+
+    Service->>Client: request(userId, accountId, method, relative path, correlationId)
+    Client->>Repository: Locate encrypted Microsoft Graph credential
+    Repository-->>Client: Safe metadata and server-side decrypted token
+    Client->>State: Check expiry and refresh boundary
+    State-->>Client: Active or Pending Refresh placeholder
+    Client->>Graph: HTTPS request with bearer token
+    Graph-->>Client: Typed response, retryable error, or throttling response
+    Client->>Logger: Safe event without tokens or auth headers
+    Client-->>Service: Typed data or safe typed error
+```
+
+## C. Future Outlook Email Ingestion Flow
+
+This is future planned architecture. It is not implemented in Subfeature 2.2, Subfeature 2.2.1, or Subfeature 2.3.
 
 ```mermaid
 sequenceDiagram

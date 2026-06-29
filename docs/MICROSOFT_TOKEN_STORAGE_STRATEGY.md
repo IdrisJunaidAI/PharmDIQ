@@ -170,7 +170,7 @@ Before any future subfeature uses real Outlook email data, implement:
 - Connect the Microsoft OAuth callback to the credential repository.
 - Sanitized audit logging for connect, refresh, and failure events.
 - Reauth/error status handling.
-- Microsoft Graph client wrapper that never exposes tokens to the browser.
+- Microsoft Graph Client SDK wrapper that never exposes tokens to the browser or logs.
 - Integration tests using mocked Microsoft token and email responses.
 - Manual UAT checklist for connecting a non-production Microsoft account.
 

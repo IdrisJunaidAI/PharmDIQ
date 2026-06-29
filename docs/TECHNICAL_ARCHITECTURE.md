@@ -9,7 +9,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Domain layer: Typed services for task validation, deduplication, priority scoring, report generation, approval gates, and integration boundaries.
 - Data layer: Prisma ORM with PostgreSQL.
 - AI layer: Structured task extraction service that validates JSON output before saving.
-- Integration layer: Microsoft Graph, Zoom, and Twilio scaffolds.
+- Integration layer: Microsoft Graph Client SDK plus Zoom and Twilio scaffolds.
 
 ## Frontend Views
 
@@ -26,6 +26,7 @@ PharmDIQ uses a modular Next.js architecture:
 
 - Authentication placeholder.
 - Integration connector layer.
+- Microsoft Graph transport client with credential repository lookup, safe relative paths, retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
 - Task ingestion service.
 - Task extraction engine.
 - Task deduplication engine.

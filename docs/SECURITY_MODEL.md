@@ -28,13 +28,29 @@ Subfeature 2.2 adds a reusable credential management layer:
 - Authentication tag validation during decryption.
 - Versioned encrypted payload format for future rotation.
 - Provider-agnostic credential repository interfaces.
-- Credential lifecycle statuses: Active, Pending Refresh, Expired, Revoked, and Invalid.
+- Credential lifecycle statuses: Active, Pending Refresh, Refreshing, Expired, Revoked, and Invalid.
 - Credential state machine with typed rejection for invalid transitions.
 - Audit placeholders for credential saved, updated, refreshed, revoked, deleted, and rotated events.
 
 PharmDIQ must never expose access tokens, refresh tokens, encryption keys, IVs, authentication tags, OAuth authorization codes, or provider secrets through browser storage, logs, health endpoints, dashboard pages, or public API responses.
 
 Credential state transition audit events include user ID, provider, credential ID, correlation ID, action, result, source status, target status, and timestamp. They must never include credential secrets.
+
+## Microsoft Graph Client SDK
+
+Subfeature 2.3 adds a reusable Microsoft Graph Client SDK for future Microsoft 365 integrations. The SDK is a transport boundary only and does not implement Outlook email retrieval, calendar ingestion, Teams ingestion, source record persistence, or AI task extraction.
+
+The SDK security rules are:
+
+- Run only from server-side services.
+- Use the credential repository for token lookup.
+- Use the credential state machine for token refresh boundaries.
+- Accept only relative Microsoft Graph paths.
+- Reject full external URLs and unsafe path traversal.
+- Never return access tokens or refresh tokens to callers.
+- Never log authorization headers, bearer tokens, encrypted token payloads, or raw token metadata.
+- Return typed safe errors with provider, correlation ID, retryable flag, and status code where available.
+- Retry only safe retryable requests unless unsafe retry is explicitly configured by a server-side caller.
 
 ## Approval Controls
 
