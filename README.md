@@ -1,11 +1,5 @@
 # PharmDIQ
-README.md
-.env.example
-.gitignore
-docs/ARCHITECTURE.md
-docs/API_KEYS_SETUP.md
-docs/SECURITY_MODEL.md
-docs/PRODUCT_REQUIREMENTS.md
+
 PharmDIQ
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, human approval workflow, integration stubs, and a Phase 1 executive dashboard.
