@@ -1,5 +1,6 @@
 import {
   Activity,
+  BrainCircuit,
   Database,
   KeyRound,
   LockKeyhole,
@@ -17,6 +18,7 @@ const statusLabels: Record<ConfigurationStatus, string> = {
   configured: "Configured",
   missing: "Missing",
   placeholder: "Placeholder",
+  mock: "Mock",
   mocked: "Mocked",
   healthy: "Healthy",
   unavailable: "Unavailable"
@@ -26,6 +28,7 @@ const statusClassNames: Record<ConfigurationStatus, string> = {
   configured: "badge status-completed",
   missing: "badge status-overdue",
   placeholder: "badge status-scheduled",
+  mock: "badge status-scheduled",
   mocked: "badge status-scheduled",
   healthy: "badge status-completed",
   unavailable: "badge status-overdue"
@@ -48,6 +51,10 @@ const componentIcons = {
   sourceRecordRepository: Database,
   sourceRecordPersistence: ServerCog,
   duplicateDetection: Repeat2,
+  aiGateway: BrainCircuit,
+  mockAIProvider: BrainCircuit,
+  providerRegistry: ServerCog,
+  aiConfiguration: KeyRound,
   scheduler: TimerReset
 };
 
@@ -119,6 +126,10 @@ export default function AdminHealthPage() {
         <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
         <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
         <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />
+        <HealthCard title="AI Gateway" component={health.aiGateway} icon="aiGateway" />
+        <HealthCard title="Mock AI Provider" component={health.mockAIProvider} icon="mockAIProvider" />
+        <HealthCard title="Provider Registry" component={health.providerRegistry} icon="providerRegistry" />
+        <HealthCard title="AI Configuration" component={health.aiConfiguration} icon="aiConfiguration" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

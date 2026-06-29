@@ -10,17 +10,20 @@ PharmDIQ uses a layered architecture:
 
 - Presentation layer: Next.js App Router pages and dashboards.
 - API layer: server-side route handlers that expose only safe responses.
-- Domain layer: task intelligence, reports, approval workflows, health checks, and credential lifecycle services.
+- Domain layer: AI Gateway, task intelligence, reports, approval workflows, health checks, and credential lifecycle services.
 - Integration layer: provider-specific OAuth and connector code.
 - Credential layer: provider-agnostic encrypted credential storage and lifecycle management.
 - Data layer: Prisma and PostgreSQL.
 - Audit layer: reusable security event interfaces and future persistent audit sinks.
+- AI layer: provider-agnostic AI Gateway with deterministic mock provider and unavailable live-provider placeholders.
 
 Service boundaries keep provider tokens, encryption keys, source payloads, task intelligence, and dashboard responses separate.
 
-Subfeature 2.4.1 introduces lightweight domain boundaries under `src/domains/`. These directories expose stable index files for credentials, integrations, source records, tasks, reports, approvals, audit, and health without moving existing implementation files. The goal is to make ownership boundaries clear before larger enterprise SaaS features are added.
+Subfeature 2.4.1 introduces lightweight domain boundaries under `src/domains/`. These directories expose stable index files for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health without moving existing implementation files. The goal is to make ownership boundaries clear before larger enterprise SaaS features are added.
 
 Subfeature 2.5 adds source record persistence as the durable bridge between provider integrations and future AI task intelligence. Source records are immutable communication history; duplicate detection happens before insert, and metadata-only updates are allowed for operational annotations.
+
+Subfeature 2.6.1 adds the provider-agnostic AI Gateway as the controlled boundary between PharmDIQ business logic and future AI providers. Only the deterministic mock provider is functional; live providers are placeholders until separately approved.
 
 ## Alternatives Considered
 
@@ -36,11 +39,13 @@ Subfeature 2.5 adds source record persistence as the durable bridge between prov
 - Database migrations are required before persistent credential storage can be used in live ingestion.
 - Future subfeatures have a clearer bounded-context home while existing imports remain stable.
 - Provider payloads can be persisted safely before AI task extraction is introduced.
+- Future AI workflows can depend on one gateway contract instead of provider SDKs.
+- Local and automated validation can exercise AI-shaped behavior without live AI calls or API keys.
 
 ## Future Considerations
 
 - Add RBAC and authentication middleware for admin routes.
 - Move audit placeholders to durable audit logs.
 - Add background jobs for token refresh, revocation checks, and key rotation.
-- Add AI task candidate extraction from persisted source records after review approval.
+- Add Prompt Builder and AI task candidate extraction from persisted source records after review approval.
 - Move implementation files from `src/lib/` into domain-owned folders only through small, reviewed refactors.

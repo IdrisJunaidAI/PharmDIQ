@@ -1,11 +1,19 @@
 import packageJson from "../../package.json";
+import { getAIGatewayHealth } from "@/domains/ai";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email-retrieval";
 import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
 
-export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "mocked" | "healthy" | "unavailable";
+export type ConfigurationStatus =
+  | "configured"
+  | "missing"
+  | "placeholder"
+  | "mock"
+  | "mocked"
+  | "healthy"
+  | "unavailable";
 export type OverallHealthStatus = "healthy" | "degraded";
 
 export interface HealthComponent {
@@ -35,6 +43,10 @@ export interface HealthSnapshot {
   sourceRecordRepository: HealthComponent;
   sourceRecordPersistence: HealthComponent;
   duplicateDetection: HealthComponent;
+  aiGateway: HealthComponent;
+  mockAIProvider: HealthComponent;
+  providerRegistry: HealthComponent;
+  aiConfiguration: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -133,6 +145,7 @@ export function getHealthSnapshot(
   const graphClientHealth = getMicrosoftGraphClientHealth();
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
+  const aiGatewayHealth = getAIGatewayHealth(env);
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -157,6 +170,10 @@ export function getHealthSnapshot(
     sourceRecordHealth.sourceRecordRepository,
     sourceRecordHealth.sourceRecordPersistence,
     sourceRecordHealth.duplicateDetection,
+    aiGatewayHealth.aiGateway,
+    aiGatewayHealth.mockAIProvider,
+    aiGatewayHealth.providerRegistry,
+    aiGatewayHealth.aiConfiguration,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -185,6 +202,10 @@ export function getHealthSnapshot(
     sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
     sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
     duplicateDetection: sourceRecordHealth.duplicateDetection,
+    aiGateway: aiGatewayHealth.aiGateway,
+    mockAIProvider: aiGatewayHealth.mockAIProvider,
+    providerRegistry: aiGatewayHealth.providerRegistry,
+    aiConfiguration: aiGatewayHealth.aiConfiguration,
     scheduler,
     buildMetadata,
     overallHealth

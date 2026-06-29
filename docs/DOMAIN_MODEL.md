@@ -14,6 +14,31 @@ import { OutlookEmailRetrievalService } from "@/domains/integrations";
 
 Existing imports from `src/lib/` remain valid. Large import rewrites should be avoided unless they are part of a dedicated refactor with passing validation.
 
+## AI
+
+Path: `src/domains/ai/`
+
+Purpose:
+
+- Own the provider-agnostic AI Gateway, provider registry, mock provider, live-provider placeholders, AI response contracts, safe errors, and future AI telemetry boundary.
+
+Belongs here:
+
+- AI Gateway interfaces and facade methods.
+- Provider interfaces and provider registry.
+- Deterministic mock provider behavior.
+- AI response and request schemas.
+- AI telemetry event contracts.
+- Live AI provider placeholders until approved implementation.
+
+Does not belong here:
+
+- Task extraction prompts.
+- Task record persistence.
+- Task deduplication.
+- Source record persistence.
+- Provider API keys or secret-bearing payloads.
+
 ## Credentials
 
 Path: `src/domains/credentials/`
@@ -190,6 +215,7 @@ Does not belong here:
 - If existing `src/lib/` code is already stable, re-export it first and move it later in a dedicated refactor.
 - Do not mix provider transport, source persistence, task extraction, and approval behavior in one module.
 - Keep source persistence separate from AI task extraction.
+- Keep the AI Gateway separate from prompt building, task extraction, and task persistence.
 - Keep credential lifecycle logic separate from provider clients.
 - Keep health checks safe and status-only.
 - Update this document when a new bounded context is added or ownership changes.
@@ -199,5 +225,6 @@ Does not belong here:
 1. Keep most existing implementation files in `src/lib/` while Phase 2 continues.
 2. Use `src/domains/*/index.ts` files as stable import boundaries.
 3. Add source record persistence through `src/domains/source-records/` and `src/lib/source-records/`.
-4. Introduce new subfeature code through domain boundaries when the ownership is clear.
-5. Move implementation files only in small, reviewed refactors with passing `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+4. Add AI Gateway behavior through `src/domains/ai/` before any prompt builder or task extraction implementation.
+5. Introduce new subfeature code through domain boundaries when the ownership is clear.
+6. Move implementation files only in small, reviewed refactors with passing `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.

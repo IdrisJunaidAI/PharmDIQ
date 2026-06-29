@@ -11,13 +11,15 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 3. Microsoft Graph Client SDK.
 4. Outlook email retrieval.
 5. Source record persistence.
-6. AI task candidate extraction.
-7. Task deduplication against task register.
-8. Outlook calendar ingestion.
-9. Audit logging.
-10. Integration UI updates.
-11. Testing and validation.
-12. Documentation cleanup and Phase 2 completion report.
+6. AI Gateway.
+7. Prompt Builder.
+8. AI task candidate extraction.
+9. Task deduplication against task register.
+10. Outlook calendar ingestion.
+11. Audit logging.
+12. Integration UI updates.
+13. Testing and validation.
+14. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -128,6 +130,20 @@ Implemented scope:
 
 Subfeature 2.5 does not implement AI task extraction, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, mailbox mutation, or deployment.
 
+## Subfeature 2.6.1: AI Gateway
+
+Implemented scope:
+
+- Provider-agnostic AI Gateway domain under `src/domains/ai/`.
+- Gateway methods for structured output, summaries, and classification.
+- AI Provider interface and provider registry.
+- Deterministic `MockAIProvider` for local development and automated tests.
+- Placeholder provider boundaries for OpenAI, Azure OpenAI, Anthropic, Gemini, and local models.
+- Safe AI Gateway response model and typed errors.
+- Health dashboard fields for AI Gateway, Mock AI Provider, Provider Registry, and AI Configuration.
+
+Subfeature 2.6.1 does not implement Prompt Builder, AI task candidate extraction, Task record creation, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, live AI calls, or deployment.
+
 ## Security Rules
 
 - Do not send emails.
@@ -137,6 +153,7 @@ Subfeature 2.5 does not implement AI task extraction, task deduplication, calend
 - Do not retrieve full email bodies.
 - Persist only immutable source records and metadata annotations.
 - Do not run AI task extraction against email previews until a later approved subfeature.
+- Do not call real AI providers until live AI provider implementation is explicitly approved.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.
 - Persist refresh tokens only after encrypted token storage is implemented.

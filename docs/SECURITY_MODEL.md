@@ -11,6 +11,7 @@
 - Audit logs for sensitive actions.
 - Role based access control.
 - Separate source payloads from normalized task records where practical.
+- Route future AI behavior through provider-agnostic gateway boundaries.
 - Prepare for HIPAA-adjacent and pharma compliance-sensitive workflows.
 
 ## Credential Handling
@@ -79,6 +80,21 @@ Security rules:
 - Never delete source records through application repository behavior.
 - Update only metadata when duplicate detection or operational annotations require it.
 - Keep AI task extraction and task deduplication disabled until later approved subfeatures.
+
+## AI Gateway
+
+Subfeature 2.6.1 adds a provider-agnostic AI Gateway foundation. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval.
+
+Security rules:
+
+- Use deterministic mock mode by default.
+- Do not call real AI providers in this subfeature.
+- Do not require AI provider API keys for local development or automated tests.
+- Keep OpenAI, Azure OpenAI, Anthropic, Gemini, and local model providers as unavailable placeholders until approved.
+- Do not expose prompts, raw provider payloads, API keys, authorization headers, tokens, source record payloads, or mailbox payloads in AI responses, errors, logs, tests, documentation, or health output.
+- Keep AI output advisory, structured, explainable, validated, and provider agnostic.
+- Do not let AI bypass business validation, source record immutability, task review, approval workflows, or domain rules.
+- Do not create Task records, deduplicate tasks, or run task extraction through the AI Gateway until later approved subfeatures.
 
 ## Approval Controls
 

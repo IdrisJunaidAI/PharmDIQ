@@ -24,11 +24,48 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Project Constitution and Engineering Standards.
+- Awaiting review of AI Gateway foundation.
 
 ### Next Milestone
 
-- v0.8.0: AI Gateway and AI Task Candidate Extraction after approval.
+- v0.8.1: Prompt Builder after approval.
+
+## [0.8.0] - 2026-06-29
+
+### Added
+
+- Provider-agnostic AI Gateway domain under `src/domains/ai/`.
+- AI Gateway facade methods for structured output, summaries, and content classification.
+- AI Provider interface, provider registry, deterministic `MockAIProvider`, and live-provider placeholders for OpenAI, Azure OpenAI, Anthropic, Gemini, and local models.
+- Safe AI Gateway response model, typed AI errors, mock AI health statuses, and ADR 0005 for AI Gateway architecture.
+
+### Changed
+
+- Extended health diagnostics and dashboard cards for AI Gateway, Mock AI Provider, Provider Registry, and AI Configuration.
+- Updated architecture, domain, security, sequence, and Phase 2 documentation for the AI access boundary.
+
+### Security
+
+- Mock AI mode does not call external providers and does not require API keys.
+- Live AI providers are unavailable placeholders until separately approved.
+- AI Gateway errors and mock responses avoid exposing secrets, tokens, authorization headers, raw provider payloads, or raw input content.
+
+### Validation
+
+- Added tests for gateway request handling, deterministic mock behavior, provider registry behavior, unavailable providers, safe errors, correlation propagation, no real AI calls, no secret exposure, and health endpoint output.
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Task extraction not implemented.
+- Prompt builder not implemented.
+- Task records and task deduplication not changed.
+- Not deployed.
+
+### Next Milestone
+
+- v0.8.1: Prompt Builder after approval.
 
 ## [0.7.1] - 2026-06-29
 

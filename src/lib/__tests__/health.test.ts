@@ -5,7 +5,7 @@ import { getHealthSnapshot } from "@/lib/health";
 const configuredEnv = {
   NODE_ENV: "test",
   DATABASE_URL: "postgresql://pharmdiq:secret@db.internal:5432/pharmdiq",
-  OPENAI_API_KEY: "sk-test-value",
+  OPENAI_API_KEY: "configured-openai-test-value",
   TOKEN_ENCRYPTION_KEY: "base64-32-byte-test-key-value",
   MICROSOFT_TOKEN_ENCRYPTION_KEY: "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=",
   MICROSOFT_CLIENT_ID: "client-id",
@@ -43,10 +43,14 @@ describe("getHealthSnapshot", () => {
     expect(health.sourceRecordRepository.status).toBe("configured");
     expect(health.sourceRecordPersistence.status).toBe("configured");
     expect(health.duplicateDetection.status).toBe("healthy");
+    expect(health.aiGateway.status).toBe("healthy");
+    expect(health.mockAIProvider.status).toBe("mock");
+    expect(health.providerRegistry.status).toBe("configured");
+    expect(health.aiConfiguration.status).toBe("mock");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
-    expect(serialized).not.toContain("sk-test-value");
+    expect(serialized).not.toContain("configured-openai-test-value");
     expect(serialized).not.toContain("postgresql://");
   });
 
@@ -77,6 +81,10 @@ describe("getHealthSnapshot", () => {
     expect(health.sourceRecordRepository.status).toBe("placeholder");
     expect(health.sourceRecordPersistence.status).toBe("placeholder");
     expect(health.duplicateDetection.status).toBe("healthy");
+    expect(health.aiGateway.status).toBe("healthy");
+    expect(health.mockAIProvider.status).toBe("mock");
+    expect(health.providerRegistry.status).toBe("configured");
+    expect(health.aiConfiguration.status).toBe("mock");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -139,6 +147,10 @@ describe("GET /api/health", () => {
         sourceRecordRepository: expect.objectContaining({ status: expect.any(String) }),
         sourceRecordPersistence: expect.objectContaining({ status: expect.any(String) }),
         duplicateDetection: expect.objectContaining({ status: expect.any(String) }),
+        aiGateway: expect.objectContaining({ status: expect.any(String) }),
+        mockAIProvider: expect.objectContaining({ status: expect.any(String) }),
+        providerRegistry: expect.objectContaining({ status: expect.any(String) }),
+        aiConfiguration: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

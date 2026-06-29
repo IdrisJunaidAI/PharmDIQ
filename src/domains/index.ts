@@ -1,4 +1,5 @@
 /** Root domain exports for PharmDIQ bounded-context import paths. */
+export * as ai from "@/domains/ai";
 export * as approvals from "@/domains/approvals";
 export * as audit from "@/domains/audit";
 export * as credentials from "@/domains/credentials";

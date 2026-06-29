@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway foundation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -14,7 +14,8 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Daily report screen matching the requested 8:00 AM founder command report format.
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
-- Lightweight domain boundaries under `src/domains/` for credentials, integrations, source records, tasks, reports, approvals, audit, and health.
+- Lightweight domain boundaries under `src/domains/` for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
+- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, safe typed errors, and health diagnostics.
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
@@ -28,7 +29,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - PostgreSQL
 - Zod validation
 - AES-256-GCM credential encryption using Node.js crypto primitives
-- OpenAI-compatible task extraction service boundary
+- Provider-agnostic AI Gateway with deterministic mock provider
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -64,6 +65,12 @@ OUTLOOK_EMAIL_RETRIEVAL_MODE=mock
 
 Live Outlook retrieval is opt-in and requires encrypted Microsoft credentials plus `MICROSOFT_GRAPH_PROVIDER_ACCOUNT_ID`.
 
+AI Gateway behavior defaults to deterministic mock mode and does not require AI provider API keys:
+
+```bash
+AI_GATEWAY_PROVIDER=mock
+```
+
 ## Database
 
 PharmDIQ is designed for PostgreSQL. Set `DATABASE_URL` in `.env.local`, then run:
@@ -85,7 +92,7 @@ pnpm build
 
 ## Health Check
 
-Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, mocked, healthy, or unavailable status values.
+Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, mock, mocked, healthy, or unavailable status values.
 
 ## Outlook Email Preview API
 
@@ -95,6 +102,12 @@ Run the app locally and open `http://localhost:3000/admin/health` for safe inter
 
 Normalized Outlook email previews can be persisted through the source-record domain as immutable `SourceRecord` rows. Duplicate detection runs before insert, duplicate records are not created, and metadata-only updates are used for duplicate annotations. AI task extraction and task deduplication remain future controlled subfeatures.
 
+## AI Gateway
+
+The AI Gateway lives under `src/domains/ai/` and provides provider-agnostic methods for structured output, summaries, and classification. Subfeature 2.6.1 enables deterministic mock behavior only; OpenAI, Azure OpenAI, Anthropic, Gemini, and local model providers are placeholders and cannot make live calls.
+
+No task extraction, prompt builder, task record creation, or task deduplication is implemented in this subfeature.
+
 ## Development Governance
 
 PharmDIQ follows a gated SDLC. Each phase must stop after completion for review, testing, security validation, documentation updates, bug fixes, and User Acceptance Testing readiness. Deployment is never automatic and requires an explicit user approval after a deployment readiness report.
@@ -103,7 +116,7 @@ The authoritative engineering governance baseline is maintained in the [Project 
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, and source record persistence: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, and duplicate detection. AI extraction remains blocked until review and approval.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, and unavailable live AI provider placeholders. AI task extraction remains blocked until review and approval.
 
 ## Project Documentation
 
@@ -127,12 +140,13 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [ADR 0002 Authentication Strategy](docs/ADR/0002-authentication-strategy.md)
 - [ADR 0003 Token Storage Strategy](docs/ADR/0003-token-storage-strategy.md)
 - [ADR 0004 Integration Architecture](docs/ADR/0004-integration-architecture.md)
+- [ADR 0005 AI Gateway Architecture](docs/ADR/0005-ai-gateway-architecture.md)
 
 ## Roadmap
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.5.1 Project Constitution and Engineering Standards. Next controlled subfeature: 2.6 AI Gateway and AI Task Candidate Extraction.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.6.1 AI Gateway. Next controlled subfeature: 2.6.2 Prompt Builder.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

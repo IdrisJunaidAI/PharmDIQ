@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.5.1 Project Constitution and Engineering Standards is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.1 AI Gateway is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -739,3 +739,82 @@ After every future completed subfeature, update this document before stopping fo
 - Implement AI Gateway and AI Task Candidate Extraction only after explicit approval.
 
 **Next Planned Subfeature:** Subfeature 2.6 AI Gateway and AI Task Candidate Extraction may proceed only after user review and explicit approval.
+
+### Subfeature 2.6.1 AI Gateway
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / AI Gateway Foundation
+
+**Subfeature:** 2.6.1 AI Gateway
+
+**Objective:** Create the provider-agnostic AI Gateway foundation that sits between PharmDIQ business logic and future AI providers without implementing task extraction, prompt engineering for task extraction, Task record creation, task deduplication, live AI provider calls, or deployment.
+
+**Files Added:**
+
+- `docs/ADR/0005-ai-gateway-architecture.md`
+- `src/domains/ai/gateway/ai-errors.ts`
+- `src/domains/ai/gateway/ai-gateway.ts`
+- `src/domains/ai/gateway/index.ts`
+- `src/domains/ai/index.ts`
+- `src/domains/ai/providers/ai-provider.ts`
+- `src/domains/ai/providers/index.ts`
+- `src/domains/ai/providers/mock-ai-provider.ts`
+- `src/domains/ai/providers/provider-registry.ts`
+- `src/domains/ai/schemas/index.ts`
+- `src/domains/ai/telemetry/index.ts`
+- `src/lib/__tests__/ai-gateway.test.ts`
+
+**Files Modified:**
+
+- `.env.example`
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0001-system-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `10` test files and `67` tests.
+- Production build passed and included existing dynamic health and Outlook preview routes.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Only `MockAIProvider` is functional.
+- OpenAI, Azure OpenAI, Anthropic, Gemini, and local model providers are placeholders and unavailable for live calls.
+- No prompt builder, task extraction, Task record creation, task deduplication, calendar ingestion, Teams integration, Outlook write operations, email sending, or deployment was implemented.
+- Existing legacy task extraction scaffolding remains outside the new gateway and is not changed by this subfeature.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.6.1 before any Subfeature 2.6.2 work begins.
+- Implement Prompt Builder only after explicit approval.
+- Route future AI task candidate extraction through the provider-agnostic AI Gateway instead of coupling business logic to a provider.
+
+**Next Planned Subfeature:** Subfeature 2.6.2 Prompt Builder may proceed only after user review and explicit approval.

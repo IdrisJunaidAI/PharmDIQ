@@ -29,7 +29,7 @@ sequenceDiagram
     Callback->>Repository: Save encrypted credential metadata
     Repository->>Audit: Record credential saved
     Dashboard->>Health: Request safe readiness status
-    Health-->>Dashboard: Configured, Missing, Placeholder, Mocked, Healthy, or Unavailable only
+    Health-->>Dashboard: Configured, Missing, Placeholder, Mock, Mocked, Healthy, or Unavailable only
 ```
 
 ## B. Microsoft Graph Client SDK Request Boundary
@@ -110,7 +110,8 @@ sequenceDiagram
     participant State as Credential State Machine
     participant Graph as Microsoft Graph Client
     participant SourceRecords as Source Record Store
-    participant Extraction as Task Extraction Engine
+    participant Gateway as AI Gateway
+    participant Extraction as Future Task Extraction Engine
     participant Deduplication as Deduplication Engine
     participant Tasks as Task Register
     participant Audit as Audit Logger
@@ -122,8 +123,39 @@ sequenceDiagram
     Scheduler->>Graph: Request Outlook messages with decrypted token
     Graph-->>Scheduler: Email payloads
     Scheduler->>SourceRecords: Store immutable source records
-    SourceRecords->>Extraction: Send source text in a future approved subfeature
+    SourceRecords->>Extraction: Send source text only in a future approved subfeature
+    Extraction->>Gateway: Request structured task candidate output
+    Gateway-->>Extraction: Provider-agnostic validated AI response
     Extraction-->>Deduplication: Structured task candidates
     Deduplication-->>Tasks: Create or update task register
     Tasks->>Audit: Record task creation or update
+```
+
+## E. AI Gateway Provider Boundary
+
+Subfeature 2.6.1 implements this provider-agnostic access layer with mock-only runtime behavior. It does not implement prompt building, task extraction, task record creation, task deduplication, or live AI provider calls.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Service as Future Business Service
+    participant Gateway as AI Gateway
+    participant Registry as Provider Registry
+    participant Mock as MockAIProvider
+    participant Placeholder as Live Provider Placeholder
+    participant Health as Health Check
+
+    Service->>Gateway: generateStructuredOutput, generateSummary, or classifyContent
+    Gateway->>Registry: Resolve requested provider
+    alt Mock provider
+        Registry-->>Gateway: Deterministic mock provider
+        Gateway->>Mock: Execute deterministic mock request
+        Mock-->>Gateway: Structured mock response without raw input
+        Gateway-->>Service: Safe AI Gateway response with correlation ID
+    else Live provider placeholder
+        Registry-->>Gateway: Placeholder provider
+        Gateway-->>Service: Safe provider unavailable error
+    end
+    Health->>Registry: Read provider readiness only
+    Registry-->>Health: Healthy, Mock, Placeholder, Configured, Missing, or Unavailable status
 ```
