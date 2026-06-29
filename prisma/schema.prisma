@@ -131,6 +131,14 @@ enum ExternalActionType {
   DELEGATION_MESSAGE
 }
 
+enum SourceRecordIngestionStatus {
+  PENDING
+  STORED
+  DUPLICATE
+  SKIPPED
+  ERROR
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
@@ -174,8 +182,6 @@ model Integration {
   config              Json?
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
-
-  sourceRecords SourceRecord[]
 
   @@index([provider, status])
 }
@@ -290,21 +296,31 @@ model Approval {
 }
 
 model SourceRecord {
-  id             String               @id @default(cuid())
-  integrationId  String?
-  integration    Integration?          @relation(fields: [integrationId], references: [id], onDelete: SetNull)
-  source         TaskSource
-  externalId     String
-  sourceCreatedAt DateTime?
-  sourceUpdatedAt DateTime?
-  rawPayload      Json
-  normalizedText  String               @db.Text
-  hash            String               @unique
-  createdAt       DateTime             @default(now())
+  id              String                      @id @default(cuid())
+  userId          String
+  provider        String
+  sourceType      String
+  externalId      String
+  conversationId  String?
+  title           String
+  sender          Json                        @default("{}")
+  participants    Json                        @default("[]")
+  receivedAt      DateTime?
+  bodyPreview     String?                     @db.Text
+  importance      String?
+  webLink         String?                     @db.Text
+  metadata        Json                        @default("{}")
+  ingestionStatus SourceRecordIngestionStatus @default(PENDING)
+  createdAt       DateTime                    @default(now())
+  updatedAt       DateTime                    @updatedAt
 
-  tasks Task[]
+  tasks           Task[]
 
-  @@index([source, externalId])
+  @@unique([provider, sourceType, externalId])
+  @@index([userId, provider, sourceType])
+  @@index([provider, sourceType, conversationId])
+  @@index([ingestionStatus])
+  @@index([receivedAt])
 }
 
 model NotificationHistory {

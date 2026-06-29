@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Pre-2.5 Domain Driven Design structure is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.5 Source Record Persistence is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -610,3 +610,76 @@ After every future completed subfeature, update this document before stopping fo
 - Move existing implementation files into domain-owned folders only through future small, reviewed refactors.
 
 **Next Planned Subfeature:** Subfeature 2.5 Source Record Persistence may proceed only after user review and explicit approval.
+
+### Subfeature 2.5 Source Record Persistence
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** 2.5 Source Record Persistence
+
+**Objective:** Implement the provider-agnostic Source Record Persistence Layer that receives normalized Outlook email records and stores them as immutable source records without implementing AI Task Extraction, Task Deduplication, Calendar Retrieval, Teams Integration, Outlook Write Operations, Email Sending, or deployment.
+
+**Files Added:**
+
+- `src/lib/__tests__/source-record-persistence.test.ts`
+- `src/lib/source-records/source-record-repository.ts`
+- `src/lib/source-records/source-record-service.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0001-system-architecture.md`
+- `docs/ADR/0004-integration-architecture.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `prisma/schema.prisma`
+- `src/app/admin/health/page.tsx`
+- `src/domains/source-records/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully after updating the `SourceRecord` model and adding `SourceRecordIngestionStatus`.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `9` test files and `55` tests.
+- Production build passed and included existing dynamic health and Outlook preview routes.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- A database migration must be created and applied before live source record persistence works against a real PostgreSQL database.
+- Persistence is implemented as a service/repository layer, not as a new public API route.
+- Existing Outlook preview API remains preview-only.
+- AI task extraction, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, and deployment are not implemented.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.5 before any Subfeature 2.6 work begins.
+- Create and apply the Prisma migration for the updated `SourceRecord` model.
+- Implement AI Task Candidate Extraction only after approval.
+- Add production authentication and RBAC before exposing source persistence workflows beyond local development.
+
+**Next Planned Subfeature:** Subfeature 2.6 AI Task Candidate Extraction may proceed only after user review and explicit approval.

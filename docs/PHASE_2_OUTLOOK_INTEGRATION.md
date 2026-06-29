@@ -10,10 +10,10 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 2. Enterprise identity and credential management layer.
 3. Microsoft Graph Client SDK.
 4. Outlook email retrieval.
-5. Outlook calendar ingestion.
-6. Source records database model.
-7. Task candidate extraction.
-8. Task deduplication against task register.
+5. Source record persistence.
+6. AI task candidate extraction.
+7. Task deduplication against task register.
+8. Outlook calendar ingestion.
 9. Audit logging.
 10. Integration UI updates.
 11. Testing and validation.
@@ -115,6 +115,19 @@ Implemented scope:
 
 Subfeature 2.4 does not implement calendar ingestion, Teams ingestion, source record persistence, AI task extraction, task deduplication, email sending, mailbox mutation, or deployment.
 
+## Subfeature 2.5: Source Record Persistence
+
+Implemented scope:
+
+- Provider-agnostic source record repository.
+- Prisma `SourceRecord` schema with immutable source fields and ingestion statuses.
+- Metadata-only update operation.
+- Duplicate detection by provider, source type, external ID, conversation context, and internet message ID.
+- Outlook retrieval persistence service that stores normalized `outlook_email` previews as source records.
+- Source record health diagnostics for repository readiness, persistence status, and duplicate detection.
+
+Subfeature 2.5 does not implement AI task extraction, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, mailbox mutation, or deployment.
+
 ## Security Rules
 
 - Do not send emails.
@@ -122,7 +135,7 @@ Subfeature 2.4 does not implement calendar ingestion, Teams ingestion, source re
 - Do not delete messages.
 - Do not mark messages as read.
 - Do not retrieve full email bodies.
-- Do not persist source records until Subfeature 2.5 is approved.
+- Persist only immutable source records and metadata annotations.
 - Do not run AI task extraction against email previews until a later approved subfeature.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.

@@ -4,7 +4,7 @@
 
 Microsoft Graph powers Outlook email, Outlook calendar, and Teams ingestion.
 
-Subfeature 2.4 adds mock-first Outlook email preview retrieval. It retrieves selected email metadata only and does not persist source records, retrieve full email bodies, modify mailbox state, or extract tasks.
+Subfeature 2.4 adds mock-first Outlook email preview retrieval. Subfeature 2.5 adds source record persistence for normalized previews. PharmDIQ still does not retrieve full email bodies, modify mailbox state, or extract tasks.
 
 ## Azure App Registration
 

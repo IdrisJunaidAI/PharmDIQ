@@ -20,6 +20,8 @@ Service boundaries keep provider tokens, encryption keys, source payloads, task 
 
 Subfeature 2.4.1 introduces lightweight domain boundaries under `src/domains/`. These directories expose stable index files for credentials, integrations, source records, tasks, reports, approvals, audit, and health without moving existing implementation files. The goal is to make ownership boundaries clear before larger enterprise SaaS features are added.
 
+Subfeature 2.5 adds source record persistence as the durable bridge between provider integrations and future AI task intelligence. Source records are immutable communication history; duplicate detection happens before insert, and metadata-only updates are allowed for operational annotations.
+
 ## Alternatives Considered
 
 - Store provider tokens directly in each integration connector. Rejected because it duplicates security-sensitive code and makes future providers harder to govern.
@@ -33,11 +35,12 @@ Subfeature 2.4.1 introduces lightweight domain boundaries under `src/domains/`. 
 - Provider connectors can focus on provider APIs rather than credential lifecycle.
 - Database migrations are required before persistent credential storage can be used in live ingestion.
 - Future subfeatures have a clearer bounded-context home while existing imports remain stable.
+- Provider payloads can be persisted safely before AI task extraction is introduced.
 
 ## Future Considerations
 
 - Add RBAC and authentication middleware for admin routes.
 - Move audit placeholders to durable audit logs.
 - Add background jobs for token refresh, revocation checks, and key rotation.
-- Add connector-specific source record normalization after credential storage is ready.
+- Add AI task candidate extraction from persisted source records after review approval.
 - Move implementation files from `src/lib/` into domain-owned folders only through small, reviewed refactors.

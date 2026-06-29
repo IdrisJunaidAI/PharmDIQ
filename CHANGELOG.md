@@ -24,11 +24,49 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of the lightweight domain model structure.
+- Awaiting review of Source Record Persistence.
 
 ### Next Milestone
 
-- v0.7.0: Source Record Persistence after approval.
+- v0.8.0: AI Task Candidate Extraction after approval.
+
+## [0.7.0] - 2026-06-29
+
+### Added
+
+- Provider-agnostic source record repository.
+- Source record persistence service for normalized Outlook email previews.
+- Prisma `SourceRecord` schema with immutable source fields and ingestion statuses.
+- Duplicate detection by provider, source type, external ID, conversation context, and internet message ID.
+- Source record health diagnostics for repository readiness, persistence status, and duplicate detection.
+
+### Changed
+
+- Updated the source-record domain boundary from placeholder to active persistence.
+- Connected Outlook retrieval results to source record persistence service methods.
+- Updated architecture and sequence documentation for the source record bridge.
+
+### Security
+
+- Source records never store access tokens, refresh tokens, authorization headers, encryption metadata, or full mailbox bodies.
+- Repository behavior does not expose delete operations.
+- Duplicate handling updates metadata only and does not insert duplicate communication records.
+
+### Validation
+
+- Added repository, persistence, duplicate detection, schema validation, metadata update, typed error, health, and secret-safety tests.
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- AI task extraction not implemented.
+- Task deduplication not implemented.
+- Not deployed.
+
+### Next Milestone
+
+- v0.8.0: AI Task Candidate Extraction after approval.
 
 ## [0.6.1] - 2026-06-29
 

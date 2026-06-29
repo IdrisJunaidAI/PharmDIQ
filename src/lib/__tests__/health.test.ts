@@ -40,6 +40,9 @@ describe("getHealthSnapshot", () => {
     expect(health.outlookEmailRetrieval.status).toBe("configured");
     expect(health.retrievalMode.status).toBe("mocked");
     expect(health.liveMailboxAccess.status).toBe("placeholder");
+    expect(health.sourceRecordRepository.status).toBe("configured");
+    expect(health.sourceRecordPersistence.status).toBe("configured");
+    expect(health.duplicateDetection.status).toBe("healthy");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -71,6 +74,9 @@ describe("getHealthSnapshot", () => {
     expect(health.outlookEmailRetrieval.status).toBe("configured");
     expect(health.retrievalMode.status).toBe("mocked");
     expect(health.liveMailboxAccess.status).toBe("placeholder");
+    expect(health.sourceRecordRepository.status).toBe("placeholder");
+    expect(health.sourceRecordPersistence.status).toBe("placeholder");
+    expect(health.duplicateDetection.status).toBe("healthy");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -130,6 +136,9 @@ describe("GET /api/health", () => {
         outlookEmailRetrieval: expect.objectContaining({ status: expect.any(String) }),
         retrievalMode: expect.objectContaining({ status: expect.any(String) }),
         liveMailboxAccess: expect.objectContaining({ status: expect.any(String) }),
+        sourceRecordRepository: expect.objectContaining({ status: expect.any(String) }),
+        sourceRecordPersistence: expect.objectContaining({ status: expect.any(String) }),
+        duplicateDetection: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

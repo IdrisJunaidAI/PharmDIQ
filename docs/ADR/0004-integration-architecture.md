@@ -16,6 +16,8 @@ Subfeature 2.4 adds an Outlook Email Retrieval service above the Microsoft Graph
 
 The lightweight domain structure exposes integration code through `src/domains/integrations/`. This gives future provider work a stable import boundary without moving existing Microsoft, Zoom, or Twilio implementation files in this architecture-only step.
 
+Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic source record persistence. Integration services remain responsible for provider retrieval and normalization, while the source-record domain owns immutable storage, metadata-only updates, and duplicate detection before insert.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.
@@ -31,11 +33,12 @@ The lightweight domain structure exposes integration code through `src/domains/i
 - Future Microsoft 365 integrations share one request, retry, throttling, error, and pagination boundary.
 - Email preview retrieval is separated from future source persistence and extraction workflows.
 - Provider connectors have a domain import boundary while existing implementation imports remain stable.
+- Source record persistence is separated from future AI task extraction and task deduplication.
 
 ## Future Considerations
 
 - Add provider-specific rate limit and retry policies beyond the Microsoft Graph SDK defaults.
 - Add connector-level source record normalization.
-- Add Outlook source record persistence as a separate approved subfeature.
+- Add AI task candidate extraction from source records as a separate approved subfeature.
 - Add per-provider consent and scope governance.
 - Add integration-level operational dashboards.

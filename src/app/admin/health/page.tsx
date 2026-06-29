@@ -45,6 +45,9 @@ const componentIcons = {
   outlookEmailRetrieval: Activity,
   retrievalMode: Repeat2,
   liveMailboxAccess: ShieldCheck,
+  sourceRecordRepository: Database,
+  sourceRecordPersistence: ServerCog,
+  duplicateDetection: Repeat2,
   scheduler: TimerReset
 };
 
@@ -113,6 +116,9 @@ export default function AdminHealthPage() {
         <HealthCard title="Outlook Email Retrieval" component={health.outlookEmailRetrieval} icon="outlookEmailRetrieval" />
         <HealthCard title="Retrieval Mode" component={health.retrievalMode} icon="retrievalMode" />
         <HealthCard title="Live Mailbox Access" component={health.liveMailboxAccess} icon="liveMailboxAccess" />
+        <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
+        <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
+        <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

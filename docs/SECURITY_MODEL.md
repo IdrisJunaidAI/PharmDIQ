@@ -63,9 +63,22 @@ Security rules:
 - Use `Mail.Read` only; do not request write scopes.
 - Do not retrieve full email bodies, unique bodies, attachments, or MIME content.
 - Do not send email, delete messages, mark messages as read, move messages, or update mailbox state.
-- Do not persist source records until the approved source persistence subfeature.
+- Persist source records only through the approved source-record persistence service.
 - Do not run AI task extraction against Outlook previews until the approved extraction subfeature.
 - Do not expose access tokens, refresh tokens, authorization headers, encryption metadata, or raw mailbox payloads in frontend components, API responses, logs, errors, tests, or documentation.
+
+## Source Record Persistence
+
+Subfeature 2.5 adds immutable source record persistence for normalized Outlook email previews. Source records are the bridge between external communication systems and future AI task intelligence.
+
+Security rules:
+
+- Store only normalized metadata, sender/participant metadata, body preview, provider IDs, and safe operational metadata.
+- Never store access tokens, refresh tokens, authorization headers, encryption keys, encrypted credential payloads, or full mailbox bodies.
+- Never expose raw mailbox payloads through frontend components, API responses, logs, errors, tests, or documentation.
+- Never delete source records through application repository behavior.
+- Update only metadata when duplicate detection or operational annotations require it.
+- Keep AI task extraction and task deduplication disabled until later approved subfeatures.
 
 ## Approval Controls
 

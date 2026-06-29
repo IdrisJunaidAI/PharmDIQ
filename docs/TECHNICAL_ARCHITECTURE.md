@@ -27,7 +27,8 @@ PharmDIQ uses a modular Next.js architecture:
 - Authentication placeholder.
 - Integration connector layer.
 - Microsoft Graph transport client with credential repository lookup, safe relative paths, retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
-- Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews without source persistence or task extraction.
+- Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews.
+- Source record persistence service that stores immutable normalized provider records and performs duplicate detection before insert.
 - Task ingestion service.
 - Task extraction engine.
 - Task deduplication engine.
@@ -44,7 +45,7 @@ Domain boundaries live under `src/domains/`:
 
 - `credentials`: encrypted credentials, repositories, encryption, lifecycle states, and credential audit placeholders.
 - `integrations`: provider-aware OAuth helpers, Microsoft Graph Client SDK, Outlook email retrieval, and connector boundaries.
-- `source-records`: future source persistence and provider payload normalization.
+- `source-records`: immutable source persistence, provider payload normalization, ingestion statuses, and duplicate detection.
 - `tasks`: task validation, extraction boundary, deduplication, priority scoring, and task persistence.
 - `reports`: report generation and future scheduled report workflows.
 - `approvals`: human approval workflows and external action guardrails.
@@ -55,15 +56,15 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 
 ## Data Flow
 
-1. Outlook email previews can be retrieved in mock mode or future live mode without persistence.
-2. Source record persistence is a future controlled subfeature.
-3. Source record is captured from an integration or manual entry.
-4. Source payload is normalized into text plus metadata.
-5. AI extraction returns structured JSON.
-6. Zod validates the JSON task draft.
-7. Deduplication checks source references and semantic overlap.
-8. New or updated task is persisted.
-9. Audit log records the change.
+1. Outlook email previews can be retrieved in mock mode or future live mode.
+2. Normalized Outlook previews are checked for duplicates by provider, source type, external ID, conversation context, and internet message ID.
+3. New source records are persisted as immutable communication history.
+4. Duplicate source records are not inserted; existing metadata may be annotated.
+5. AI extraction is a future controlled subfeature.
+6. Zod validates future JSON task drafts.
+7. Deduplication checks source references and semantic overlap in a future subfeature.
+8. New or updated tasks are persisted after approval of later phases.
+9. Audit log records sensitive changes.
 10. Priority score ranks task in the executive dashboard.
 11. Daily report generator summarizes active priorities at 8:00 AM local time.
 

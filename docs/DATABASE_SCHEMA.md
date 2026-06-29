@@ -12,7 +12,7 @@ The Prisma schema lives at `prisma/schema.prisma` and targets PostgreSQL.
 - `Report`: generated daily command reports.
 - `AuditLog`: evidence trail for sensitive actions.
 - `Approval`: draft external actions requiring human approval.
-- `SourceRecord`: raw and normalized source communication records.
+- `SourceRecord`: immutable provider communication records persisted after safe normalization.
 - `NotificationHistory`: delivery attempts and notification records.
 - `IntegrationCredential`: encrypted provider credentials with lifecycle status, expiry, scope, tenant, rotation, refresh, usage, and revocation metadata.
 
@@ -78,6 +78,48 @@ The `IntegrationCredential` model includes:
 - `revokedAt`
 
 Plaintext tokens must never be stored.
+
+## SourceRecord Fields
+
+The `SourceRecord` model includes:
+
+- `id`
+- `userId`
+- `provider`
+- `sourceType`
+- `externalId`
+- `conversationId`
+- `title`
+- `sender`
+- `participants`
+- `receivedAt`
+- `bodyPreview`
+- `importance`
+- `webLink`
+- `metadata`
+- `ingestionStatus`
+- `createdAt`
+- `updatedAt`
+
+The unique constraint is:
+
+```text
+provider, sourceType, externalId
+```
+
+Source records are immutable communication history. The repository does not expose delete behavior, and application code may update only metadata when duplicate detection or operational annotations require it.
+
+Source records must never store access tokens, refresh tokens, authorization headers, encryption keys, encrypted credential payloads, or raw mailbox bodies.
+
+## Source Record Ingestion Statuses
+
+Source record ingestion statuses are:
+
+- `Pending`
+- `Stored`
+- `Duplicate`
+- `Skipped`
+- `Error`
 
 ## Credential Lifecycle Statuses
 

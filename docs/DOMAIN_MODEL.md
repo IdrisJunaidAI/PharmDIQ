@@ -64,14 +64,15 @@ Path: `src/domains/source-records/`
 
 Purpose:
 
-- Own future persistence and normalization of raw provider payloads into auditable source records.
+- Own immutable persistence and normalization of provider payloads into auditable source records.
 
 Belongs here:
 
-- Source record repository interfaces.
+- Source record repository interfaces and implementations.
 - Source payload metadata schemas.
 - Provider-to-source normalization boundaries.
 - Source retention and audit metadata helpers.
+- Duplicate detection and ingestion status helpers.
 
 Does not belong here:
 
@@ -195,7 +196,8 @@ Does not belong here:
 
 ## Current Migration Plan
 
-1. Keep existing implementation files in `src/lib/` while Phase 2 continues.
+1. Keep most existing implementation files in `src/lib/` while Phase 2 continues.
 2. Use `src/domains/*/index.ts` files as stable import boundaries.
-3. Introduce new subfeature code through domain boundaries when the ownership is clear.
-4. Move implementation files only in small, reviewed refactors with passing `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+3. Add source record persistence through `src/domains/source-records/` and `src/lib/source-records/`.
+4. Introduce new subfeature code through domain boundaries when the ownership is clear.
+5. Move implementation files only in small, reviewed refactors with passing `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.

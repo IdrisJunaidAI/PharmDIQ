@@ -3,6 +3,7 @@ import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryptio
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email-retrieval";
+import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
 
 export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "mocked" | "healthy" | "unavailable";
 export type OverallHealthStatus = "healthy" | "degraded";
@@ -31,6 +32,9 @@ export interface HealthSnapshot {
   outlookEmailRetrieval: HealthComponent;
   retrievalMode: HealthComponent;
   liveMailboxAccess: HealthComponent;
+  sourceRecordRepository: HealthComponent;
+  sourceRecordPersistence: HealthComponent;
+  duplicateDetection: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -128,6 +132,7 @@ export function getHealthSnapshot(
   const tokenRepository = summarizeTokenRepository(env);
   const graphClientHealth = getMicrosoftGraphClientHealth();
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
+  const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -149,6 +154,9 @@ export function getHealthSnapshot(
     outlookEmailHealth.outlookEmailRetrieval,
     outlookEmailHealth.retrievalMode,
     outlookEmailHealth.liveMailboxAccess,
+    sourceRecordHealth.sourceRecordRepository,
+    sourceRecordHealth.sourceRecordPersistence,
+    sourceRecordHealth.duplicateDetection,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -174,6 +182,9 @@ export function getHealthSnapshot(
     outlookEmailRetrieval: outlookEmailHealth.outlookEmailRetrieval,
     retrievalMode: outlookEmailHealth.retrievalMode,
     liveMailboxAccess: outlookEmailHealth.liveMailboxAccess,
+    sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
+    sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
+    duplicateDetection: sourceRecordHealth.duplicateDetection,
     scheduler,
     buildMetadata,
     overallHealth
