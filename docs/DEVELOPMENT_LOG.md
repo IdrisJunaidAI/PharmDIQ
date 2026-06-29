@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.4 is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Pre-2.5 Domain Driven Design structure is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -532,5 +532,81 @@ After every future completed subfeature, update this document before stopping fo
 - Implement source record persistence in a separate controlled subfeature.
 - Add production authentication and RBAC before exposing Outlook preview retrieval outside local development.
 - Complete live credential persistence and token refresh before long-running live mailbox access.
+
+**Next Planned Subfeature:** Subfeature 2.5 Source Record Persistence may proceed only after user review and explicit approval.
+
+### Pre-2.5 Domain Driven Design Structure
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Architecture Organization
+
+**Subfeature:** Lightweight Domain Driven Design Structure
+
+**Objective:** Introduce a domain-oriented folder structure so PharmDIQ can scale cleanly as an enterprise SaaS platform without implementing Source Record Persistence, AI Task Extraction, Outlook Calendar Retrieval, Teams, Zoom, SMS, or deployment.
+
+**Files Added:**
+
+- `docs/DOMAIN_MODEL.md`
+- `src/domains/index.ts`
+- `src/domains/approvals/index.ts`
+- `src/domains/audit/index.ts`
+- `src/domains/credentials/index.ts`
+- `src/domains/health/index.ts`
+- `src/domains/integrations/index.ts`
+- `src/domains/reports/index.ts`
+- `src/domains/source-records/index.ts`
+- `src/domains/tasks/index.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0001-system-architecture.md`
+- `docs/ADR/0004-integration-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+
+**Files Moved:**
+
+- None.
+
+**Imports Changed:**
+
+- No existing imports were changed.
+- New domain index files re-export stable existing modules where safe.
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `8` test files and `45` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- This is an architecture organization step only.
+- Existing implementation files remain in `src/lib/`.
+- `src/domains/source-records/` and `src/domains/audit/` are placeholder boundaries until their approved implementation phases.
+- No Source Record Persistence, AI Task Extraction, calendar retrieval, Teams, Zoom, SMS, or deployment was implemented.
+
+**Outstanding Tasks:**
+
+- Review and approve this architecture structure before any Subfeature 2.5 work begins.
+- Add source record persistence through `src/domains/source-records/` only after approval.
+- Move existing implementation files into domain-owned folders only through future small, reviewed refactors.
 
 **Next Planned Subfeature:** Subfeature 2.5 Source Record Persistence may proceed only after user review and explicit approval.

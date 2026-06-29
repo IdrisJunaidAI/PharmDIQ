@@ -24,7 +24,39 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of the Outlook Email Retrieval work.
+- Awaiting review of the lightweight domain model structure.
+
+### Next Milestone
+
+- v0.7.0: Source Record Persistence after approval.
+
+## [0.6.1] - 2026-06-29
+
+### Added
+
+- Lightweight `src/domains/` bounded-context folder structure.
+- Domain index files for credentials, integrations, source records, tasks, reports, approvals, audit, and health.
+- `docs/DOMAIN_MODEL.md` with domain ownership boundaries and migration guidance.
+
+### Changed
+
+- Documented domain-oriented import guidance without moving existing implementation files.
+- Updated architecture documentation to describe the domain boundary layer.
+
+### Security
+
+- No security behavior changed.
+- Existing credential, mailbox, and token exposure controls remain unchanged.
+
+### Validation
+
+- Passed `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- No business functionality added.
+- Not deployed.
 
 ### Next Milestone
 

@@ -18,6 +18,8 @@ PharmDIQ uses a layered architecture:
 
 Service boundaries keep provider tokens, encryption keys, source payloads, task intelligence, and dashboard responses separate.
 
+Subfeature 2.4.1 introduces lightweight domain boundaries under `src/domains/`. These directories expose stable index files for credentials, integrations, source records, tasks, reports, approvals, audit, and health without moving existing implementation files. The goal is to make ownership boundaries clear before larger enterprise SaaS features are added.
+
 ## Alternatives Considered
 
 - Store provider tokens directly in each integration connector. Rejected because it duplicates security-sensitive code and makes future providers harder to govern.
@@ -30,6 +32,7 @@ Service boundaries keep provider tokens, encryption keys, source payloads, task 
 - Health endpoints can report readiness without exposing secrets.
 - Provider connectors can focus on provider APIs rather than credential lifecycle.
 - Database migrations are required before persistent credential storage can be used in live ingestion.
+- Future subfeatures have a clearer bounded-context home while existing imports remain stable.
 
 ## Future Considerations
 
@@ -37,3 +40,4 @@ Service boundaries keep provider tokens, encryption keys, source payloads, task 
 - Move audit placeholders to durable audit logs.
 - Add background jobs for token refresh, revocation checks, and key rotation.
 - Add connector-specific source record normalization after credential storage is ready.
+- Move implementation files from `src/lib/` into domain-owned folders only through small, reviewed refactors.

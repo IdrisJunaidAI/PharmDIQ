@@ -14,6 +14,8 @@ Subfeature 2.3 adds a Microsoft Graph Client SDK transport layer. Microsoft 365 
 
 Subfeature 2.4 adds an Outlook Email Retrieval service above the Microsoft Graph Client SDK. The service normalizes selected `/me/messages` metadata into `outlook_email` previews, supports explicit mock mode, and keeps live mailbox access behind encrypted credential and review gates. It does not persist source records or perform AI task extraction.
 
+The lightweight domain structure exposes integration code through `src/domains/integrations/`. This gives future provider work a stable import boundary without moving existing Microsoft, Zoom, or Twilio implementation files in this architecture-only step.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.
@@ -28,6 +30,7 @@ Subfeature 2.4 adds an Outlook Email Retrieval service above the Microsoft Graph
 - Integration readiness can be reported through health checks without exposing secrets.
 - Future Microsoft 365 integrations share one request, retry, throttling, error, and pagination boundary.
 - Email preview retrieval is separated from future source persistence and extraction workflows.
+- Provider connectors have a domain import boundary while existing implementation imports remain stable.
 
 ## Future Considerations
 

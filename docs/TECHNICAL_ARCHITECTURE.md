@@ -6,7 +6,7 @@ PharmDIQ uses a modular Next.js architecture:
 
 - Frontend: App Router pages and server components for dashboard, task register, reports, approvals, integrations, audit log, and settings.
 - API layer: Route handlers for task capture, task lookup, daily report generation, approval queue, scheduled report execution, health diagnostics, and Outlook email previews.
-- Domain layer: Typed services for task validation, deduplication, priority scoring, report generation, approval gates, and integration boundaries.
+- Domain layer: Lightweight `src/domains/` boundaries for credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Data layer: Prisma ORM with PostgreSQL.
 - AI layer: Structured task extraction service that validates JSON output before saving.
 - Integration layer: Microsoft Graph Client SDK, Outlook email retrieval service, plus Zoom and Twilio scaffolds.
@@ -37,6 +37,21 @@ PharmDIQ uses a modular Next.js architecture:
 - Notification service boundary.
 - Approval workflow engine.
 - Audit logging service.
+
+## Domain Structure
+
+Domain boundaries live under `src/domains/`:
+
+- `credentials`: encrypted credentials, repositories, encryption, lifecycle states, and credential audit placeholders.
+- `integrations`: provider-aware OAuth helpers, Microsoft Graph Client SDK, Outlook email retrieval, and connector boundaries.
+- `source-records`: future source persistence and provider payload normalization.
+- `tasks`: task validation, extraction boundary, deduplication, priority scoring, and task persistence.
+- `reports`: report generation and future scheduled report workflows.
+- `approvals`: human approval workflows and external action guardrails.
+- `audit`: future durable audit trails and compliance evidence sinks.
+- `health`: safe readiness and diagnostic reporting.
+
+Existing implementation modules remain in `src/lib/` and are re-exported through domain index files where safe. Future subfeatures should add to the matching domain boundary first and move existing implementation files only through small, reviewed refactors.
 
 ## Data Flow
 

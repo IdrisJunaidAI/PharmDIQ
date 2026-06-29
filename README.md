@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, human approval workflow, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, human approval workflow, domain-oriented architecture boundaries, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -14,6 +14,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Daily report screen matching the requested 8:00 AM founder command report format.
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
+- Lightweight domain boundaries under `src/domains/` for credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
@@ -103,6 +104,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [SDLC Governance](docs/SDLC_GOVERNANCE.md)
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
+- [Domain Model](docs/DOMAIN_MODEL.md)
 - [Security Model](docs/SECURITY_MODEL.md)
 - [API Key Setup](docs/API_KEYS_SETUP.md)
 - [Microsoft Graph Setup](docs/MICROSOFT_GRAPH_SETUP.md)
