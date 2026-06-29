@@ -4,7 +4,7 @@
 
 Microsoft Graph powers Outlook email, Outlook calendar, and Teams ingestion.
 
-Subfeature 2.1 implements OAuth connection setup only. It does not ingest email or calendar data yet.
+Subfeature 2.4 adds mock-first Outlook email preview retrieval. It retrieves selected email metadata only and does not persist source records, retrieve full email bodies, modify mailbox state, or extract tasks.
 
 ## Azure App Registration
 
@@ -44,6 +44,7 @@ Do not request these scopes in Phase 2.1:
 - Start Microsoft OAuth: `GET /api/auth/microsoft/login`
 - OAuth callback: `GET /api/auth/microsoft/callback`
 - Safe integration status: `GET /api/integrations/microsoft/status`
+- Safe Outlook email previews: `GET /api/integrations/microsoft/outlook/emails`
 
 The login route validates Microsoft environment variables, creates a server-side OAuth state cookie, and redirects to Microsoft. The callback route validates provider errors, authorization code presence, and OAuth state.
 
@@ -51,7 +52,7 @@ The login route validates Microsoft environment variables, creates a server-side
 
 Subfeature 2.1 does not persist Microsoft access tokens or refresh tokens. If the callback token exchange succeeds, PharmDIQ creates only a token-handling placeholder and redirects to the integration page.
 
-Encrypted token persistence is required before Outlook email or calendar ingestion can run against real Microsoft data.
+Encrypted token persistence is required before live Outlook email or calendar retrieval can run against real Microsoft data. Local development should keep `OUTLOOK_EMAIL_RETRIEVAL_MODE=mock`.
 
 ## Ingestion Plan
 

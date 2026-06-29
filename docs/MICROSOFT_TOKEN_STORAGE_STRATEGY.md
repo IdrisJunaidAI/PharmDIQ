@@ -68,6 +68,8 @@ Minimum local-development approach:
 - `MICROSOFT_REDIRECT_URI`: OAuth callback URI registered in Microsoft Entra ID.
 - `MICROSOFT_SCOPES`: Approved read-only Microsoft Graph scopes.
 - `APP_BASE_URL`: Base URL for redirect and status links.
+- `OUTLOOK_EMAIL_RETRIEVAL_MODE`: `mock` for local safe previews or `live` only after approval.
+- `MICROSOFT_GRAPH_PROVIDER_ACCOUNT_ID`: Connected Microsoft account identifier for live retrieval.
 
 Production may also require KMS-specific environment variables, depending on the hosting platform.
 
@@ -171,10 +173,11 @@ Before any future subfeature uses real Outlook email data, implement:
 - Sanitized audit logging for connect, refresh, and failure events.
 - Reauth/error status handling.
 - Microsoft Graph Client SDK wrapper that never exposes tokens to the browser or logs.
+- Outlook email preview retrieval limited to selected metadata fields and `bodyPreview`.
 - Integration tests using mocked Microsoft token and email responses.
 - Manual UAT checklist for connecting a non-production Microsoft account.
 
-If these are not complete, Subfeature 2.2 must be scoped to mocked ingestion only.
+If these are not complete, Outlook email retrieval must remain in mock mode or return safe typed live-credential errors.
 
 ## Safe Mocking Before Live Credentials
 
@@ -182,6 +185,7 @@ Before live credentials are used, PharmDIQ can safely mock:
 
 - Microsoft token exchange responses.
 - Microsoft Graph `/me/messages` email list responses.
+- Outlook email preview normalization responses.
 - Microsoft Graph pagination.
 - Microsoft Graph throttling responses.
 - Token expiry and refresh success/failure.

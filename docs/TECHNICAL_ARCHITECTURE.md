@@ -5,11 +5,11 @@
 PharmDIQ uses a modular Next.js architecture:
 
 - Frontend: App Router pages and server components for dashboard, task register, reports, approvals, integrations, audit log, and settings.
-- API layer: Route handlers for task capture, task lookup, daily report generation, approval queue, and scheduled report execution.
+- API layer: Route handlers for task capture, task lookup, daily report generation, approval queue, scheduled report execution, health diagnostics, and Outlook email previews.
 - Domain layer: Typed services for task validation, deduplication, priority scoring, report generation, approval gates, and integration boundaries.
 - Data layer: Prisma ORM with PostgreSQL.
 - AI layer: Structured task extraction service that validates JSON output before saving.
-- Integration layer: Microsoft Graph Client SDK plus Zoom and Twilio scaffolds.
+- Integration layer: Microsoft Graph Client SDK, Outlook email retrieval service, plus Zoom and Twilio scaffolds.
 
 ## Frontend Views
 
@@ -27,6 +27,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Authentication placeholder.
 - Integration connector layer.
 - Microsoft Graph transport client with credential repository lookup, safe relative paths, retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
+- Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews without source persistence or task extraction.
 - Task ingestion service.
 - Task extraction engine.
 - Task deduplication engine.
@@ -39,15 +40,17 @@ PharmDIQ uses a modular Next.js architecture:
 
 ## Data Flow
 
-1. Source record is captured from an integration or manual entry.
-2. Source payload is normalized into text plus metadata.
-3. AI extraction returns structured JSON.
-4. Zod validates the JSON task draft.
-5. Deduplication checks source references and semantic overlap.
-6. New or updated task is persisted.
-7. Audit log records the change.
-8. Priority score ranks task in the executive dashboard.
-9. Daily report generator summarizes active priorities at 8:00 AM local time.
+1. Outlook email previews can be retrieved in mock mode or future live mode without persistence.
+2. Source record persistence is a future controlled subfeature.
+3. Source record is captured from an integration or manual entry.
+4. Source payload is normalized into text plus metadata.
+5. AI extraction returns structured JSON.
+6. Zod validates the JSON task draft.
+7. Deduplication checks source references and semantic overlap.
+8. New or updated task is persisted.
+9. Audit log records the change.
+10. Priority score ranks task in the executive dashboard.
+11. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Human Approval Boundary
 

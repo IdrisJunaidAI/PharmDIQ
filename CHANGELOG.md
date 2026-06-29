@@ -24,11 +24,47 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of the Microsoft Graph Client SDK work.
+- Awaiting review of the Outlook Email Retrieval work.
 
 ### Next Milestone
 
-- v0.6.0: Outlook Email Retrieval after approval.
+- v0.7.0: Source Record Persistence after approval.
+
+## [0.6.0] - 2026-06-29
+
+### Added
+
+- Outlook Email Retrieval service for metadata-only email previews.
+- Safe mock retrieval mode for local development and tests.
+- Server-side `GET /api/integrations/microsoft/outlook/emails` route.
+- Health diagnostics for Outlook retrieval mode and live mailbox access.
+
+### Changed
+
+- Extended Phase 2 documentation from Graph SDK readiness to email preview retrieval.
+- Added live retrieval boundary through the Microsoft Graph Client SDK.
+
+### Security
+
+- Retrieved only selected Outlook metadata fields and `bodyPreview`.
+- Blocked full email body retrieval, mailbox mutation, source persistence, and task extraction.
+- Kept tokens, authorization headers, encryption metadata, and raw mailbox payloads out of API responses, logs, tests, and documentation.
+
+### Validation
+
+- Added tests for normalization, query validation, mock retrieval, live boundary errors, safe API responses, and health safety.
+- Passed `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Source record persistence not implemented.
+- AI task extraction not implemented.
+- Not deployed.
+
+### Next Milestone
+
+- v0.7.0: Source Record Persistence after approval.
 
 ## [0.5.0] - 2026-06-29
 

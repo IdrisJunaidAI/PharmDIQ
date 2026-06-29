@@ -37,6 +37,9 @@ describe("getHealthSnapshot", () => {
     expect(health.retryPolicy.status).toBe("configured");
     expect(health.paginationHelper.status).toBe("configured");
     expect(health.tokenRefresh.status).toBe("placeholder");
+    expect(health.outlookEmailRetrieval.status).toBe("configured");
+    expect(health.retrievalMode.status).toBe("mocked");
+    expect(health.liveMailboxAccess.status).toBe("placeholder");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -65,7 +68,26 @@ describe("getHealthSnapshot", () => {
     expect(health.retryPolicy.status).toBe("configured");
     expect(health.paginationHelper.status).toBe("configured");
     expect(health.tokenRefresh.status).toBe("placeholder");
+    expect(health.outlookEmailRetrieval.status).toBe("configured");
+    expect(health.retrievalMode.status).toBe("mocked");
+    expect(health.liveMailboxAccess.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
+  });
+
+  it("reports live Outlook retrieval readiness safely when explicitly configured", () => {
+    const health = getHealthSnapshot(
+      {
+        ...configuredEnv,
+        OUTLOOK_EMAIL_RETRIEVAL_MODE: "live",
+        MICROSOFT_GRAPH_PROVIDER_ACCOUNT_ID: "founder@pharmdiq.test"
+      },
+      new Date("2026-06-28T12:00:00.000Z")
+    );
+
+    expect(health.outlookEmailRetrieval.status).toBe("configured");
+    expect(health.retrievalMode.status).toBe("configured");
+    expect(health.liveMailboxAccess.status).toBe("configured");
+    expect(JSON.stringify(health)).not.toContain("client-secret");
   });
 
   it("reports weak encryption keys as placeholder safely", () => {
@@ -105,6 +127,9 @@ describe("GET /api/health", () => {
         retryPolicy: expect.objectContaining({ status: expect.any(String) }),
         paginationHelper: expect.objectContaining({ status: expect.any(String) }),
         tokenRefresh: expect.objectContaining({ status: expect.any(String) }),
+        outlookEmailRetrieval: expect.objectContaining({ status: expect.any(String) }),
+        retrievalMode: expect.objectContaining({ status: expect.any(String) }),
+        liveMailboxAccess: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

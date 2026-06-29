@@ -17,6 +17,7 @@ const statusLabels: Record<ConfigurationStatus, string> = {
   configured: "Configured",
   missing: "Missing",
   placeholder: "Placeholder",
+  mocked: "Mocked",
   healthy: "Healthy",
   unavailable: "Unavailable"
 };
@@ -25,6 +26,7 @@ const statusClassNames: Record<ConfigurationStatus, string> = {
   configured: "badge status-completed",
   missing: "badge status-overdue",
   placeholder: "badge status-scheduled",
+  mocked: "badge status-scheduled",
   healthy: "badge status-completed",
   unavailable: "badge status-overdue"
 };
@@ -40,6 +42,9 @@ const componentIcons = {
   retryPolicy: Repeat2,
   paginationHelper: ServerCog,
   tokenRefresh: RefreshCw,
+  outlookEmailRetrieval: Activity,
+  retrievalMode: Repeat2,
+  liveMailboxAccess: ShieldCheck,
   scheduler: TimerReset
 };
 
@@ -105,6 +110,9 @@ export default function AdminHealthPage() {
         <HealthCard title="Retry Policy" component={health.retryPolicy} icon="retryPolicy" />
         <HealthCard title="Pagination Helper" component={health.paginationHelper} icon="paginationHelper" />
         <HealthCard title="Token Refresh" component={health.tokenRefresh} icon="tokenRefresh" />
+        <HealthCard title="Outlook Email Retrieval" component={health.outlookEmailRetrieval} icon="outlookEmailRetrieval" />
+        <HealthCard title="Retrieval Mode" component={health.retrievalMode} icon="retrievalMode" />
+        <HealthCard title="Live Mailbox Access" component={health.liveMailboxAccess} icon="liveMailboxAccess" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

@@ -29,7 +29,7 @@ sequenceDiagram
     Callback->>Repository: Save encrypted credential metadata
     Repository->>Audit: Record credential saved
     Dashboard->>Health: Request safe readiness status
-    Health-->>Dashboard: Configured, Missing, Placeholder, Healthy, or Unavailable only
+    Health-->>Dashboard: Configured, Missing, Placeholder, Mocked, Healthy, or Unavailable only
 ```
 
 ## B. Microsoft Graph Client SDK Request Boundary
@@ -57,9 +57,40 @@ sequenceDiagram
     Client-->>Service: Typed data or safe typed error
 ```
 
-## C. Future Outlook Email Ingestion Flow
+## C. Outlook Email Preview Retrieval Flow
 
-This is future planned architecture. It is not implemented in Subfeature 2.2, Subfeature 2.2.1, or Subfeature 2.3.
+Subfeature 2.4 implements this metadata-only retrieval flow. It does not persist source records, retrieve full email bodies, mutate the mailbox, or perform AI task extraction.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant API as Outlook Email Preview API
+    participant Service as Outlook Email Retrieval Service
+    participant GraphClient as Microsoft Graph Client SDK
+    participant Repository as Credential Repository
+    participant Graph as Microsoft Graph /me/messages
+    participant Normalizer as Email Metadata Normalizer
+    participant Health as Health Check
+
+    API->>Service: Retrieve recent email previews with limit and correlation ID
+    alt Mock mode
+        Service-->>API: Safe mocked normalized previews
+    else Live mode
+        Service->>GraphClient: Paginate /me/messages with selected metadata fields
+        GraphClient->>Repository: Load encrypted credential boundary
+        Repository-->>GraphClient: Server-side token material only
+        GraphClient->>Graph: Read-only Mail.Read request
+        Graph-->>GraphClient: Metadata and bodyPreview only
+        GraphClient-->>Service: Typed page results
+        Service->>Normalizer: Normalize sender, recipients, preview, and safe metadata
+        Normalizer-->>API: Normalized outlook_email previews
+    end
+    API-->>Health: Retrieval mode remains safe status only
+```
+
+## D. Future Outlook Email Ingestion Flow
+
+This is future planned architecture. Source record persistence, task extraction, and deduplication are not implemented in Subfeature 2.4.
 
 ```mermaid
 sequenceDiagram

@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, human approval workflow, Microsoft Graph client infrastructure, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, human approval workflow, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -15,7 +15,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
-- Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, and Microsoft Graph Client SDK for future Microsoft 365 integrations.
+- Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 
 ## Technology Stack
@@ -27,7 +27,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Zod validation
 - AES-256-GCM credential encryption using Node.js crypto primitives
 - OpenAI-compatible task extraction service boundary
-- Microsoft Graph Client SDK, Zoom, and Twilio connector scaffolds
+- Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
 
@@ -54,6 +54,14 @@ pnpm dev
 
 Open `http://localhost:3000`.
 
+Outlook email preview retrieval defaults to safe mock mode:
+
+```bash
+OUTLOOK_EMAIL_RETRIEVAL_MODE=mock
+```
+
+Live Outlook retrieval is opt-in and requires encrypted Microsoft credentials plus `MICROSOFT_GRAPH_PROVIDER_ACCOUNT_ID`.
+
 ## Database
 
 PharmDIQ is designed for PostgreSQL. Set `DATABASE_URL` in `.env.local`, then run:
@@ -75,7 +83,11 @@ pnpm build
 
 ## Health Check
 
-Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, healthy, or unavailable status values.
+Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, mocked, healthy, or unavailable status values.
+
+## Outlook Email Preview API
+
+`GET /api/integrations/microsoft/outlook/emails` returns safe normalized Outlook email previews. It supports `limit` and `pageSize` query parameters, defaults to mock mode for local development, and does not persist source records, retrieve full email bodies, modify mailbox state, or perform AI task extraction.
 
 ## Development Governance
 
@@ -83,7 +95,7 @@ PharmDIQ follows a gated SDLC. Each phase must stop after completion for review,
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer and Microsoft Graph Client SDK: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, and secret-free logging hooks. Live Outlook ingestion remains blocked until review and approval.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, and Outlook email preview retrieval: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, and mock-first local testing. Source record persistence and AI extraction remain blocked until review and approval.
 
 ## Project Documentation
 
@@ -110,7 +122,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.3 Microsoft Graph Client SDK. Next controlled subfeature: 2.4 Outlook Email Retrieval.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.4 Outlook Email Retrieval. Next controlled subfeature: 2.5 Source Record Persistence.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

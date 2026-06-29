@@ -100,12 +100,30 @@ Implemented scope:
 
 Subfeature 2.3 does not implement Outlook email retrieval, calendar ingestion, Teams ingestion, source record persistence, AI task extraction, or deployment.
 
+## Subfeature 2.4: Outlook Email Retrieval
+
+Implemented scope:
+
+- Read-only Outlook email preview retrieval service.
+- Safe mock retrieval mode for local development and tests.
+- Future live retrieval boundary through the Microsoft Graph Client SDK.
+- Microsoft Graph `/me/messages` field selection limited to email metadata and `bodyPreview`.
+- Normalized `outlook_email` model with sender, recipients, timestamps, importance, attachment flag, preview, safe links, and metadata.
+- Server-side API route at `GET /api/integrations/microsoft/outlook/emails`.
+- Query validation for `limit` and `pageSize` with maximum limit enforcement.
+- Health dashboard fields for Outlook Email Retrieval, Retrieval Mode, and Live Mailbox Access.
+
+Subfeature 2.4 does not implement calendar ingestion, Teams ingestion, source record persistence, AI task extraction, task deduplication, email sending, mailbox mutation, or deployment.
+
 ## Security Rules
 
 - Do not send emails.
 - Do not modify calendar events.
 - Do not delete messages.
 - Do not mark messages as read.
+- Do not retrieve full email bodies.
+- Do not persist source records until Subfeature 2.5 is approved.
+- Do not run AI task extraction against email previews until a later approved subfeature.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.
 - Persist refresh tokens only after encrypted token storage is implemented.

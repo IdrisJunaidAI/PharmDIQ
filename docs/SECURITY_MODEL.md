@@ -52,6 +52,21 @@ The SDK security rules are:
 - Return typed safe errors with provider, correlation ID, retryable flag, and status code where available.
 - Retry only safe retryable requests unless unsafe retry is explicitly configured by a server-side caller.
 
+## Outlook Email Retrieval
+
+Subfeature 2.4 adds read-only Outlook email preview retrieval. It retrieves selected metadata fields and `bodyPreview` only.
+
+Security rules:
+
+- Use mock mode by default for local development and automated tests.
+- Use live mode only when explicitly configured.
+- Use `Mail.Read` only; do not request write scopes.
+- Do not retrieve full email bodies, unique bodies, attachments, or MIME content.
+- Do not send email, delete messages, mark messages as read, move messages, or update mailbox state.
+- Do not persist source records until the approved source persistence subfeature.
+- Do not run AI task extraction against Outlook previews until the approved extraction subfeature.
+- Do not expose access tokens, refresh tokens, authorization headers, encryption metadata, or raw mailbox payloads in frontend components, API responses, logs, errors, tests, or documentation.
+
 ## Approval Controls
 
 PharmDIQ must never send:

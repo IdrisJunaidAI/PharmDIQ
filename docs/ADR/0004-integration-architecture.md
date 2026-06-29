@@ -12,6 +12,8 @@ The credential repository supports save, load, update, rotate, revoke, delete, l
 
 Subfeature 2.3 adds a Microsoft Graph Client SDK transport layer. Microsoft 365 services must call this SDK instead of constructing Microsoft Graph requests directly. The SDK fixes the base URL to Microsoft Graph, accepts only safe relative paths, retrieves tokens through the credential repository, exposes typed safe errors, supports retry and throttling rules, and provides a pagination helper for `@odata.nextLink`.
 
+Subfeature 2.4 adds an Outlook Email Retrieval service above the Microsoft Graph Client SDK. The service normalizes selected `/me/messages` metadata into `outlook_email` previews, supports explicit mock mode, and keeps live mailbox access behind encrypted credential and review gates. It does not persist source records or perform AI task extraction.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.
@@ -25,10 +27,12 @@ Subfeature 2.3 adds a Microsoft Graph Client SDK transport layer. Microsoft 365 
 - Repository abstractions make persistent and local-development behavior easier to separate.
 - Integration readiness can be reported through health checks without exposing secrets.
 - Future Microsoft 365 integrations share one request, retry, throttling, error, and pagination boundary.
+- Email preview retrieval is separated from future source persistence and extraction workflows.
 
 ## Future Considerations
 
 - Add provider-specific rate limit and retry policies beyond the Microsoft Graph SDK defaults.
 - Add connector-level source record normalization.
+- Add Outlook source record persistence as a separate approved subfeature.
 - Add per-provider consent and scope governance.
 - Add integration-level operational dashboards.

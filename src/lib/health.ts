@@ -2,8 +2,9 @@ import packageJson from "../../package.json";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
+import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email-retrieval";
 
-export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "healthy" | "unavailable";
+export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "mocked" | "healthy" | "unavailable";
 export type OverallHealthStatus = "healthy" | "degraded";
 
 export interface HealthComponent {
@@ -27,6 +28,9 @@ export interface HealthSnapshot {
   retryPolicy: HealthComponent;
   paginationHelper: HealthComponent;
   tokenRefresh: HealthComponent;
+  outlookEmailRetrieval: HealthComponent;
+  retrievalMode: HealthComponent;
+  liveMailboxAccess: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -123,6 +127,7 @@ export function getHealthSnapshot(
   const encryption = summarizeEncryption(env);
   const tokenRepository = summarizeTokenRepository(env);
   const graphClientHealth = getMicrosoftGraphClientHealth();
+  const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -141,6 +146,9 @@ export function getHealthSnapshot(
     graphClientHealth.retryPolicy,
     graphClientHealth.paginationHelper,
     graphClientHealth.tokenRefresh,
+    outlookEmailHealth.outlookEmailRetrieval,
+    outlookEmailHealth.retrievalMode,
+    outlookEmailHealth.liveMailboxAccess,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -163,6 +171,9 @@ export function getHealthSnapshot(
     retryPolicy: graphClientHealth.retryPolicy,
     paginationHelper: graphClientHealth.paginationHelper,
     tokenRefresh: graphClientHealth.tokenRefresh,
+    outlookEmailRetrieval: outlookEmailHealth.outlookEmailRetrieval,
+    retrievalMode: outlookEmailHealth.retrievalMode,
+    liveMailboxAccess: outlookEmailHealth.liveMailboxAccess,
     scheduler,
     buildMetadata,
     overallHealth
