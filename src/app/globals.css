@@ -640,6 +640,48 @@ dd {
   gap: 16px;
 }
 
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.health-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.health-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.health-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.health-title h3 {
+  margin: 0;
+}
+
+.health-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
 .integration-card {
   display: grid;
   gap: 14px;
@@ -739,7 +781,8 @@ dd {
 
 @media (max-width: 1180px) {
   .metric-grid,
-  .integration-grid {
+  .integration-grid,
+  .health-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -788,6 +831,7 @@ dd {
 @media (max-width: 680px) {
   .metric-grid,
   .integration-grid,
+  .health-grid,
   .form-grid.two,
   .form-grid.three {
     grid-template-columns: 1fr;

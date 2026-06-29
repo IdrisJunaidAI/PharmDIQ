@@ -1,0 +1,115 @@
+import { Activity, Database, KeyRound, ServerCog, ShieldCheck, TimerReset } from "lucide-react";
+import { getHealthSnapshot, type ConfigurationStatus, type HealthComponent } from "@/lib/health";
+
+export const dynamic = "force-dynamic";
+
+const statusLabels: Record<ConfigurationStatus, string> = {
+  configured: "Configured",
+  missing: "Missing",
+  placeholder: "Placeholder"
+};
+
+const statusClassNames: Record<ConfigurationStatus, string> = {
+  configured: "badge status-completed",
+  missing: "badge status-overdue",
+  placeholder: "badge status-scheduled"
+};
+
+const componentIcons = {
+  microsoftGraph: ShieldCheck,
+  database: Database,
+  openAI: Activity,
+  tokenStorage: KeyRound,
+  scheduler: TimerReset
+};
+
+function HealthCard({
+  title,
+  component,
+  icon
+}: {
+  title: string;
+  component: HealthComponent;
+  icon: keyof typeof componentIcons;
+}) {
+  const Icon = componentIcons[icon];
+
+  return (
+    <article className="health-card">
+      <div className="panel-header">
+        <div className="health-title">
+          <span className="health-icon">
+            <Icon size={17} aria-hidden="true" />
+          </span>
+          <h3>{title}</h3>
+        </div>
+        <span className={statusClassNames[component.status]}>{statusLabels[component.status]}</span>
+      </div>
+      <p>{component.message}</p>
+    </article>
+  );
+}
+
+export default function AdminHealthPage() {
+  const health = getHealthSnapshot();
+
+  return (
+    <div className="page-stack">
+      <section className="page-heading">
+        <p className="eyebrow">Internal System Health</p>
+        <h2>PharmDIQ health check</h2>
+        <p>Safe diagnostics for local configuration, service readiness, and build metadata.</p>
+      </section>
+
+      <section className="detail-header">
+        <div>
+          <p className="eyebrow">{health.appName}</p>
+          <h2>{health.overallHealth === "healthy" ? "System healthy" : "System degraded"}</h2>
+          <p>
+            Version {health.appVersion} | {health.environment} | {health.timestamp}
+          </p>
+        </div>
+        <span className={health.overallHealth === "healthy" ? "badge status-completed" : "badge status-scheduled"}>
+          {health.overallHealth}
+        </span>
+      </section>
+
+      <section className="health-grid">
+        <HealthCard title="Microsoft Graph" component={health.microsoftGraph} icon="microsoftGraph" />
+        <HealthCard title="Database" component={health.database} icon="database" />
+        <HealthCard title="OpenAI" component={health.openAI} icon="openAI" />
+        <HealthCard title="Token Storage" component={health.tokenStorage} icon="tokenStorage" />
+        <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
+      </section>
+
+      <section className="panel">
+        <div className="panel-header">
+          <h3>Runtime and build metadata</h3>
+          <ServerCog size={19} aria-hidden="true" />
+        </div>
+        <dl className="settings-list">
+          <div>
+            <dt>Node.js</dt>
+            <dd>{health.nodeVersion}</dd>
+          </div>
+          <div>
+            <dt>Package version</dt>
+            <dd>{health.buildMetadata.packageVersion}</dd>
+          </div>
+          <div>
+            <dt>Commit metadata</dt>
+            <dd>{statusLabels[health.buildMetadata.commit]}</dd>
+          </div>
+          <div>
+            <dt>Branch metadata</dt>
+            <dd>{statusLabels[health.buildMetadata.branch]}</dd>
+          </div>
+          <div>
+            <dt>API endpoint</dt>
+            <dd>/api/health</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  );
+}

@@ -71,6 +71,10 @@ pnpm test
 pnpm build
 ```
 
+## Health Check
+
+Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only configured, missing, or placeholder status values.
+
 ## Development Governance
 
 PharmDIQ follows a gated SDLC. Each phase must stop after completion for review, testing, security validation, documentation updates, bug fixes, and User Acceptance Testing readiness. Deployment is never automatic and requires an explicit user approval after a deployment readiness report.

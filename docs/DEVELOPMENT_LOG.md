@@ -196,3 +196,62 @@ After every future completed subfeature, update this document before stopping fo
 - Add mocked Microsoft Graph email ingestion tests before live credentials are used.
 
 **Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion, scoped safely only after token persistence strategy is approved.
+
+### Pre-2.2 Health Check Dashboard
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** Pre-2.2 Health Check Dashboard
+
+**Objective:** Add a lightweight internal health dashboard and safe health API so local app readiness, environment configuration, Microsoft Graph setup, database placeholder status, token storage status, scheduler placeholder status, and build metadata can be verified before Outlook ingestion work begins.
+
+**Files Added:**
+
+- `src/app/admin/health/page.tsx`
+- `src/app/api/health/route.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Files Modified:**
+
+- `README.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `src/app/globals.css`
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `4` test files and `13` tests.
+- Production build passed and included dynamic `/admin/health` and `/api/health` routes.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Health checks report configuration presence only and do not open database or external network connections.
+- Scheduler status is intentionally a placeholder.
+- Token storage remains a placeholder until encrypted persistence is implemented.
+- The dashboard is an internal route but does not yet have production authentication or RBAC protection.
+
+**Outstanding Tasks:**
+
+- Add authentication and RBAC before exposing `/admin/health` in production.
+- Add live database connectivity checks after PostgreSQL setup is finalized.
+- Replace token storage placeholder after encrypted persistence is implemented.
+- Add production scheduler verification once cron infrastructure exists.
+
+**Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion, without live ingestion until token persistence is implemented or mocked ingestion is explicitly approved.
