@@ -20,6 +20,8 @@ Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.2.1 is complete and 
 
 After every future completed subfeature, update this document before stopping for user review. The phase completion report must reference the latest entry in this log.
 
+`CHANGELOG.md` is the official release history. This development log remains the detailed engineering journal for subfeatures, validation gates, limitations, and next-step readiness.
+
 ## Completed Subfeatures
 
 ### Subfeature 2.1 Microsoft OAuth Setup

@@ -84,8 +84,9 @@ PharmDIQ follows a gated SDLC. Each phase must stop after completion for review,
 
 PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Subfeature 2.2 adds the enterprise credential management layer: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, and safe health reporting. Live Outlook ingestion remains blocked until credential persistence is migrated and approved.
 
-## Documentation
+## Project Documentation
 
+- [Changelog](CHANGELOG.md)
 - [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [SDLC Governance](docs/SDLC_GOVERNANCE.md)
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
