@@ -19,6 +19,23 @@ Credentials must be stored in `.env.local` for local development or deployment s
 
 Required secret placeholders live in `.env.example`.
 
+## Enterprise Credential Management
+
+Subfeature 2.2 adds a reusable credential management layer:
+
+- AES-256-GCM encryption using Node.js crypto primitives.
+- Random IV generation for every encryption operation.
+- Authentication tag validation during decryption.
+- Versioned encrypted payload format for future rotation.
+- Provider-agnostic credential repository interfaces.
+- Credential lifecycle statuses: Active, Pending Refresh, Expired, Revoked, and Invalid.
+- Credential state machine with typed rejection for invalid transitions.
+- Audit placeholders for credential saved, updated, refreshed, revoked, deleted, and rotated events.
+
+PharmDIQ must never expose access tokens, refresh tokens, encryption keys, IVs, authentication tags, OAuth authorization codes, or provider secrets through browser storage, logs, health endpoints, dashboard pages, or public API responses.
+
+Credential state transition audit events include user ID, provider, credential ID, correlation ID, action, result, source status, target status, and timestamp. They must never include credential secrets.
+
 ## Approval Controls
 
 PharmDIQ must never send:

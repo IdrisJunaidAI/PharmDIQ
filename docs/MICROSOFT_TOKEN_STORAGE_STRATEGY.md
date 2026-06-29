@@ -1,6 +1,6 @@
 # Microsoft Token Storage Strategy
 
-PharmDIQ must treat Microsoft OAuth access tokens and refresh tokens as high-risk credentials. This strategy must be implemented before any live Outlook email ingestion or calendar ingestion begins.
+PharmDIQ must treat Microsoft OAuth access tokens and refresh tokens as high-risk credentials. Subfeature 2.2 implements the reusable encryption service, credential repository, lifecycle statuses, audit placeholders, and Prisma schema needed before any live Outlook email ingestion or calendar ingestion begins.
 
 ## Why Tokens Must Not Be Exposed
 
@@ -49,19 +49,19 @@ Recommended approach:
 - Use authenticated encryption such as AES-256-GCM.
 - Generate a unique nonce or IV for every encrypted token payload.
 - Store ciphertext, IV, auth tag, key version, and token metadata separately from non-sensitive integration display fields.
-- Keep `TOKEN_ENCRYPTION_KEY` or KMS credentials outside the repository.
+- Keep `MICROSOFT_TOKEN_ENCRYPTION_KEY` or KMS credentials outside the repository.
 - Fail closed if encryption configuration is missing in environments that attempt live ingestion.
 
 Minimum local-development approach:
 
-- Use `TOKEN_ENCRYPTION_KEY` as a base64-encoded 32-byte secret.
+- Use `MICROSOFT_TOKEN_ENCRYPTION_KEY` as a base64-encoded 32-byte secret.
 - Encrypt access and refresh tokens before writing to PostgreSQL.
 - Decrypt only server-side when calling Microsoft Graph.
 
 ## Required Environment Variables
 
 - `DATABASE_URL`: PostgreSQL connection string for token persistence.
-- `TOKEN_ENCRYPTION_KEY`: Base64 32-byte key for local encrypted token storage or KMS bootstrap.
+- `MICROSOFT_TOKEN_ENCRYPTION_KEY`: Base64 32-byte key for local encrypted Microsoft token storage or KMS bootstrap.
 - `MICROSOFT_CLIENT_ID`: Microsoft Entra app registration client ID.
 - `MICROSOFT_CLIENT_SECRET`: Microsoft Entra client secret value.
 - `MICROSOFT_TENANT_ID`: Microsoft tenant ID.
@@ -73,49 +73,38 @@ Production may also require KMS-specific environment variables, depending on the
 
 ## Database Fields Needed
 
-The existing `Integration` model already includes several token-adjacent fields:
+Subfeature 2.2 introduces the `IntegrationCredential` model. It supports:
 
-- `provider`
-- `status`
-- `displayName`
-- `scopes`
-- `tokenEncryptedBytes`
-- `refreshEncryptedBytes`
-- `expiresAt`
-- `lastSyncedAt`
-- `config`
-
-Before live ingestion, token persistence should explicitly support:
-
+- Credential ID.
 - Connected Microsoft user ID.
+- Provider.
+- Provider account ID.
 - Microsoft tenant ID.
-- Microsoft account email or principal name.
 - Encrypted access token ciphertext.
 - Encrypted refresh token ciphertext.
 - Access token expiry.
-- Refresh token last refreshed timestamp.
-- Granted scopes.
+- Granted scope list.
+- Credential status.
 - Encryption key version.
-- Encryption IV or nonce.
-- Encryption auth tag if not embedded in ciphertext.
-- Token revocation status.
-- Last token refresh error.
-- Last successful Microsoft Graph call timestamp.
-- Audit actor and timestamp for connect, refresh, revoke, and failure events.
+- Last refresh timestamp.
+- Last used timestamp.
+- Created, updated, and revoked timestamps.
 
-These fields may be added directly to `Integration` or split into a dedicated token table if multiple accounts per company or per user need to be supported.
+The encrypted payload format contains IV and authentication tag material inside the serialized encrypted payload. Those values must never be returned by health endpoints or public API responses.
 
 ## Token Refresh Flow
 
 1. Server-side service loads the integration record.
 2. Service confirms the integration is connected and not revoked.
-3. Service decrypts the refresh token only in server memory.
-4. Service requests a new access token from Microsoft.
-5. Service encrypts the new access token and refresh token if Microsoft rotates it.
-6. Service updates expiry, refresh timestamp, and key version metadata.
-7. Service writes an audit log event.
-8. Service calls Microsoft Graph with the access token.
-9. Service discards decrypted token values after use.
+3. Credential state machine validates `Active -> Pending Refresh -> Refreshing`.
+4. Service decrypts the refresh token only in server memory.
+5. Service requests a new access token from Microsoft.
+6. Service encrypts the new access token and refresh token if Microsoft rotates it.
+7. Service transitions `Refreshing -> Active` or `Refreshing -> Expired`.
+8. Service updates expiry, refresh timestamp, and key version metadata.
+9. Service writes an audit log event.
+10. Service calls Microsoft Graph with the access token.
+11. Service discards decrypted token values after use.
 
 If refresh fails, PharmDIQ should:
 
@@ -139,6 +128,23 @@ Revocation requirements:
 - Mark affected source ingestion jobs as disabled.
 - Write audit logs for disconnect, revoke, reauthorize, and failed refresh events.
 
+## Credential State Machine
+
+Subfeature 2.2.1 formalizes credential lifecycle transitions:
+
+- `Active -> Pending Refresh`
+- `Pending Refresh -> Refreshing`
+- `Refreshing -> Active`
+- `Refreshing -> Expired`
+- `Active -> Expired`
+- `Expired -> Revoked`
+- `Active -> Revoked`
+- `Pending Refresh -> Revoked`
+- `Refreshing -> Revoked`
+- Any non-invalid state may transition to `Invalid`.
+
+Terminal statuses are `Revoked` and `Invalid`. `Revoked` may transition only to `Invalid` for a security override; `Invalid` has no outgoing transitions.
+
 ## Audit Logging Requirements
 
 Audit logs must be written for:
@@ -157,11 +163,11 @@ Audit logs must not include token values, authorization codes, client secrets, r
 
 ## Required Before Live Outlook Email Ingestion
 
-Before Subfeature 2.2 uses real Outlook email data, implement:
+Before any future subfeature uses real Outlook email data, implement:
 
-- Encrypted token persistence.
-- Server-only token decrypt/refresh service.
-- Database migration for required token metadata.
+- Apply and verify the database migration for `IntegrationCredential`.
+- Confirm `MICROSOFT_TOKEN_ENCRYPTION_KEY` is configured with a strong key.
+- Connect the Microsoft OAuth callback to the credential repository.
 - Sanitized audit logging for connect, refresh, and failure events.
 - Reauth/error status handling.
 - Microsoft Graph client wrapper that never exposes tokens to the browser.

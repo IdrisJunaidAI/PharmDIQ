@@ -1,4 +1,4 @@
-import { Activity, Database, KeyRound, ServerCog, ShieldCheck, TimerReset } from "lucide-react";
+import { Activity, Database, KeyRound, LockKeyhole, ServerCog, ShieldCheck, TimerReset } from "lucide-react";
 import { getHealthSnapshot, type ConfigurationStatus, type HealthComponent } from "@/lib/health";
 
 export const dynamic = "force-dynamic";
@@ -6,20 +6,24 @@ export const dynamic = "force-dynamic";
 const statusLabels: Record<ConfigurationStatus, string> = {
   configured: "Configured",
   missing: "Missing",
-  placeholder: "Placeholder"
+  placeholder: "Placeholder",
+  weak: "Weak"
 };
 
 const statusClassNames: Record<ConfigurationStatus, string> = {
   configured: "badge status-completed",
   missing: "badge status-overdue",
-  placeholder: "badge status-scheduled"
+  placeholder: "badge status-scheduled",
+  weak: "badge status-overdue"
 };
 
 const componentIcons = {
   microsoftGraph: ShieldCheck,
   database: Database,
   openAI: Activity,
-  tokenStorage: KeyRound,
+  credentialStorage: KeyRound,
+  encryption: LockKeyhole,
+  tokenRepository: KeyRound,
   scheduler: TimerReset
 };
 
@@ -78,7 +82,9 @@ export default function AdminHealthPage() {
         <HealthCard title="Microsoft Graph" component={health.microsoftGraph} icon="microsoftGraph" />
         <HealthCard title="Database" component={health.database} icon="database" />
         <HealthCard title="OpenAI" component={health.openAI} icon="openAI" />
-        <HealthCard title="Token Storage" component={health.tokenStorage} icon="tokenStorage" />
+        <HealthCard title="Credential Storage" component={health.credentialStorage} icon="credentialStorage" />
+        <HealthCard title="Encryption" component={health.encryption} icon="encryption" />
+        <HealthCard title="Token Repository" component={health.tokenRepository} icon="tokenRepository" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

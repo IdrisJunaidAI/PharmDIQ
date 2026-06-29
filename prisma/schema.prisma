@@ -33,6 +33,15 @@ enum IntegrationStatus {
   ERROR
 }
 
+enum CredentialLifecycleStatus {
+  ACTIVE
+  PENDING_REFRESH
+  REFRESHING
+  EXPIRED
+  REVOKED
+  INVALID
+}
+
 enum TaskSource {
   OUTLOOK_EMAIL
   OUTLOOK_CALENDAR
@@ -134,6 +143,7 @@ model User {
   reportsPrepared Report[]  @relation("ReportPreparedBy")
   approvals        Approval[] @relation("ApprovalRequestedBy")
   auditLogs        AuditLog[]
+  integrationCredentials IntegrationCredential[]
 }
 
 model Company {
@@ -168,6 +178,30 @@ model Integration {
   sourceRecords SourceRecord[]
 
   @@index([provider, status])
+}
+
+model IntegrationCredential {
+  id                    String                    @id @default(cuid())
+  userId                String
+  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider              String
+  providerAccountId     String
+  encryptedAccessToken  String                    @db.Text
+  encryptedRefreshToken String?                   @db.Text
+  expiresAt             DateTime?
+  scope                 String[]
+  tenantId              String?
+  status                CredentialLifecycleStatus @default(ACTIVE)
+  encryptionVersion     String
+  lastRefresh           DateTime?
+  lastUsed              DateTime?
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+  revokedAt             DateTime?
+
+  @@unique([userId, provider, providerAccountId])
+  @@index([provider, status])
+  @@index([expiresAt])
 }
 
 model Task {

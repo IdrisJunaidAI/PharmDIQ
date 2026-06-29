@@ -25,7 +25,8 @@ Add real values only to `.env.local` for local development or to the deployment 
 - `NEXTAUTH_SECRET`: Future authentication session secret.
 - `APP_BASE_URL`: Local or production application URL.
 - `CRON_SECRET`: Bearer secret for scheduled report endpoint.
-- `TOKEN_ENCRYPTION_KEY`: Base64 32-byte key for future encrypted token storage.
+- `MICROSOFT_TOKEN_ENCRYPTION_KEY`: Base64 32-byte key for Microsoft credential encryption in Subfeature 2.2.
+- `TOKEN_ENCRYPTION_KEY`: Legacy placeholder for future generalized credential key migration.
 
 ## Microsoft Graph Scope Policy
 
@@ -48,6 +49,10 @@ PharmDIQ must not send email, modify calendar events, delete messages, or mark m
 Never commit `.env.local`, access tokens, refresh tokens, client secrets, tenant secrets, or OAuth authorization codes.
 
 Subfeature 2.1 stores no Microsoft tokens. Encrypted token persistence must be implemented before live ingestion.
+
+## Credential Encryption Policy
+
+`MICROSOFT_TOKEN_ENCRYPTION_KEY` is required before Microsoft tokens can be persisted. The key must provide at least 32 bytes of key material and must not be a placeholder, short value, repeated string, or common weak secret. Health checks report only `Configured`, `Missing`, or `Weak`.
 
 ## Local Development
 

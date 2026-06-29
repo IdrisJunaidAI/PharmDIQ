@@ -14,6 +14,7 @@ The Prisma schema lives at `prisma/schema.prisma` and targets PostgreSQL.
 - `Approval`: draft external actions requiring human approval.
 - `SourceRecord`: raw and normalized source communication records.
 - `NotificationHistory`: delivery attempts and notification records.
+- `IntegrationCredential`: encrypted provider credentials with lifecycle status, expiry, scope, tenant, rotation, refresh, usage, and revocation metadata.
 
 ## Task Fields
 
@@ -54,3 +55,39 @@ Generate the Prisma client:
 ```bash
 pnpm db:generate
 ```
+
+## IntegrationCredential Fields
+
+The `IntegrationCredential` model includes:
+
+- `id`
+- `userId`
+- `provider`
+- `providerAccountId`
+- `encryptedAccessToken`
+- `encryptedRefreshToken`
+- `expiresAt`
+- `scope`
+- `tenantId`
+- `status`
+- `encryptionVersion`
+- `lastRefresh`
+- `lastUsed`
+- `createdAt`
+- `updatedAt`
+- `revokedAt`
+
+Plaintext tokens must never be stored.
+
+## Credential Lifecycle Statuses
+
+Credential lifecycle statuses are:
+
+- `Active`
+- `Pending Refresh`
+- `Refreshing`
+- `Expired`
+- `Revoked`
+- `Invalid`
+
+Valid transitions are enforced in application code by the credential state machine before provider token refresh or revocation workflows proceed.

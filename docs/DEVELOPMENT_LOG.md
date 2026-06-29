@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.2 is pending and must not begin until this development log is updated and the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.2.1 is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -255,3 +255,140 @@ After every future completed subfeature, update this document before stopping fo
 - Add production scheduler verification once cron infrastructure exists.
 
 **Next Planned Subfeature:** Subfeature 2.2 Outlook Email Ingestion, without live ingestion until token persistence is implemented or mocked ingestion is explicitly approved.
+
+### Subfeature 2.2 Enterprise Identity and Credential Management Layer
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** 2.2 Enterprise Identity and Credential Management Layer
+
+**Objective:** Build the reusable enterprise identity and credential management foundation for future integrations without implementing Outlook email ingestion, calendar ingestion, Microsoft Graph email retrieval, Teams, Zoom, SMS, or deployment.
+
+**Files Added:**
+
+- `docs/ADR/0001-system-architecture.md`
+- `docs/ADR/0002-authentication-strategy.md`
+- `docs/ADR/0003-token-storage-strategy.md`
+- `docs/ADR/0004-integration-architecture.md`
+- `src/lib/__tests__/credential-management.test.ts`
+- `src/lib/credentials/audit.ts`
+- `src/lib/credentials/credential-repository.ts`
+- `src/lib/credentials/encryption-service.ts`
+
+**Files Modified:**
+
+- `.env.example`
+- `README.md`
+- `docs/API_KEYS_SETUP.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/MICROSOFT_TOKEN_STORAGE_STRATEGY.md`
+- `docs/SECURITY_MODEL.md`
+- `prisma/schema.prisma`
+- `src/app/admin/health/page.tsx`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm db:generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully after adding `IntegrationCredential`.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `5` test files and `19` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Prisma schema has been updated, but a database migration must be applied before persistent credential storage works in a real database.
+- Credential refresh and revocation are placeholders and do not call provider APIs.
+- OAuth callback is not yet connected to persistent credential saving.
+- No live Outlook email ingestion, calendar ingestion, Teams, Zoom, SMS, or deployment was implemented.
+
+**Outstanding Tasks:**
+
+- Apply and verify the `IntegrationCredential` database migration.
+- Connect Microsoft OAuth token exchange to the credential repository after migration approval.
+- Add production KMS or secret-manager backed key rotation.
+- Add persistent audit logging for credential lifecycle events.
+- Add RBAC protection before using `/admin/health` in production.
+
+**Next Planned Subfeature:** Subfeature 2.3 may proceed only after this subfeature is reviewed and approved. Live Outlook ingestion remains blocked until migration and token persistence are approved.
+
+### Subfeature 2.2.1 Credential State Machine and Sequence Diagrams
+
+**Date:** 2026-06-28
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration
+
+**Subfeature:** 2.2.1 Credential State Machine and Sequence Diagrams
+
+**Objective:** Add a lightweight credential lifecycle state machine and sequence diagram documentation before Subfeature 2.2 is committed, without implementing Outlook email ingestion, calendar ingestion, Microsoft Graph email retrieval, or deployment.
+
+**Files Added:**
+
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `src/lib/__tests__/credential-state-machine.test.ts`
+- `src/lib/credentials/credential-state-machine.ts`
+
+**Files Modified:**
+
+- `README.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/MICROSOFT_TOKEN_STORAGE_STRATEGY.md`
+- `docs/SECURITY_MODEL.md`
+- `prisma/schema.prisma`
+- `src/lib/credentials/credential-repository.ts`
+
+**Tests Performed:**
+
+- `pnpm db:generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully after adding `Refreshing` to credential lifecycle statuses.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `6` test files and `24` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- The state machine prepares audit events but does not yet persist them to the database.
+- Repository methods are not yet fully wired through the state machine.
+- No live Outlook email ingestion, calendar ingestion, Microsoft Graph email retrieval, or deployment was implemented.
+
+**Outstanding Tasks:**
+
+- Persist credential transition audit events.
+- Wire repository refresh and revocation workflows through the state machine.
+- Apply and verify the credential database migration before live token persistence.
+- Keep future Outlook ingestion behind review and approval gates.
+
+**Next Planned Subfeature:** Subfeature 2.3 Microsoft Graph Client SDK may proceed only after this enhancement and Subfeature 2.2 are reviewed and approved.

@@ -7,15 +7,16 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 ## Subfeature Order
 
 1. Microsoft OAuth setup.
-2. Outlook email ingestion.
-3. Outlook calendar ingestion.
-4. Source records database model.
-5. Task candidate extraction.
-6. Task deduplication against task register.
-7. Audit logging.
-8. Integration UI updates.
-9. Testing and validation.
-10. Documentation cleanup and Phase 2 completion report.
+2. Enterprise identity and credential management layer.
+3. Outlook email ingestion.
+4. Outlook calendar ingestion.
+5. Source records database model.
+6. Task candidate extraction.
+7. Task deduplication against task register.
+8. Audit logging.
+9. Integration UI updates.
+10. Testing and validation.
+11. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -60,7 +61,23 @@ Mail.Send Mail.ReadWrite Calendars.ReadWrite
 
 Subfeature 2.1 intentionally does not persist Microsoft tokens. The callback can complete token exchange, but PharmDIQ stores only a placeholder status and never returns tokens to the browser or logs.
 
-Encrypted token persistence must be added before Subfeatures 2.2 and 2.3 can ingest live Outlook email and calendar data.
+Encrypted token persistence and migration approval are required before any future subfeature can ingest live Outlook email or calendar data.
+
+## Subfeature 2.2: Enterprise Identity and Credential Management Layer
+
+Implemented scope:
+
+- AES-256-GCM encryption service.
+- Microsoft token encryption key validation.
+- Provider-agnostic credential repository interface.
+- Credential lifecycle statuses.
+- Prisma `IntegrationCredential` schema.
+- Token refresh and revocation placeholders.
+- Credential audit event placeholders.
+- Health dashboard credential, encryption, and repository status.
+- ADR documentation for architecture, authentication, token storage, and integration strategy.
+
+Subfeature 2.2 does not implement Outlook email ingestion, calendar ingestion, Microsoft Graph email retrieval, Teams, Zoom, SMS, or deployment.
 
 ## Security Rules
 

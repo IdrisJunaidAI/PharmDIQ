@@ -24,6 +24,7 @@ Phase 1 is implemented:
 - Prisma ORM
 - PostgreSQL
 - Zod validation
+- AES-256-GCM credential encryption using Node.js crypto primitives
 - OpenAI-compatible task extraction service boundary
 - Microsoft Graph, Zoom, and Twilio connector scaffolds
 
@@ -81,7 +82,7 @@ PharmDIQ follows a gated SDLC. Each phase must stop after completion for review,
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 1 includes the schema and service boundaries needed for those controls; live integrations are intentionally gated until credentials and tenant permissions are configured.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Subfeature 2.2 adds the enterprise credential management layer: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, and safe health reporting. Live Outlook ingestion remains blocked until credential persistence is migrated and approved.
 
 ## Documentation
 
@@ -97,12 +98,17 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Database Schema](docs/DATABASE_SCHEMA.md)
 - [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
 - [Testing Plan](docs/TESTING_PLAN.md)
+- [Sequence Diagrams](docs/SEQUENCE_DIAGRAMS.md)
+- [ADR 0001 System Architecture](docs/ADR/0001-system-architecture.md)
+- [ADR 0002 Authentication Strategy](docs/ADR/0002-authentication-strategy.md)
+- [ADR 0003 Token Storage Strategy](docs/ADR/0003-token-storage-strategy.md)
+- [ADR 0004 Integration Architecture](docs/ADR/0004-integration-architecture.md)
 
 ## Roadmap
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current subfeature: 2.1 Microsoft OAuth setup.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.2.1 Credential State Machine and Sequence Diagrams.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

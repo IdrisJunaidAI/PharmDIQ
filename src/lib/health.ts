@@ -1,7 +1,8 @@
 import packageJson from "../../package.json";
+import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 
-export type ConfigurationStatus = "configured" | "missing" | "placeholder";
+export type ConfigurationStatus = "configured" | "missing" | "placeholder" | "weak";
 export type OverallHealthStatus = "healthy" | "degraded";
 
 export interface HealthComponent {
@@ -18,7 +19,9 @@ export interface HealthSnapshot {
   microsoftGraph: HealthComponent;
   database: HealthComponent;
   openAI: HealthComponent;
-  tokenStorage: HealthComponent;
+  credentialStorage: HealthComponent;
+  encryption: HealthComponent;
+  tokenRepository: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -62,15 +65,43 @@ function summarizeMicrosoftGraph(env: Record<string, string | undefined>): Healt
   return component("configured", "Microsoft Graph read-only OAuth configuration is present.");
 }
 
-function summarizeTokenStorage(env: Record<string, string | undefined>): HealthComponent {
+function summarizeCredentialStorage(env: Record<string, string | undefined>): HealthComponent {
   const databaseStatus = getConfigurationStatus(env.DATABASE_URL);
-  const encryptionStatus = getConfigurationStatus(env.TOKEN_ENCRYPTION_KEY);
+  const encryptionStatus = validateMicrosoftTokenEncryptionKey(env).status;
 
   if (databaseStatus === "missing" || encryptionStatus === "missing") {
-    return component("missing", "Encrypted token storage prerequisites are incomplete.");
+    return component("missing", "Credential storage prerequisites are incomplete.");
   }
 
-  return component("placeholder", "Token storage strategy is documented; encrypted persistence is not implemented yet.");
+  if (databaseStatus === "placeholder" || encryptionStatus === "weak") {
+    return component("placeholder", "Credential storage is not ready for live credentials.");
+  }
+
+  return component("configured", "Credential storage prerequisites are configured.");
+}
+
+function summarizeEncryption(env: Record<string, string | undefined>): HealthComponent {
+  const validation = validateMicrosoftTokenEncryptionKey(env);
+
+  if (validation.status === "configured") {
+    return component("configured", "Microsoft token encryption key is configured.");
+  }
+
+  if (validation.status === "weak") {
+    return component("weak", "Microsoft token encryption key is weak or uses a placeholder.");
+  }
+
+  return component("missing", "Microsoft token encryption key is missing.");
+}
+
+function summarizeTokenRepository(env: Record<string, string | undefined>): HealthComponent {
+  const credentialStorage = summarizeCredentialStorage(env);
+
+  if (credentialStorage.status === "configured") {
+    return component("configured", "Provider-agnostic credential repository is available.");
+  }
+
+  return component("placeholder", "Credential repository falls back to non-persistent placeholder behavior.");
 }
 
 export function getHealthSnapshot(
@@ -83,7 +114,9 @@ export function getHealthSnapshot(
     "Database connectivity is represented by configuration status only."
   );
   const openAI = component(getConfigurationStatus(env.OPENAI_API_KEY), "OpenAI configuration status only.");
-  const tokenStorage = summarizeTokenStorage(env);
+  const credentialStorage = summarizeCredentialStorage(env);
+  const encryption = summarizeEncryption(env);
+  const tokenRepository = summarizeTokenRepository(env);
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -91,7 +124,7 @@ export function getHealthSnapshot(
     branch: getConfigurationStatus(env.VERCEL_GIT_COMMIT_REF ?? env.GIT_BRANCH)
   };
 
-  const statuses = [microsoftGraph, database, openAI, tokenStorage, scheduler];
+  const statuses = [microsoftGraph, database, openAI, credentialStorage, encryption, tokenRepository, scheduler];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
     ? "healthy"
     : "degraded";
@@ -105,7 +138,9 @@ export function getHealthSnapshot(
     microsoftGraph,
     database,
     openAI,
-    tokenStorage,
+    credentialStorage,
+    encryption,
+    tokenRepository,
     scheduler,
     buildMetadata,
     overallHealth

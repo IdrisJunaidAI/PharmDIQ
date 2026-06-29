@@ -7,6 +7,7 @@ const configuredEnv = {
   DATABASE_URL: "postgresql://pharmdiq:secret@db.internal:5432/pharmdiq",
   OPENAI_API_KEY: "sk-test-value",
   TOKEN_ENCRYPTION_KEY: "base64-32-byte-test-key-value",
+  MICROSOFT_TOKEN_ENCRYPTION_KEY: "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=",
   MICROSOFT_CLIENT_ID: "client-id",
   MICROSOFT_CLIENT_SECRET: "client-secret",
   MICROSOFT_TENANT_ID: "tenant-id",
@@ -29,7 +30,9 @@ describe("getHealthSnapshot", () => {
     expect(health.microsoftGraph.status).toBe("configured");
     expect(health.database.status).toBe("configured");
     expect(health.openAI.status).toBe("configured");
-    expect(health.tokenStorage.status).toBe("placeholder");
+    expect(health.credentialStorage.status).toBe("configured");
+    expect(health.encryption.status).toBe("configured");
+    expect(health.tokenRepository.status).toBe("configured");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -51,8 +54,23 @@ describe("getHealthSnapshot", () => {
     expect(health.microsoftGraph.status).toBe("placeholder");
     expect(health.database.status).toBe("placeholder");
     expect(health.openAI.status).toBe("missing");
-    expect(health.tokenStorage.status).toBe("missing");
+    expect(health.credentialStorage.status).toBe("missing");
+    expect(health.encryption.status).toBe("missing");
+    expect(health.tokenRepository.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
+  });
+
+  it("reports weak encryption keys safely", () => {
+    const health = getHealthSnapshot(
+      {
+        NODE_ENV: "test",
+        MICROSOFT_TOKEN_ENCRYPTION_KEY: "replace_with_base64_32_byte_key"
+      },
+      new Date("2026-06-28T12:00:00.000Z")
+    );
+
+    expect(health.encryption.status).toBe("weak");
+    expect(JSON.stringify(health)).not.toContain("replace_with_base64_32_byte_key");
   });
 });
 
@@ -72,7 +90,9 @@ describe("GET /api/health", () => {
         microsoftGraph: expect.objectContaining({ status: expect.any(String) }),
         database: expect.objectContaining({ status: expect.any(String) }),
         openAI: expect.objectContaining({ status: expect.any(String) }),
-        tokenStorage: expect.objectContaining({ status: expect.any(String) }),
+        credentialStorage: expect.objectContaining({ status: expect.any(String) }),
+        encryption: expect.objectContaining({ status: expect.any(String) }),
+        tokenRepository: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)
