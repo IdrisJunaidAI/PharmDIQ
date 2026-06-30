@@ -113,7 +113,7 @@ Path: `src/domains/tasks/`
 
 Purpose:
 
-- Own task register behavior, task validation, deduplication, extraction boundaries, priority scoring, and task persistence.
+- Own task register behavior, task validation, deduplication, extraction boundaries, confidence and explainability evaluation, priority scoring, and task persistence.
 
 Belongs here:
 
@@ -122,6 +122,7 @@ Belongs here:
 - Task extraction boundary.
 - In-memory Task Candidate Extraction Engine.
 - Task Candidate schema and validator.
+- Confidence Engine, Explainability Engine, Business Rule Validator, and AI Decision Trace metadata for advisory candidates.
 - Deduplication and priority scoring.
 
 Does not belong here:

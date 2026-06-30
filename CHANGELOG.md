@@ -24,11 +24,48 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of AI Task Candidate Extraction.
+- Awaiting review of Confidence and Explainability Engine.
 
 ### Next Milestone
 
-- v0.8.3: Confidence and Explainability Engine after approval.
+- v0.9.0: Task Deduplication after approval.
+
+## [0.8.3] - 2026-06-29
+
+### Added
+
+- Confidence Engine for Task Candidate score normalization, confidence bands, low-confidence flags, and business-rule confidence caps.
+- Explainability Engine for structured explanation metadata and in-memory AI Decision Trace preparation.
+- Business Rule Validator for missing evidence, inferred owner, inferred deadline, vague next action, escalation language, executive approval language, and compliance sensitivity.
+- Health diagnostics and dashboard cards for Confidence Engine, Explainability Engine, Business Rule Validator, and AI Decision Trace.
+- Tests for confidence bands, invalid confidence values, human review flags, explanation metadata, trace shape, no Task record creation, and no secret exposure.
+
+### Changed
+
+- Extended the task domain exports to include confidence, explainability, decision trace, and business rule evaluation services.
+- Updated architecture, domain, security, sequence, Phase 2, README, and ADR 0005 documentation for explainable advisory Task Candidates.
+
+### Security
+
+- AI Decision Traces are prepared in memory only and are not persisted.
+- Confidence evaluation remains advisory and cannot bypass human review, business validation, or future approval workflows.
+- The engine does not create Task records, perform task deduplication, mutate Source Records, modify Outlook, send email, update calendars, or call real AI providers.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Task records are not created.
+- Task deduplication is not performed.
+- AI Decision Traces are not persisted.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.0: Task Deduplication after approval.
 
 ## [0.8.2] - 2026-06-29
 

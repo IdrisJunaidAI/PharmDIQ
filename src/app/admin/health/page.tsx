@@ -58,6 +58,10 @@ const componentIcons = {
   taskCandidateExtractor: BrainCircuit,
   taskExtractionPromptBuilder: ServerCog,
   taskCandidateValidator: ShieldCheck,
+  confidenceEngine: ShieldCheck,
+  explainabilityEngine: BrainCircuit,
+  businessRuleValidator: ShieldCheck,
+  aiDecisionTrace: ServerCog,
   scheduler: TimerReset
 };
 
@@ -136,6 +140,10 @@ export default function AdminHealthPage() {
         <HealthCard title="Task Candidate Extractor" component={health.taskCandidateExtractor} icon="taskCandidateExtractor" />
         <HealthCard title="Task Extraction Prompt Builder" component={health.taskExtractionPromptBuilder} icon="taskExtractionPromptBuilder" />
         <HealthCard title="Task Candidate Validator" component={health.taskCandidateValidator} icon="taskCandidateValidator" />
+        <HealthCard title="Confidence Engine" component={health.confidenceEngine} icon="confidenceEngine" />
+        <HealthCard title="Explainability Engine" component={health.explainabilityEngine} icon="explainabilityEngine" />
+        <HealthCard title="Business Rule Validator" component={health.businessRuleValidator} icon="businessRuleValidator" />
+        <HealthCard title="AI Decision Trace" component={health.aiDecisionTrace} icon="aiDecisionTrace" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

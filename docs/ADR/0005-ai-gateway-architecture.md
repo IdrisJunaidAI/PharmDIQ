@@ -24,6 +24,8 @@ Subfeature 2.6.2 adds a Prompt Builder Framework under `src/domains/ai/prompt-bu
 
 Subfeature 2.6.3 adds an in-memory Task Candidate Extraction Engine under `src/domains/tasks/`. The extractor reads immutable Source Records, builds a task extraction prompt package, calls the AI Gateway abstraction, and validates advisory Task Candidates. It does not create Task records, deduplicate tasks, mutate Source Records, modify Outlook, send email, update calendars, call live AI providers, or deploy.
 
+Subfeature 2.6.4 adds Confidence and Explainability services under `src/domains/tasks/`. The Confidence Engine normalizes scores, assigns confidence bands, applies business rule confidence caps, and flags human review needs. The Explainability Engine prepares structured rationale metadata and in-memory AI Decision Traces without persisting traces or creating Task records.
+
 ## Alternatives Considered
 
 - Call OpenAI directly from task extraction code. Rejected because it couples business logic to one provider and risks bypassing provider governance.
@@ -40,7 +42,8 @@ Subfeature 2.6.3 adds an in-memory Task Candidate Extraction Engine under `src/d
 - Prompt Builder can prepare future extraction inputs without calling providers or creating tasks.
 - Prompt packages can be versioned, reviewed, and tested before extraction is introduced.
 - Task Candidate Extraction can be tested with source records and mock AI behavior before Task persistence or deduplication exists.
-- Future confidence and explainability hardening can build on a stable candidate schema.
+- Confidence and Explainability can be tested against Task Candidates before Task persistence or deduplication exists.
+- AI Decision Traces are audit-ready metadata structures but remain in memory until a durable audit repository is separately approved.
 
 ## Security Rules
 
@@ -50,12 +53,14 @@ Subfeature 2.6.3 adds an in-memory Task Candidate Extraction Engine under `src/d
 - Treat AI output as advisory and validate structured outputs before any future persistence.
 - Do not create Task records or bypass task validation through the AI Gateway.
 - Keep Task Candidates in memory until persistence is explicitly approved.
+- Keep AI Decision Traces in memory until persistence is explicitly approved.
 - Keep low-confidence candidates flagged for human review and avoid invented due dates, owners, critical priority, or severe risk.
+- Do not let confidence bands bypass business validation, source evidence requirements, human review, or future approval workflows.
 - Do not mutate Source Records or external systems during extraction.
 
 ## Future Considerations
 
-- Add Confidence and Explainability Engine as a separate reviewed subfeature.
+- Add Task Deduplication as a separate reviewed subfeature.
 - Add provider-specific live implementations only after secret management, logging, rate limits, prompt controls, and validation policies are approved.
 - Add durable AI telemetry and audit events.
 - Add structured output validators tied to source records and task candidate schemas.

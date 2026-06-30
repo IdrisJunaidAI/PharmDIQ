@@ -14,12 +14,13 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 6. AI Gateway.
 7. Prompt Builder.
 8. AI task candidate extraction.
-9. Task deduplication against task register.
-10. Outlook calendar ingestion.
-11. Audit logging.
-12. Integration UI updates.
-13. Testing and validation.
-14. Documentation cleanup and Phase 2 completion report.
+9. Confidence and explainability engine.
+10. Task deduplication against task register.
+11. Outlook calendar ingestion.
+12. Audit logging.
+13. Integration UI updates.
+14. Testing and validation.
+15. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -170,6 +171,19 @@ Implemented scope:
 
 Subfeature 2.6.3 does not create Task records, perform task deduplication, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
 
+## Subfeature 2.6.4: Confidence and Explainability Engine
+
+Implemented scope:
+
+- Confidence Engine for Task Candidate score normalization, confidence band assignment, and business-rule confidence caps.
+- Explainability Engine for structured rationale metadata and future audit trace preparation.
+- AI Decision Trace structure with source record IDs, prompt version, model profile, provider, model name, confidence, extraction reason, rules, warnings, validation status, and timestamp.
+- Business Rule Validator for missing source evidence, missing or inferred owners, inferred deadlines, vague next actions, escalation language, executive approval language, and compliance sensitivity.
+- Human review flags with review reasons and review priority.
+- Health dashboard fields for Confidence Engine, Explainability Engine, Business Rule Validator, and AI Decision Trace.
+
+Subfeature 2.6.4 does not create Task records, perform task deduplication, persist AI Decision Traces, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
+
 ## Security Rules
 
 - Do not send emails.
@@ -183,6 +197,8 @@ Subfeature 2.6.3 does not create Task records, perform task deduplication, mutat
 - Do not place raw provider payloads, OAuth material, authorization headers, encryption keys, or credential metadata in prompt packages.
 - Do not persist Task Candidates as Tasks until a later approved subfeature.
 - Do not perform task deduplication during Task Candidate Extraction.
+- Do not persist AI Decision Traces until a durable audit repository is separately approved.
+- Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.
 - Persist refresh tokens only after encrypted token storage is implemented.

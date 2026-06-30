@@ -1,6 +1,6 @@
 import packageJson from "../../package.json";
 import { getAIGatewayHealth } from "@/domains/ai";
-import { getTaskCandidateExtractionHealth } from "@/domains/tasks";
+import { getConfidenceExplainabilityHealth, getTaskCandidateExtractionHealth } from "@/domains/tasks";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
@@ -51,6 +51,10 @@ export interface HealthSnapshot {
   taskCandidateExtractor: HealthComponent;
   taskExtractionPromptBuilder: HealthComponent;
   taskCandidateValidator: HealthComponent;
+  confidenceEngine: HealthComponent;
+  explainabilityEngine: HealthComponent;
+  businessRuleValidator: HealthComponent;
+  aiDecisionTrace: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -151,6 +155,7 @@ export function getHealthSnapshot(
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
+  const confidenceHealth = getConfidenceExplainabilityHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -182,6 +187,10 @@ export function getHealthSnapshot(
     taskCandidateHealth.taskCandidateExtractor,
     taskCandidateHealth.taskExtractionPromptBuilder,
     taskCandidateHealth.taskCandidateValidator,
+    confidenceHealth.confidenceEngine,
+    confidenceHealth.explainabilityEngine,
+    confidenceHealth.businessRuleValidator,
+    confidenceHealth.aiDecisionTrace,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -217,6 +226,10 @@ export function getHealthSnapshot(
     taskCandidateExtractor: taskCandidateHealth.taskCandidateExtractor,
     taskExtractionPromptBuilder: taskCandidateHealth.taskExtractionPromptBuilder,
     taskCandidateValidator: taskCandidateHealth.taskCandidateValidator,
+    confidenceEngine: confidenceHealth.confidenceEngine,
+    explainabilityEngine: confidenceHealth.explainabilityEngine,
+    businessRuleValidator: confidenceHealth.businessRuleValidator,
+    aiDecisionTrace: confidenceHealth.aiDecisionTrace,
     scheduler,
     buildMetadata,
     overallHealth

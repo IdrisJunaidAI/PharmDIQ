@@ -50,6 +50,10 @@ describe("getHealthSnapshot", () => {
     expect(health.taskCandidateExtractor.status).toBe("healthy");
     expect(health.taskExtractionPromptBuilder.status).toBe("configured");
     expect(health.taskCandidateValidator.status).toBe("healthy");
+    expect(health.confidenceEngine.status).toBe("healthy");
+    expect(health.explainabilityEngine.status).toBe("healthy");
+    expect(health.businessRuleValidator.status).toBe("healthy");
+    expect(health.aiDecisionTrace.status).toBe("configured");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -91,6 +95,10 @@ describe("getHealthSnapshot", () => {
     expect(health.taskCandidateExtractor.status).toBe("healthy");
     expect(health.taskExtractionPromptBuilder.status).toBe("configured");
     expect(health.taskCandidateValidator.status).toBe("healthy");
+    expect(health.confidenceEngine.status).toBe("healthy");
+    expect(health.explainabilityEngine.status).toBe("healthy");
+    expect(health.businessRuleValidator.status).toBe("healthy");
+    expect(health.aiDecisionTrace.status).toBe("configured");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -160,6 +168,10 @@ describe("GET /api/health", () => {
         taskCandidateExtractor: expect.objectContaining({ status: expect.any(String) }),
         taskExtractionPromptBuilder: expect.objectContaining({ status: expect.any(String) }),
         taskCandidateValidator: expect.objectContaining({ status: expect.any(String) }),
+        confidenceEngine: expect.objectContaining({ status: expect.any(String) }),
+        explainabilityEngine: expect.objectContaining({ status: expect.any(String) }),
+        businessRuleValidator: expect.objectContaining({ status: expect.any(String) }),
+        aiDecisionTrace: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

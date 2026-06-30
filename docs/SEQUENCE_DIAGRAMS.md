@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## D. Future Outlook Email Ingestion Flow
 
-This is future planned architecture beyond Task Candidate Extraction. Task creation and deduplication are not implemented in Subfeature 2.6.3.
+This is future planned architecture beyond Confidence and Explainability. Task creation, trace persistence, and deduplication are not implemented in Subfeature 2.6.4.
 
 ```mermaid
 sequenceDiagram
@@ -113,6 +113,8 @@ sequenceDiagram
     participant PromptBuilder as Prompt Builder
     participant Gateway as AI Gateway
     participant Extraction as Task Candidate Extractor
+    participant Confidence as Confidence Engine
+    participant Explainability as Explainability Engine
     participant Deduplication as Deduplication Engine
     participant Tasks as Task Register
     participant Audit as Audit Logger
@@ -129,7 +131,10 @@ sequenceDiagram
     PromptBuilder-->>Extraction: Safe prompt package with source IDs and correlation ID
     Extraction->>Gateway: Request structured task candidate output
     Gateway-->>Extraction: Provider-agnostic validated AI response
-    Extraction-->>Deduplication: Future structured task candidates
+    Extraction->>Confidence: Evaluate confidence bands and business rules
+    Confidence->>Explainability: Prepare in-memory decision trace
+    Explainability-->>Extraction: Explanation metadata; no trace persistence
+    Extraction-->>Deduplication: Future reviewed task candidates
     Deduplication-->>Tasks: Create or update task register
     Tasks->>Audit: Record task creation or update
 ```
@@ -195,7 +200,7 @@ sequenceDiagram
 
 ## G. AI Task Candidate Extraction
 
-Subfeature 2.6.3 implements in-memory Task Candidate Extraction. It reads immutable Source Records, uses the Prompt Builder Framework and AI Gateway abstraction, and returns advisory Task Candidates only. It does not create Task records, deduplicate tasks, mutate Source Records, modify Outlook, send email, update calendars, call live AI providers, or deploy.
+Subfeature 2.6.3 implements in-memory Task Candidate Extraction. Subfeature 2.6.4 adds confidence, explainability, business rules, and in-memory AI Decision Trace preparation. These flows do not create Task records, deduplicate tasks, persist traces, mutate Source Records, modify Outlook, send email, update calendars, call live AI providers, or deploy.
 
 ```mermaid
 sequenceDiagram
@@ -207,6 +212,10 @@ sequenceDiagram
     participant Gateway as AI Gateway
     participant Mock as MockAIProvider
     participant Validator as Task Candidate Validator
+    participant Confidence as Confidence Engine
+    participant Rules as Business Rule Validator
+    participant Explainability as Explainability Engine
+    participant Trace as AI Decision Trace
 
     Orchestrator->>SourceRepo: Load stored source records by ID or user scope
     SourceRepo-->>Extractor: Immutable SourceRecord values
@@ -219,5 +228,37 @@ sequenceDiagram
     Extractor->>Extractor: Analyze explicit tasks, follow-ups, approvals, deadlines, risk, and uncertainty
     Extractor->>Validator: Validate required fields, allowed values, dates, confidence, and source linkage
     Validator-->>Extractor: Valid advisory TaskCandidate
-    Extractor-->>Orchestrator: In-memory TaskCandidate results; no Task records created
+    Extractor->>Confidence: Normalize score and assign confidence band
+    Confidence->>Rules: Apply evidence, due date, owner, escalation, approval, and compliance rules
+    Rules-->>Confidence: Warnings and human review flags
+    Confidence->>Explainability: Send evaluated candidate metadata
+    Explainability->>Trace: Build in-memory AI Decision Trace
+    Trace-->>Explainability: Trace metadata without persistence
+    Explainability-->>Extractor: Explanation metadata and review readiness
+    Extractor-->>Orchestrator: In-memory TaskCandidate results; no Task records or trace persistence
+```
+
+## H. Confidence and Explainability Engine
+
+Subfeature 2.6.4 implements confidence and explainability evaluation for AI-generated Task Candidates. It prepares candidates for future human review but does not persist decision traces, create Task records, deduplicate tasks, or mutate external systems.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Extractor as Task Candidate Extractor
+    participant Confidence as Confidence Engine
+    participant Rules as Business Rule Validator
+    participant Explainability as Explainability Engine
+    participant Trace as AI Decision Trace
+    participant Review as Future Human Review Queue
+
+    Extractor->>Confidence: Evaluate TaskCandidate with source evidence metadata
+    Confidence->>Confidence: Normalize score and assign Very High, High, Medium, or Low band
+    Confidence->>Rules: Apply business rules and confidence caps
+    Rules-->>Confidence: Warnings, validation status, and human review flags
+    Confidence->>Explainability: Send evaluated confidence and candidate metadata
+    Explainability->>Trace: Create in-memory decision trace
+    Trace-->>Explainability: Trace ID, source IDs, prompt version, model metadata, rules, warnings
+    Explainability-->>Extractor: Structured rationale for future review
+    Extractor-->>Review: Future reviewed candidate handoff only; not implemented
 ```

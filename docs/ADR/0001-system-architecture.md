@@ -25,6 +25,8 @@ Subfeature 2.5 adds source record persistence as the durable bridge between prov
 
 Subfeature 2.6.1 adds the provider-agnostic AI Gateway as the controlled boundary between PharmDIQ business logic and future AI providers. Only the deterministic mock provider is functional; live providers are placeholders until separately approved.
 
+Subfeature 2.6.4 adds Confidence and Explainability services for advisory Task Candidates. These services normalize confidence, apply business rules, flag human review needs, and prepare in-memory AI Decision Traces without creating Task records or mutating external systems.
+
 ## Alternatives Considered
 
 - Store provider tokens directly in each integration connector. Rejected because it duplicates security-sensitive code and makes future providers harder to govern.
@@ -41,11 +43,12 @@ Subfeature 2.6.1 adds the provider-agnostic AI Gateway as the controlled boundar
 - Provider payloads can be persisted safely before AI task extraction is introduced.
 - Future AI workflows can depend on one gateway contract instead of provider SDKs.
 - Local and automated validation can exercise AI-shaped behavior without live AI calls or API keys.
+- Advisory Task Candidates can be evaluated for confidence, rationale, warnings, and human review before Task persistence or deduplication is introduced.
 
 ## Future Considerations
 
 - Add RBAC and authentication middleware for admin routes.
 - Move audit placeholders to durable audit logs.
 - Add background jobs for token refresh, revocation checks, and key rotation.
-- Add Prompt Builder and AI task candidate extraction from persisted source records after review approval.
+- Add Task Deduplication and later Task persistence after review approval.
 - Move implementation files from `src/lib/` into domain-owned folders only through small, reviewed refactors.
