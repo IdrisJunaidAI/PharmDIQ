@@ -16,10 +16,10 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 8. AI task candidate extraction.
 9. Confidence and explainability engine.
 10. Task deduplication against task register.
-11. Outlook calendar ingestion.
-12. Audit logging.
-13. Integration UI updates.
-14. Testing and validation.
+11. Audit logging framework.
+12. Integration testing.
+13. Outlook calendar ingestion.
+14. Integration UI updates.
 15. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
@@ -198,6 +198,19 @@ Implemented scope:
 
 Subfeature 2.7 does not create Task records, update Task records, merge candidates, persist deduplication outcomes, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
 
+## Subfeature 2.8: Audit Logging Framework
+
+Implemented scope:
+
+- Provider-agnostic audit domain under `src/domains/audit/`.
+- Strongly typed audit event contract for AI and workflow decisions.
+- Audit event builder with request ID, correlation ID, timestamp, provider, component, category, source record IDs, task candidate IDs, confidence, deduplication, human review, warnings, errors, and safe metadata.
+- Audit validator that rejects invalid events, secret-shaped values, unsafe metadata keys, raw provider payload markers, prompt text leakage, and mailbox payload leakage.
+- In-memory audit service with safe accepted-event responses and future persistence boundary.
+- Health dashboard fields for Audit Framework, Audit Builder, Audit Validator, Audit Service, and Audit Readiness.
+
+Subfeature 2.8 does not create Task records, update Task records, persist review queues, persist durable audit events, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
+
 ## Security Rules
 
 - Do not send emails.
@@ -213,6 +226,8 @@ Subfeature 2.7 does not create Task records, update Task records, merge candidat
 - Do not automatically create, update, or merge Tasks during advisory deduplication.
 - Do not persist deduplication outcomes until a review queue or persistence boundary is separately approved.
 - Do not persist AI Decision Traces until a durable audit repository is separately approved.
+- Do not persist audit events until durable audit storage is separately approved.
+- Do not include raw provider payloads, prompt text, mailbox bodies, credentials, OAuth material, authorization headers, encryption keys, access tokens, or refresh tokens in audit events.
 - Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.

@@ -27,6 +27,8 @@ Subfeature 2.6.1 adds the provider-agnostic AI Gateway as the controlled boundar
 
 Subfeature 2.6.4 adds Confidence and Explainability services for advisory Task Candidates. These services normalize confidence, apply business rules, flag human review needs, and prepare in-memory AI Decision Traces without creating Task records or mutating external systems.
 
+Subfeature 2.8 adds the provider-agnostic Audit Logging Framework. The framework creates, validates, and accepts in-memory audit events for AI and workflow decisions without durable persistence, Task mutation, Source Record mutation, or external system changes.
+
 ## Alternatives Considered
 
 - Store provider tokens directly in each integration connector. Rejected because it duplicates security-sensitive code and makes future providers harder to govern.
@@ -44,11 +46,12 @@ Subfeature 2.6.4 adds Confidence and Explainability services for advisory Task C
 - Future AI workflows can depend on one gateway contract instead of provider SDKs.
 - Local and automated validation can exercise AI-shaped behavior without live AI calls or API keys.
 - Advisory Task Candidates can be evaluated for confidence, rationale, warnings, and human review before Task persistence or deduplication is introduced.
+- AI and workflow decisions can produce validated audit events before durable audit storage or review queues are introduced.
 
 ## Future Considerations
 
 - Add RBAC and authentication middleware for admin routes.
-- Move audit placeholders to durable audit logs.
+- Move in-memory audit events to durable audit logs after persistence, retention, monitoring, and access controls are approved.
 - Add background jobs for token refresh, revocation checks, and key rotation.
-- Add Task Deduplication and later Task persistence after review approval.
+- Add integration testing and later Task persistence after review approval.
 - Move implementation files from `src/lib/` into domain-owned folders only through small, reviewed refactors.

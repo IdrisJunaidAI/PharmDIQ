@@ -138,17 +138,30 @@ without an approved approval record.
 
 ## Audit Events
 
-Audit logs should capture:
+Subfeature 2.8 adds a provider-agnostic Audit Logging Framework for AI and workflow decisions. Audit events are validated before acceptance and remain in memory until durable persistence is separately approved.
 
-- Task creation.
-- Task updates.
-- Source ingestion.
-- Duplicate merges.
-- Report generation.
-- Approval creation.
-- Approval status changes.
-- Notification delivery attempts.
-- Integration connection changes.
+Current audit events support:
+
+- Task Candidate extraction.
+- Confidence evaluation.
+- Explainability preparation.
+- Deduplication evaluation.
+- Possible duplicate, possible update, and related candidate detection.
+- Human review requirements.
+- Prompt build events.
+- AI Gateway invocation and mock provider use.
+- Validation pass/fail events.
+- Health check evaluation.
+
+Security rules:
+
+- Validate audit events before accepting them.
+- Keep audit events in memory only until durable persistence is separately approved.
+- Do not persist review queues.
+- Do not expose secrets, OAuth tokens, API keys, authorization headers, encryption keys, refresh tokens, access tokens, raw provider payloads, prompt text, mailbox payloads, full email bodies, or encryption metadata in audit events, logs, errors, tests, documentation, health output, or API responses.
+- Keep audit evidence limited to safe IDs, event types, categories, statuses, confidence values, controlled metadata, warnings, and errors.
+- Do not create or update Task records through audit logging.
+- Do not mutate Source Records, Outlook, calendars, email, or external systems through audit logging.
 
 ## Compliance-Sensitive Categories
 

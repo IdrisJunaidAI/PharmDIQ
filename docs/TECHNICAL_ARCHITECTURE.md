@@ -36,6 +36,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Explainability Engine and in-memory AI Decision Trace builder for advisory candidate rationale.
 - Business Rule Validator for missing evidence, inferred fields, vague actions, escalation, approval, and compliance sensitivity.
 - Advisory Task Deduplication Engine for deterministic candidate, source, conversation, and task-like record comparison.
+- Audit Logging Framework for provider-agnostic event contracts, fluent event building, validation, and in-memory audit acceptance.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -58,7 +59,7 @@ Domain boundaries live under `src/domains/`:
 - `tasks`: task candidate extraction, confidence and explainability evaluation, task validation, extraction boundary, advisory deduplication, priority scoring, and task persistence.
 - `reports`: report generation and future scheduled report workflows.
 - `approvals`: human approval workflows and external action guardrails.
-- `audit`: future durable audit trails and compliance evidence sinks.
+- `audit`: provider-agnostic audit event contracts, validation, in-memory audit service, future durable audit trails, and compliance evidence sinks.
 - `health`: safe readiness and diagnostic reporting.
 
 Existing implementation modules remain in `src/lib/` and are re-exported through domain index files where safe. Future subfeatures should add to the matching domain boundary first and move existing implementation files only through small, reviewed refactors.
@@ -76,7 +77,7 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 9. Confidence and Explainability evaluation assigns confidence bands, applies business rules, flags human review needs, and prepares in-memory AI Decision Traces.
 10. Advisory Task Deduplication compares candidates against task-like records, source relationships, and other candidates in the same batch.
 11. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
-12. Audit log records sensitive changes.
+12. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
 13. Priority score ranks task in the executive dashboard.
 14. Daily report generator summarizes active priorities at 8:00 AM local time.
 

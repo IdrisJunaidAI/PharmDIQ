@@ -182,19 +182,22 @@ Path: `src/domains/audit/`
 
 Purpose:
 
-- Own future durable audit trails and compliance evidence sinks.
+- Own provider-agnostic audit event contracts, validation, in-memory audit acceptance, future durable audit trails, and compliance evidence sinks.
 
 Belongs here:
 
-- Shared audit event schemas.
-- Durable audit repositories.
-- Audit retention and query helpers.
+- Shared audit event schemas and categories.
+- Audit event builder and validator.
+- In-memory audit service and safe accepted-event responses.
+- Future durable audit repositories.
+- Future audit retention and query helpers.
 
 Does not belong here:
 
-- Provider-specific credential audit helpers until they are generalized.
+- Provider-specific credential audit helpers until they are generalized through the shared contract.
 - Frontend audit timeline presentation components.
 - Raw provider payload storage.
+- Secret-bearing logs, mailbox payloads, prompt text, or provider raw responses.
 
 ## Health
 

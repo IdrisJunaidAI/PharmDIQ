@@ -66,6 +66,11 @@ const componentIcons = {
   similarityEngine: BrainCircuit,
   batchDeduplication: ServerCog,
   humanReviewRules: ShieldCheck,
+  auditFramework: ShieldCheck,
+  auditBuilder: ServerCog,
+  auditValidator: ShieldCheck,
+  auditService: Database,
+  auditReadiness: Activity,
   scheduler: TimerReset
 };
 
@@ -152,6 +157,11 @@ export default function AdminHealthPage() {
         <HealthCard title="Similarity Engine" component={health.similarityEngine} icon="similarityEngine" />
         <HealthCard title="Batch Deduplication" component={health.batchDeduplication} icon="batchDeduplication" />
         <HealthCard title="Human Review Rules" component={health.humanReviewRules} icon="humanReviewRules" />
+        <HealthCard title="Audit Framework" component={health.auditFramework} icon="auditFramework" />
+        <HealthCard title="Audit Builder" component={health.auditBuilder} icon="auditBuilder" />
+        <HealthCard title="Audit Validator" component={health.auditValidator} icon="auditValidator" />
+        <HealthCard title="Audit Service" component={health.auditService} icon="auditService" />
+        <HealthCard title="Audit Readiness" component={health.auditReadiness} icon="auditReadiness" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

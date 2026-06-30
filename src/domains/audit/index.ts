@@ -1,6 +1,10 @@
 /**
  * Domain boundary for audit trails and future durable audit sinks.
  *
- * Credential-specific audit placeholders remain under the credentials domain until a shared audit model is introduced.
+ * Subfeature 2.8 introduces provider-agnostic in-memory audit events.
  */
-export {};
+export * from "@/domains/audit/audit-builder";
+export * from "@/domains/audit/audit-event";
+export * from "@/domains/audit/audit-service";
+export * from "@/domains/audit/audit-types";
+export * from "@/domains/audit/audit-validator";

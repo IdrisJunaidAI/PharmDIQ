@@ -24,11 +24,49 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Task Deduplication Engine.
+- Awaiting review of Audit Logging Framework.
 
 ### Next Milestone
 
-- v0.9.1: Audit Logging after approval.
+- v0.9.2: Integration Testing after approval.
+
+## [0.9.1] - 2026-06-29
+
+### Added
+
+- Provider-agnostic Audit Logging Framework under `src/domains/audit/`.
+- Strongly typed audit event contract, event categories, actor metadata, safe metadata shape, and correlation fields.
+- Audit Event Builder with fluent construction for request IDs, correlation IDs, actors, source IDs, candidate IDs, confidence, deduplication, warnings, and metadata.
+- Audit Validator that rejects invalid events, secret-shaped values, unsafe metadata keys, mailbox payload leakage, prompt text leakage, and raw provider payload markers.
+- In-memory Audit Service with safe accepted-event responses and future persistence boundary.
+- Health diagnostics and dashboard cards for Audit Framework, Audit Builder, Audit Validator, Audit Service, and Audit Readiness.
+- ADR 0007 documenting audit logging philosophy, traceability, provider independence, future persistence, and future compliance support.
+
+### Changed
+
+- Extended audit domain exports from placeholder to active in-memory audit framework.
+- Updated architecture, domain, security, sequence, Phase 2, README, and ADR documentation for audit traceability.
+
+### Security
+
+- Audit events are validated before acceptance and reject secrets, tokens, authorization headers, raw provider payloads, mailbox bodies, prompt text, and unsafe metadata fields.
+- Audit events are in memory only and are not persisted to the database.
+- The framework does not create or update Task records, persist review queues, mutate Source Records, modify Outlook, update calendars, send emails, or call external systems.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Audit persistence remains placeholder and in memory only.
+- Review queues are not implemented.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.2: Integration Testing after approval.
 
 ## [0.9.0] - 2026-06-29
 

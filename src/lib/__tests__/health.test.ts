@@ -58,6 +58,11 @@ describe("getHealthSnapshot", () => {
     expect(health.similarityEngine.status).toBe("healthy");
     expect(health.batchDeduplication.status).toBe("configured");
     expect(health.humanReviewRules.status).toBe("healthy");
+    expect(health.auditFramework.status).toBe("healthy");
+    expect(health.auditBuilder.status).toBe("configured");
+    expect(health.auditValidator.status).toBe("healthy");
+    expect(health.auditService.status).toBe("placeholder");
+    expect(health.auditReadiness.status).toBe("configured");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -107,6 +112,11 @@ describe("getHealthSnapshot", () => {
     expect(health.similarityEngine.status).toBe("healthy");
     expect(health.batchDeduplication.status).toBe("configured");
     expect(health.humanReviewRules.status).toBe("healthy");
+    expect(health.auditFramework.status).toBe("healthy");
+    expect(health.auditBuilder.status).toBe("configured");
+    expect(health.auditValidator.status).toBe("healthy");
+    expect(health.auditService.status).toBe("placeholder");
+    expect(health.auditReadiness.status).toBe("configured");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -184,6 +194,11 @@ describe("GET /api/health", () => {
         similarityEngine: expect.objectContaining({ status: expect.any(String) }),
         batchDeduplication: expect.objectContaining({ status: expect.any(String) }),
         humanReviewRules: expect.objectContaining({ status: expect.any(String) }),
+        auditFramework: expect.objectContaining({ status: expect.any(String) }),
+        auditBuilder: expect.objectContaining({ status: expect.any(String) }),
+        auditValidator: expect.objectContaining({ status: expect.any(String) }),
+        auditService: expect.objectContaining({ status: expect.any(String) }),
+        auditReadiness: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

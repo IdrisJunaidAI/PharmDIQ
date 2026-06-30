@@ -41,6 +41,6 @@ Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic s
 
 - Add provider-specific rate limit and retry policies beyond the Microsoft Graph SDK defaults.
 - Add connector-level source record normalization.
-- Add durable audit logging and review queues as separate approved subfeatures.
+- Add durable audit persistence and review queues as separate approved subfeatures.
 - Add per-provider consent and scope governance.
 - Add integration-level operational dashboards.

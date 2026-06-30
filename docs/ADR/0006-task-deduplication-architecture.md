@@ -63,7 +63,7 @@ Human review is required for medium similarity, conflicting owners, conflicting 
 
 ## Future Considerations
 
-- Add durable audit logging for deduplication decisions.
+- Add durable audit persistence for deduplication decisions after the in-memory Audit Logging Framework is reviewed.
 - Add a human review queue for candidate-to-task decisions.
 - Add Task persistence only after deduplication, audit logging, review workflow, and rollback behavior are approved.
 - Add richer deterministic matching rules as real review feedback accumulates.

@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## D. Future Outlook Email Ingestion Flow
 
-This is future planned architecture beyond advisory Task Deduplication. Task creation, trace persistence, deduplication outcome persistence, automatic merges, and external actions are not implemented in Subfeature 2.7.
+This is future planned architecture beyond the in-memory Audit Logging Framework. Task creation, trace persistence, deduplication outcome persistence, durable audit persistence, review queues, automatic merges, and external actions are not implemented in Subfeature 2.8.
 
 ```mermaid
 sequenceDiagram
@@ -116,6 +116,7 @@ sequenceDiagram
     participant Confidence as Confidence Engine
     participant Explainability as Explainability Engine
     participant Deduplication as Deduplication Engine
+    participant AuditFramework as Audit Logging Framework
     participant Review as Future Human Review Queue
     participant Tasks as Task Register
     participant Audit as Audit Logger
@@ -132,10 +133,13 @@ sequenceDiagram
     PromptBuilder-->>Extraction: Safe prompt package with source IDs and correlation ID
     Extraction->>Gateway: Request structured task candidate output
     Gateway-->>Extraction: Provider-agnostic validated AI response
+    Gateway->>AuditFramework: Build and validate AIGatewayInvoked event in memory
     Extraction->>Confidence: Evaluate confidence bands and business rules
     Confidence->>Explainability: Prepare in-memory decision trace
+    Confidence->>AuditFramework: Build and validate ConfidenceEvaluated event in memory
     Explainability-->>Extraction: Explanation metadata; no trace persistence
     Extraction-->>Deduplication: Advisory reviewed task candidates
+    Deduplication->>AuditFramework: Build and validate DeduplicationEvaluated event in memory
     Deduplication-->>Review: In-memory recommendations; no persistence
     Review-->>Tasks: Future approved task creation or update only
     Tasks->>Audit: Future task creation or update audit event
@@ -289,4 +293,32 @@ sequenceDiagram
     ReviewRules-->>Dedup: Human review flags and reasons
     Dedup-->>Orchestrator: In-memory advisory outcomes only
     Orchestrator-->>Review: Future review handoff only; not implemented
+```
+
+## J. Audit Logging Framework
+
+Subfeature 2.8 implements provider-agnostic in-memory audit logging for AI and workflow decisions. It builds, validates, and accepts safe audit events without durable persistence, review queues, Task mutation, Source Record mutation, Outlook changes, calendar changes, email sending, external system calls, or deployment.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Component as AI or Workflow Component
+    participant Builder as Audit Event Builder
+    participant Validator as Audit Validator
+    participant Service as In-memory Audit Service
+    participant Persistence as Future Durable Audit Store
+    participant Health as Health Check
+
+    Component->>Builder: Provide event type, action, request ID, correlation ID, safe IDs, status, warnings
+    Builder->>Builder: Populate timestamp, provider, component, category, actor, safe defaults
+    Builder->>Validator: Validate audit event structure and safety
+    alt Unsafe event
+        Validator-->>Component: Safe validation error without secret echo
+    else Safe event
+        Validator-->>Service: Validated audit event
+        Service-->>Component: Accepted response with in_memory persistence status
+    end
+    Service--xPersistence: Future durable write not implemented
+    Health->>Service: Read audit readiness only
+    Service-->>Health: Healthy, Configured, Placeholder, or Unavailable status only
 ```

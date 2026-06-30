@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.7 Task Deduplication Engine is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.8 Audit Logging Framework is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -1107,3 +1107,81 @@ After every future completed subfeature, update this document before stopping fo
 - Keep future Task persistence and merge decisions behind separate controlled subfeatures.
 
 **Next Planned Subfeature:** Subfeature 2.8 Audit Logging may proceed only after user review and explicit approval.
+
+### Subfeature 2.8 Audit Logging Framework
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / AI Gateway Foundation
+
+**Subfeature:** 2.8 Audit Logging Framework
+
+**Objective:** Implement a provider-agnostic Audit Logging Framework for AI and workflow decisions that supports traceability, explainability, governance, and future compliance requirements without creating Task records, updating Task records, persisting review queues, mutating Source Records, modifying Outlook or calendars, sending email, or deploying.
+
+**Files Added:**
+
+- `docs/ADR/0007-audit-logging-framework.md`
+- `src/domains/audit/audit-builder.ts`
+- `src/domains/audit/audit-event.ts`
+- `src/domains/audit/audit-service.ts`
+- `src/domains/audit/audit-types.ts`
+- `src/domains/audit/audit-validator.ts`
+- `src/lib/__tests__/audit-framework.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0001-system-architecture.md`
+- `docs/ADR/0004-integration-architecture.md`
+- `docs/ADR/0005-ai-gateway-architecture.md`
+- `docs/ADR/0006-task-deduplication-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/audit/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `15` test files and `116` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Audit events are in memory only.
+- Durable audit persistence is not implemented.
+- Review queues are not implemented.
+- Task records are not created or updated.
+- Source Records, Outlook, calendars, email, and external systems are not mutated.
+- No deployment was performed.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.8 before any Subfeature 2.9 work begins.
+- Implement integration testing only after explicit approval.
+- Keep durable audit persistence and review queues behind separate controlled subfeatures.
+
+**Next Planned Subfeature:** Subfeature 2.9 Integration Testing may proceed only after user review and explicit approval.

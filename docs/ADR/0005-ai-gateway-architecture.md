@@ -28,6 +28,8 @@ Subfeature 2.6.4 adds Confidence and Explainability services under `src/domains/
 
 Subfeature 2.7 adds deterministic advisory Task Deduplication under `src/domains/tasks/`. Deduplication does not call AI providers, create or update Task records, merge candidates, mutate Source Records, or persist outcomes.
 
+Subfeature 2.8 adds the provider-agnostic Audit Logging Framework under `src/domains/audit/`. The framework can audit prompt, AI Gateway, mock provider, Task Candidate, confidence, explainability, deduplication, human review, validation, and health events. It validates events before acceptance and keeps them in memory until durable persistence is separately approved.
+
 ## Alternatives Considered
 
 - Call OpenAI directly from task extraction code. Rejected because it couples business logic to one provider and risks bypassing provider governance.
@@ -47,6 +49,7 @@ Subfeature 2.7 adds deterministic advisory Task Deduplication under `src/domains
 - Confidence and Explainability can be tested against Task Candidates before Task persistence or deduplication exists.
 - AI Decision Traces are audit-ready metadata structures but remain in memory until a durable audit repository is separately approved.
 - Deduplication recommendations can be tested deterministically before any Task persistence or review queue exists.
+- Audit events can provide traceability across AI and workflow decisions without calling providers or persisting sensitive payloads.
 
 ## Security Rules
 
@@ -58,13 +61,14 @@ Subfeature 2.7 adds deterministic advisory Task Deduplication under `src/domains
 - Keep Task Candidates in memory until persistence is explicitly approved.
 - Keep AI Decision Traces in memory until persistence is explicitly approved.
 - Keep deduplication outcomes in memory until persistence is explicitly approved.
+- Keep audit events in memory until durable audit persistence is explicitly approved.
 - Keep low-confidence candidates flagged for human review and avoid invented due dates, owners, critical priority, or severe risk.
 - Do not let confidence bands bypass business validation, source evidence requirements, human review, or future approval workflows.
-- Do not mutate Source Records or external systems during extraction or deduplication.
+- Do not mutate Source Records or external systems during extraction, deduplication, or audit logging.
 
 ## Future Considerations
 
-- Add durable audit logging and review queues as separate reviewed subfeatures.
+- Add durable audit persistence and review queues as separate reviewed subfeatures.
 - Add provider-specific live implementations only after secret management, logging, rate limits, prompt controls, and validation policies are approved.
 - Add durable AI telemetry and audit events.
 - Add structured output validators tied to source records and task candidate schemas.

@@ -1,5 +1,6 @@
 import packageJson from "../../package.json";
 import { getAIGatewayHealth } from "@/domains/ai";
+import { getAuditFrameworkHealth } from "@/domains/audit";
 import {
   getConfidenceExplainabilityHealth,
   getTaskCandidateExtractionHealth,
@@ -63,6 +64,11 @@ export interface HealthSnapshot {
   similarityEngine: HealthComponent;
   batchDeduplication: HealthComponent;
   humanReviewRules: HealthComponent;
+  auditFramework: HealthComponent;
+  auditBuilder: HealthComponent;
+  auditValidator: HealthComponent;
+  auditService: HealthComponent;
+  auditReadiness: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -165,6 +171,7 @@ export function getHealthSnapshot(
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
   const confidenceHealth = getConfidenceExplainabilityHealth();
   const deduplicationHealth = getTaskDeduplicationHealth();
+  const auditHealth = getAuditFrameworkHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -204,6 +211,11 @@ export function getHealthSnapshot(
     deduplicationHealth.similarityEngine,
     deduplicationHealth.batchDeduplication,
     deduplicationHealth.humanReviewRules,
+    auditHealth.auditFramework,
+    auditHealth.auditBuilder,
+    auditHealth.auditValidator,
+    auditHealth.auditService,
+    auditHealth.auditReadiness,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -247,6 +259,11 @@ export function getHealthSnapshot(
     similarityEngine: deduplicationHealth.similarityEngine,
     batchDeduplication: deduplicationHealth.batchDeduplication,
     humanReviewRules: deduplicationHealth.humanReviewRules,
+    auditFramework: auditHealth.auditFramework,
+    auditBuilder: auditHealth.auditBuilder,
+    auditValidator: auditHealth.auditValidator,
+    auditService: auditHealth.auditService,
+    auditReadiness: auditHealth.auditReadiness,
     scheduler,
     buildMetadata,
     overallHealth
