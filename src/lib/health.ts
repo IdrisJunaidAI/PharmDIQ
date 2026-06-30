@@ -1,6 +1,10 @@
 import packageJson from "../../package.json";
 import { getAIGatewayHealth } from "@/domains/ai";
-import { getConfidenceExplainabilityHealth, getTaskCandidateExtractionHealth } from "@/domains/tasks";
+import {
+  getConfidenceExplainabilityHealth,
+  getTaskCandidateExtractionHealth,
+  getTaskDeduplicationHealth
+} from "@/domains/tasks";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
@@ -55,6 +59,10 @@ export interface HealthSnapshot {
   explainabilityEngine: HealthComponent;
   businessRuleValidator: HealthComponent;
   aiDecisionTrace: HealthComponent;
+  taskDeduplicationEngine: HealthComponent;
+  similarityEngine: HealthComponent;
+  batchDeduplication: HealthComponent;
+  humanReviewRules: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -156,6 +164,7 @@ export function getHealthSnapshot(
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
   const confidenceHealth = getConfidenceExplainabilityHealth();
+  const deduplicationHealth = getTaskDeduplicationHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -191,6 +200,10 @@ export function getHealthSnapshot(
     confidenceHealth.explainabilityEngine,
     confidenceHealth.businessRuleValidator,
     confidenceHealth.aiDecisionTrace,
+    deduplicationHealth.taskDeduplicationEngine,
+    deduplicationHealth.similarityEngine,
+    deduplicationHealth.batchDeduplication,
+    deduplicationHealth.humanReviewRules,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -230,6 +243,10 @@ export function getHealthSnapshot(
     explainabilityEngine: confidenceHealth.explainabilityEngine,
     businessRuleValidator: confidenceHealth.businessRuleValidator,
     aiDecisionTrace: confidenceHealth.aiDecisionTrace,
+    taskDeduplicationEngine: deduplicationHealth.taskDeduplicationEngine,
+    similarityEngine: deduplicationHealth.similarityEngine,
+    batchDeduplication: deduplicationHealth.batchDeduplication,
+    humanReviewRules: deduplicationHealth.humanReviewRules,
     scheduler,
     buildMetadata,
     overallHealth

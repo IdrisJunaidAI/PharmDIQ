@@ -24,11 +24,48 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Confidence and Explainability Engine.
+- Awaiting review of Task Deduplication Engine.
 
 ### Next Milestone
 
-- v0.9.0: Task Deduplication after approval.
+- v0.9.1: Audit Logging after approval.
+
+## [0.9.0] - 2026-06-29
+
+### Added
+
+- Advisory Task Deduplication Engine under `src/domains/tasks/`.
+- Deterministic similarity scoring for source records, conversations, message IDs, titles, next actions, owners, requestors, companies, business units, due dates, context, dependencies, and stakeholders.
+- Structured outcomes for `new_candidate`, `possible_duplicate`, `related_candidate`, `possible_update`, and `requires_human_review`.
+- Health diagnostics and dashboard cards for Task Deduplication Engine, Similarity Engine, Batch Deduplication, and Human Review Rules.
+- ADR 0006 documenting advisory task deduplication architecture.
+- Tests for new, duplicate, related, update, human review, batch deduplication, confidence scoring, no persistence, no external mutation, and no secret exposure.
+
+### Changed
+
+- Extended task domain exports to include advisory deduplication services and task-like fixture adapters.
+- Updated architecture, domain, security, sequence, Phase 2, README, and ADR documentation for advisory deduplication.
+
+### Security
+
+- Deduplication outcomes are in memory only and are not persisted.
+- The engine does not create Task records, update Task records, merge candidates, mutate Source Records, modify Outlook, update calendars, send emails, or call AI providers.
+- Output evidence uses controlled signal names and scores rather than raw source text or mailbox payloads.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Task records are not created or updated.
+- Candidate merge decisions are advisory only.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.1: Audit Logging after approval.
 
 ## [0.8.3] - 2026-06-29
 

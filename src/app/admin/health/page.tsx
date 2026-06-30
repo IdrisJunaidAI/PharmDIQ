@@ -62,6 +62,10 @@ const componentIcons = {
   explainabilityEngine: BrainCircuit,
   businessRuleValidator: ShieldCheck,
   aiDecisionTrace: ServerCog,
+  taskDeduplicationEngine: Repeat2,
+  similarityEngine: BrainCircuit,
+  batchDeduplication: ServerCog,
+  humanReviewRules: ShieldCheck,
   scheduler: TimerReset
 };
 
@@ -144,6 +148,10 @@ export default function AdminHealthPage() {
         <HealthCard title="Explainability Engine" component={health.explainabilityEngine} icon="explainabilityEngine" />
         <HealthCard title="Business Rule Validator" component={health.businessRuleValidator} icon="businessRuleValidator" />
         <HealthCard title="AI Decision Trace" component={health.aiDecisionTrace} icon="aiDecisionTrace" />
+        <HealthCard title="Task Deduplication Engine" component={health.taskDeduplicationEngine} icon="taskDeduplicationEngine" />
+        <HealthCard title="Similarity Engine" component={health.similarityEngine} icon="similarityEngine" />
+        <HealthCard title="Batch Deduplication" component={health.batchDeduplication} icon="batchDeduplication" />
+        <HealthCard title="Human Review Rules" component={health.humanReviewRules} icon="humanReviewRules" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

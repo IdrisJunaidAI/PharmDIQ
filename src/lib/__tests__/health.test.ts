@@ -54,6 +54,10 @@ describe("getHealthSnapshot", () => {
     expect(health.explainabilityEngine.status).toBe("healthy");
     expect(health.businessRuleValidator.status).toBe("healthy");
     expect(health.aiDecisionTrace.status).toBe("configured");
+    expect(health.taskDeduplicationEngine.status).toBe("healthy");
+    expect(health.similarityEngine.status).toBe("healthy");
+    expect(health.batchDeduplication.status).toBe("configured");
+    expect(health.humanReviewRules.status).toBe("healthy");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -99,6 +103,10 @@ describe("getHealthSnapshot", () => {
     expect(health.explainabilityEngine.status).toBe("healthy");
     expect(health.businessRuleValidator.status).toBe("healthy");
     expect(health.aiDecisionTrace.status).toBe("configured");
+    expect(health.taskDeduplicationEngine.status).toBe("healthy");
+    expect(health.similarityEngine.status).toBe("healthy");
+    expect(health.batchDeduplication.status).toBe("configured");
+    expect(health.humanReviewRules.status).toBe("healthy");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -172,6 +180,10 @@ describe("GET /api/health", () => {
         explainabilityEngine: expect.objectContaining({ status: expect.any(String) }),
         businessRuleValidator: expect.objectContaining({ status: expect.any(String) }),
         aiDecisionTrace: expect.objectContaining({ status: expect.any(String) }),
+        taskDeduplicationEngine: expect.objectContaining({ status: expect.any(String) }),
+        similarityEngine: expect.objectContaining({ status: expect.any(String) }),
+        batchDeduplication: expect.objectContaining({ status: expect.any(String) }),
+        humanReviewRules: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

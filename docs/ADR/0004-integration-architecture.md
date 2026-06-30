@@ -35,11 +35,12 @@ Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic s
 - Provider connectors have a domain import boundary while existing implementation imports remain stable.
 - Source record persistence is separated from future AI task extraction and task deduplication.
 - Confidence and Explainability remain in the task domain and do not mutate provider integrations or source records.
+- Advisory Task Deduplication remains in the task domain and does not mutate provider integrations, Outlook, calendars, or source records.
 
 ## Future Considerations
 
 - Add provider-specific rate limit and retry policies beyond the Microsoft Graph SDK defaults.
 - Add connector-level source record normalization.
-- Add Task Deduplication from candidate/source relationships as a separate approved subfeature.
+- Add durable audit logging and review queues as separate approved subfeatures.
 - Add per-provider consent and scope governance.
 - Add integration-level operational dashboards.

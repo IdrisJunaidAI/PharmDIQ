@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability foundations, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication foundations, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -15,7 +15,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
 - Lightweight domain boundaries under `src/domains/` for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
-- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, in-memory Task Candidate Extraction, Confidence and Explainability Engine, safe typed errors, and health diagnostics.
+- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, in-memory Task Candidate Extraction, Confidence and Explainability Engine, advisory Task Deduplication Engine, safe typed errors, and health diagnostics.
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
@@ -33,6 +33,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Safe Prompt Builder Framework for reusable, versioned, redacted prompt packages
 - In-memory AI Task Candidate Extraction from immutable source records
 - Confidence and Explainability Engine for advisory Task Candidates
+- Deterministic advisory Task Deduplication Engine
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -103,7 +104,7 @@ Run the app locally and open `http://localhost:3000/admin/health` for safe inter
 
 ## Source Record Persistence
 
-Normalized Outlook email previews can be persisted through the source-record domain as immutable `SourceRecord` rows. Duplicate detection runs before insert, duplicate records are not created, and metadata-only updates are used for duplicate annotations. AI task extraction and task deduplication remain future controlled subfeatures.
+Normalized Outlook email previews can be persisted through the source-record domain as immutable `SourceRecord` rows. Duplicate detection runs before insert, duplicate records are not created, and metadata-only updates are used for duplicate annotations. AI task extraction and advisory task deduplication run only through controlled task-domain subfeatures; Task record persistence remains blocked until separately approved.
 
 ## AI Gateway
 
@@ -115,6 +116,8 @@ The AI Task Candidate Extraction Engine analyzes immutable source records and pr
 
 The Confidence and Explainability Engine normalizes confidence scores, assigns confidence bands, applies business validation rules, flags human review needs, and prepares in-memory AI Decision Traces for future audit. It does not persist traces, create Task records, deduplicate tasks, mutate external systems, or deploy.
 
+The Task Deduplication Engine compares Task Candidates against task-like records, candidate batches, source record IDs, conversation IDs, message IDs, titles, next actions, owners, requestors, companies, business units, due dates, risk, context, dependencies, and stakeholders. It returns advisory in-memory outcomes only and does not create, update, merge, or persist Task records.
+
 ## Development Governance
 
 PharmDIQ follows a gated SDLC. Each phase must stop after completion for review, testing, security validation, documentation updates, bug fixes, and User Acceptance Testing readiness. Deployment is never automatic and requires an explicit user approval after a deployment readiness report.
@@ -123,7 +126,7 @@ The authoritative engineering governance baseline is maintained in the [Project 
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, prompt package sanitization, in-memory Task Candidate Extraction, Confidence and Explainability evaluation, business rule validation, and in-memory AI Decision Traces. Task creation, deduplication, trace persistence, and external system mutation remain blocked until review and approval.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, prompt package sanitization, in-memory Task Candidate Extraction, Confidence and Explainability evaluation, business rule validation, in-memory AI Decision Traces, and advisory Task Deduplication outcomes. Task creation, Task updates, automatic candidate merges, trace persistence, deduplication outcome persistence, and external system mutation remain blocked until review and approval.
 
 ## Project Documentation
 
@@ -148,12 +151,13 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [ADR 0003 Token Storage Strategy](docs/ADR/0003-token-storage-strategy.md)
 - [ADR 0004 Integration Architecture](docs/ADR/0004-integration-architecture.md)
 - [ADR 0005 AI Gateway Architecture](docs/ADR/0005-ai-gateway-architecture.md)
+- [ADR 0006 Task Deduplication Architecture](docs/ADR/0006-task-deduplication-architecture.md)
 
 ## Roadmap
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.6.4 Confidence and Explainability Engine. Next controlled subfeature: 2.7 Task Deduplication.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.7 Task Deduplication Engine. Next controlled subfeature: 2.8 Audit Logging.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

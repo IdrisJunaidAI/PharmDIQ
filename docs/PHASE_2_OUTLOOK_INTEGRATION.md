@@ -184,6 +184,20 @@ Implemented scope:
 
 Subfeature 2.6.4 does not create Task records, perform task deduplication, persist AI Decision Traces, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
 
+## Subfeature 2.7: Task Deduplication Engine
+
+Implemented scope:
+
+- Advisory Task Deduplication Engine under `src/domains/tasks/`.
+- Structured outcomes for new candidates, possible duplicates, related candidates, possible updates, and candidates requiring human review.
+- Deterministic similarity scoring across source record IDs, conversation IDs, message IDs, title, next action, owner, requestor, company, business unit, due date, risk, business context, dependencies, stakeholders, and source evidence.
+- Batch deduplication for candidates produced in the same extraction batch.
+- Task-like record adapter for existing mock task fixtures without mutating Task records.
+- Human review rules for medium similarity, conflicting owner, conflicting due date, same-source divergent next actions, possible updates, related candidates, high business impact, high risk, and low confidence.
+- Health dashboard fields for Task Deduplication Engine, Similarity Engine, Batch Deduplication, and Human Review Rules.
+
+Subfeature 2.7 does not create Task records, update Task records, merge candidates, persist deduplication outcomes, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
+
 ## Security Rules
 
 - Do not send emails.
@@ -196,7 +210,8 @@ Subfeature 2.6.4 does not create Task records, perform task deduplication, persi
 - Do not call real AI providers until live AI provider implementation is explicitly approved.
 - Do not place raw provider payloads, OAuth material, authorization headers, encryption keys, or credential metadata in prompt packages.
 - Do not persist Task Candidates as Tasks until a later approved subfeature.
-- Do not perform task deduplication during Task Candidate Extraction.
+- Do not automatically create, update, or merge Tasks during advisory deduplication.
+- Do not persist deduplication outcomes until a review queue or persistence boundary is separately approved.
 - Do not persist AI Decision Traces until a durable audit repository is separately approved.
 - Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.

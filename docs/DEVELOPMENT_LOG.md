@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.4 Confidence and Explainability Engine is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.7 Task Deduplication Engine is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -1036,3 +1036,74 @@ After every future completed subfeature, update this document before stopping fo
 - Keep future Task persistence and external action workflows behind separate controlled subfeatures.
 
 **Next Planned Subfeature:** Subfeature 2.7 Task Deduplication may proceed only after user review and explicit approval.
+
+### Subfeature 2.7 Task Deduplication Engine
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / AI Gateway Foundation
+
+**Subfeature:** 2.7 Task Deduplication Engine
+
+**Objective:** Implement an advisory, deterministic Task Deduplication Engine that compares Task Candidates against task-like records, mock fixtures, source relationships, and other candidates in the same batch without creating Task records, updating Task records, merging candidates, mutating Source Records, modifying Outlook or calendars, sending email, or deploying.
+
+**Files Added:**
+
+- `docs/ADR/0006-task-deduplication-architecture.md`
+- `src/domains/tasks/task-deduplication-engine.ts`
+- `src/lib/__tests__/task-deduplication-engine.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0004-integration-architecture.md`
+- `docs/ADR/0005-ai-gateway-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/tasks/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `14` test files and `107` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Deduplication outcomes are advisory and in memory only.
+- Task records are not created, updated, or merged.
+- Source Records, Outlook, calendars, email, and external systems are not mutated.
+- Deduplication outcome persistence and review queues remain future work.
+- No deployment was performed.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.7 before any Subfeature 2.8 work begins.
+- Implement durable audit logging only after explicit approval.
+- Keep future Task persistence and merge decisions behind separate controlled subfeatures.
+
+**Next Planned Subfeature:** Subfeature 2.8 Audit Logging may proceed only after user review and explicit approval.

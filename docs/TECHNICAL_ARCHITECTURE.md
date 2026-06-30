@@ -35,6 +35,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Confidence Engine for score normalization, confidence band assignment, and human review flags.
 - Explainability Engine and in-memory AI Decision Trace builder for advisory candidate rationale.
 - Business Rule Validator for missing evidence, inferred fields, vague actions, escalation, approval, and compliance sensitivity.
+- Advisory Task Deduplication Engine for deterministic candidate, source, conversation, and task-like record comparison.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -54,7 +55,7 @@ Domain boundaries live under `src/domains/`:
 - `ai`: provider-agnostic AI Gateway, Prompt Builder Framework, provider registry, mock provider, response contracts, safe errors, and future telemetry boundary.
 - `integrations`: provider-aware OAuth helpers, Microsoft Graph Client SDK, Outlook email retrieval, and connector boundaries.
 - `source-records`: immutable source persistence, provider payload normalization, ingestion statuses, and duplicate detection.
-- `tasks`: task candidate extraction, confidence and explainability evaluation, task validation, extraction boundary, deduplication, priority scoring, and task persistence.
+- `tasks`: task candidate extraction, confidence and explainability evaluation, task validation, extraction boundary, advisory deduplication, priority scoring, and task persistence.
 - `reports`: report generation and future scheduled report workflows.
 - `approvals`: human approval workflows and external action guardrails.
 - `audit`: future durable audit trails and compliance evidence sinks.
@@ -73,8 +74,8 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 7. AI Task Candidate Extraction reads immutable source records, calls the AI Gateway abstraction, and returns in-memory advisory candidates.
 8. Task Candidates are validated for required fields, allowed values, confidence range, date safety, and source-record linkage.
 9. Confidence and Explainability evaluation assigns confidence bands, applies business rules, flags human review needs, and prepares in-memory AI Decision Traces.
-10. Deduplication checks source references and semantic overlap in a future subfeature.
-11. New or updated tasks are persisted only after approval of later phases.
+10. Advisory Task Deduplication compares candidates against task-like records, source relationships, and other candidates in the same batch.
+11. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
 12. Audit log records sensitive changes.
 13. Priority score ranks task in the executive dashboard.
 14. Daily report generator summarizes active priorities at 8:00 AM local time.

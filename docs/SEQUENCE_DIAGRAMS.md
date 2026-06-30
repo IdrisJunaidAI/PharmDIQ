@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## D. Future Outlook Email Ingestion Flow
 
-This is future planned architecture beyond Confidence and Explainability. Task creation, trace persistence, and deduplication are not implemented in Subfeature 2.6.4.
+This is future planned architecture beyond advisory Task Deduplication. Task creation, trace persistence, deduplication outcome persistence, automatic merges, and external actions are not implemented in Subfeature 2.7.
 
 ```mermaid
 sequenceDiagram
@@ -116,6 +116,7 @@ sequenceDiagram
     participant Confidence as Confidence Engine
     participant Explainability as Explainability Engine
     participant Deduplication as Deduplication Engine
+    participant Review as Future Human Review Queue
     participant Tasks as Task Register
     participant Audit as Audit Logger
 
@@ -134,9 +135,10 @@ sequenceDiagram
     Extraction->>Confidence: Evaluate confidence bands and business rules
     Confidence->>Explainability: Prepare in-memory decision trace
     Explainability-->>Extraction: Explanation metadata; no trace persistence
-    Extraction-->>Deduplication: Future reviewed task candidates
-    Deduplication-->>Tasks: Create or update task register
-    Tasks->>Audit: Record task creation or update
+    Extraction-->>Deduplication: Advisory reviewed task candidates
+    Deduplication-->>Review: In-memory recommendations; no persistence
+    Review-->>Tasks: Future approved task creation or update only
+    Tasks->>Audit: Future task creation or update audit event
 ```
 
 ## E. AI Gateway Provider Boundary
@@ -235,7 +237,7 @@ sequenceDiagram
     Explainability->>Trace: Build in-memory AI Decision Trace
     Trace-->>Explainability: Trace metadata without persistence
     Explainability-->>Extractor: Explanation metadata and review readiness
-    Extractor-->>Orchestrator: In-memory TaskCandidate results; no Task records or trace persistence
+    Extractor-->>Orchestrator: In-memory TaskCandidate results; no Task records, deduplication, or trace persistence
 ```
 
 ## H. Confidence and Explainability Engine
@@ -261,4 +263,30 @@ sequenceDiagram
     Trace-->>Explainability: Trace ID, source IDs, prompt version, model metadata, rules, warnings
     Explainability-->>Extractor: Structured rationale for future review
     Extractor-->>Review: Future reviewed candidate handoff only; not implemented
+```
+
+## I. Task Deduplication Engine
+
+Subfeature 2.7 implements deterministic advisory Task Deduplication. It compares Task Candidates against task-like records, mock fixtures, source relationships, and other candidates in the same extraction batch. It does not create or update Task records, merge candidates, persist outcomes, mutate Source Records, modify Outlook, send email, update calendars, call AI providers, or deploy.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Orchestrator as Future Candidate Orchestrator
+    participant Candidates as Task Candidates
+    participant Records as Task-like Records
+    participant Dedup as Task Deduplication Engine
+    participant Similarity as Similarity Engine
+    participant ReviewRules as Human Review Rules
+    participant Review as Future Human Review Queue
+
+    Orchestrator->>Dedup: Send Task Candidates, task-like records, and safe source metadata
+    Dedup->>Candidates: Compare candidates within extraction batch
+    Dedup->>Records: Compare against existing task-like records or mock fixtures
+    Dedup->>Similarity: Score source, conversation, message, title, action, owner, dates, context, dependencies, stakeholders
+    Similarity-->>Dedup: Deterministic similarity evidence and confidence band
+    Dedup->>ReviewRules: Evaluate medium similarity, conflicts, updates, related items, high risk, and low confidence
+    ReviewRules-->>Dedup: Human review flags and reasons
+    Dedup-->>Orchestrator: In-memory advisory outcomes only
+    Orchestrator-->>Review: Future review handoff only; not implemented
 ```

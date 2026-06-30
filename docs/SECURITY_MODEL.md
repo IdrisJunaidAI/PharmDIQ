@@ -94,7 +94,7 @@ Security rules:
 - Do not expose prompts, raw provider payloads, API keys, authorization headers, tokens, source record payloads, or mailbox payloads in AI responses, errors, logs, tests, documentation, or health output.
 - Keep AI output advisory, structured, explainable, validated, and provider agnostic.
 - Do not let AI bypass business validation, source record immutability, task review, approval workflows, or domain rules.
-- Do not create Task records, deduplicate tasks, or run task extraction through the AI Gateway until later approved subfeatures.
+- Do not create Task records, update Task records, merge candidates, or persist AI-derived decisions until later approved subfeatures.
 - Redact sensitive prompt metadata before prompt packages are returned.
 - Reject full raw provider payloads or credential payloads before prompt packages are built.
 - Track source record IDs and correlation IDs without exposing full source payloads.
@@ -104,7 +104,24 @@ Security rules:
 - Keep low-confidence candidates flagged for human review and avoid invented due dates, owners, companies, dependencies, critical priority, or severe risk.
 - Do not let confidence bands bypass human review, business validation, future deduplication, approval workflows, or source evidence requirements.
 - Flag missing source evidence, inferred owners, inferred deadlines, vague next actions, escalation language, executive approval language, and compliance-sensitive language for human review.
-- Do not modify Outlook, send email, update calendars, or perform task deduplication during candidate extraction.
+- Do not modify Outlook, send email, update calendars, or perform automatic Task changes during candidate extraction.
+
+## Task Deduplication
+
+Subfeature 2.7 adds advisory deterministic Task Deduplication. It compares Task Candidates against task-like records, mock fixtures, other candidates in the same extraction batch, source record IDs, conversation IDs, message IDs, candidate text fields, ownership fields, due dates, risk, business context, dependencies, and stakeholders.
+
+Security rules:
+
+- Return deduplication recommendations in memory only.
+- Do not create Task records.
+- Do not update Task records.
+- Do not merge candidates automatically.
+- Do not mutate Source Records.
+- Do not modify Outlook, update calendars, send emails, or call external systems.
+- Do not call AI providers for deduplication.
+- Keep output evidence limited to controlled signal names, scores, weights, and safe IDs.
+- Do not expose source payloads, mailbox bodies, prompts, tokens, authorization headers, credential metadata, or raw sensitive text in deduplication outcomes, health output, logs, errors, tests, or documentation.
+- Route medium similarity, conflicting owners, conflicting due dates, same-source divergent actions, related candidates, high-risk candidates, high business impact, and low-confidence candidates to human review.
 
 ## Approval Controls
 
