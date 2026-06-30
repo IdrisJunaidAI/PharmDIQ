@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.1 AI Gateway is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.2 Prompt Builder Framework is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -818,3 +818,74 @@ After every future completed subfeature, update this document before stopping fo
 - Route future AI task candidate extraction through the provider-agnostic AI Gateway instead of coupling business logic to a provider.
 
 **Next Planned Subfeature:** Subfeature 2.6.2 Prompt Builder may proceed only after user review and explicit approval.
+
+### Subfeature 2.6.2 Prompt Builder Framework
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / AI Gateway Foundation
+
+**Subfeature:** 2.6.2 Prompt Builder Framework
+
+**Objective:** Create the Prompt Builder Framework for safe, structured, reusable prompt packages that support future executive task intelligence workflows without implementing AI Task Candidate Extraction, Task record creation, task deduplication, live AI provider calls, or deployment.
+
+**Files Added:**
+
+- `src/domains/ai/prompt-builders/base-prompt-builder.ts`
+- `src/domains/ai/prompt-builders/index.ts`
+- `src/domains/ai/prompt-builders/prompt-builder.ts`
+- `src/domains/ai/prompt-builders/prompt-sanitizer.ts`
+- `src/domains/ai/prompt-builders/prompt-versioning.ts`
+- `src/lib/__tests__/prompt-builder.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0005-ai-gateway-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `src/domains/ai/index.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `11` test files and `76` tests.
+- Production build passed and included existing dynamic health and Outlook preview routes.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Prompt Builder prepares safe prompt packages only.
+- AI Task Candidate Extraction is not implemented.
+- Task records are not created.
+- Task deduplication is not performed.
+- Real AI providers are not called.
+- No deployment was performed.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.6.2 before any Subfeature 2.6.3 work begins.
+- Implement AI Task Candidate Extraction only after explicit approval.
+- Keep future extraction routed through the Prompt Builder Framework and provider-agnostic AI Gateway.
+
+**Next Planned Subfeature:** Subfeature 2.6.3 AI Task Candidate Extraction may proceed only after user review and explicit approval.

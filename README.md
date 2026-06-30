@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway foundation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway and Prompt Builder foundations, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -15,7 +15,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
 - Lightweight domain boundaries under `src/domains/` for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
-- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, safe typed errors, and health diagnostics.
+- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, safe typed errors, and health diagnostics.
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
@@ -30,6 +30,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Zod validation
 - AES-256-GCM credential encryption using Node.js crypto primitives
 - Provider-agnostic AI Gateway with deterministic mock provider
+- Safe Prompt Builder Framework for reusable, versioned, redacted prompt packages
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -106,7 +107,7 @@ Normalized Outlook email previews can be persisted through the source-record dom
 
 The AI Gateway lives under `src/domains/ai/` and provides provider-agnostic methods for structured output, summaries, and classification. Subfeature 2.6.1 enables deterministic mock behavior only; OpenAI, Azure OpenAI, Anthropic, Gemini, and local model providers are placeholders and cannot make live calls.
 
-No task extraction, prompt builder, task record creation, or task deduplication is implemented in this subfeature.
+The Prompt Builder Framework prepares safe, reusable, versioned prompt packages for future AI workflows. It redacts sensitive metadata, rejects raw provider payloads, tracks source record IDs, and propagates correlation IDs. No AI task extraction, Task record creation, or task deduplication is implemented in this subfeature.
 
 ## Development Governance
 
@@ -116,7 +117,7 @@ The authoritative engineering governance baseline is maintained in the [Project 
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, and unavailable live AI provider placeholders. AI task extraction remains blocked until review and approval.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, and prompt package sanitization. AI task extraction remains blocked until review and approval.
 
 ## Project Documentation
 
@@ -146,7 +147,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.6.1 AI Gateway. Next controlled subfeature: 2.6.2 Prompt Builder.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.6.2 Prompt Builder Framework. Next controlled subfeature: 2.6.3 AI Task Candidate Extraction.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

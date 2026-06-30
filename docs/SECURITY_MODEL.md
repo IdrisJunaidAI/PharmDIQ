@@ -83,7 +83,7 @@ Security rules:
 
 ## AI Gateway
 
-Subfeature 2.6.1 adds a provider-agnostic AI Gateway foundation. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval.
+Subfeatures 2.6.1 and 2.6.2 add a provider-agnostic AI Gateway foundation and Prompt Builder Framework. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval. The Prompt Builder prepares reusable prompt packages without running extraction.
 
 Security rules:
 
@@ -95,6 +95,9 @@ Security rules:
 - Keep AI output advisory, structured, explainable, validated, and provider agnostic.
 - Do not let AI bypass business validation, source record immutability, task review, approval workflows, or domain rules.
 - Do not create Task records, deduplicate tasks, or run task extraction through the AI Gateway until later approved subfeatures.
+- Redact sensitive prompt metadata before prompt packages are returned.
+- Reject full raw provider payloads or credential payloads before prompt packages are built.
+- Track source record IDs and correlation IDs without exposing full source payloads.
 
 ## Approval Controls
 

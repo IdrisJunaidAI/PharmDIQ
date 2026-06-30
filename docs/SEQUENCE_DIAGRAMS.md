@@ -110,6 +110,7 @@ sequenceDiagram
     participant State as Credential State Machine
     participant Graph as Microsoft Graph Client
     participant SourceRecords as Source Record Store
+    participant PromptBuilder as Prompt Builder
     participant Gateway as AI Gateway
     participant Extraction as Future Task Extraction Engine
     participant Deduplication as Deduplication Engine
@@ -124,6 +125,8 @@ sequenceDiagram
     Graph-->>Scheduler: Email payloads
     Scheduler->>SourceRecords: Store immutable source records
     SourceRecords->>Extraction: Send source text only in a future approved subfeature
+    Extraction->>PromptBuilder: Build future versioned extraction prompt package
+    PromptBuilder-->>Extraction: Safe prompt package with source IDs and correlation ID
     Extraction->>Gateway: Request structured task candidate output
     Gateway-->>Extraction: Provider-agnostic validated AI response
     Extraction-->>Deduplication: Structured task candidates
@@ -139,12 +142,15 @@ Subfeature 2.6.1 implements this provider-agnostic access layer with mock-only r
 sequenceDiagram
     autonumber
     participant Service as Future Business Service
+    participant PromptBuilder as Prompt Builder
     participant Gateway as AI Gateway
     participant Registry as Provider Registry
     participant Mock as MockAIProvider
     participant Placeholder as Live Provider Placeholder
     participant Health as Health Check
 
+    Service->>PromptBuilder: Build safe versioned prompt package
+    PromptBuilder-->>Service: Redacted prompt package with source IDs and correlation ID
     Service->>Gateway: generateStructuredOutput, generateSummary, or classifyContent
     Gateway->>Registry: Resolve requested provider
     alt Mock provider
@@ -158,4 +164,31 @@ sequenceDiagram
     end
     Health->>Registry: Read provider readiness only
     Registry-->>Health: Healthy, Mock, Placeholder, Configured, Missing, or Unavailable status
+```
+
+## F. Prompt Builder Framework
+
+Subfeature 2.6.2 implements prompt preparation only. It does not call AI providers, implement AI Task Candidate Extraction, create Task records, or deduplicate tasks.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Service as Future AI Workflow
+    participant Builder as Base Prompt Builder
+    participant Versioning as Prompt Versioning
+    participant Sanitizer as Prompt Sanitizer
+    participant Package as Prompt Package
+
+    Service->>Builder: buildPrompt(useCase, sourceRecordIds, content, metadata, correlationId)
+    Builder->>Builder: validatePromptInput
+    Builder->>Sanitizer: sanitizeInput and redactSensitiveMetadata
+    alt Unsafe raw payload
+        Sanitizer-->>Builder: Reject unsafe provider or credential payload
+        Builder-->>Service: Safe validation error
+    else Safe prompt input
+        Builder->>Versioning: getPromptVersion
+        Versioning-->>Builder: Stable prompt version
+        Builder->>Package: Assemble system instructions, user instructions, input summary, source IDs
+        Package-->>Service: Prompt package for future gateway call
+    end
 ```

@@ -144,6 +144,19 @@ Implemented scope:
 
 Subfeature 2.6.1 does not implement Prompt Builder, AI task candidate extraction, Task record creation, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, live AI calls, or deployment.
 
+## Subfeature 2.6.2: Prompt Builder Framework
+
+Implemented scope:
+
+- Prompt Builder Framework under `src/domains/ai/prompt-builders/`.
+- Prompt Builder interface with prompt construction, sanitization, validation, metadata redaction, and version lookup.
+- Base prompt builder for structured prompt packages.
+- Prompt sanitizer for sensitive metadata redaction and unsafe raw payload rejection.
+- Stable prompt versions for executive task intelligence, meeting intelligence, decision tracking, and executive summary use cases.
+- Tests for prompt package output, versioning, validation, redaction, raw payload rejection, source record ID tracking, correlation ID propagation, no secret exposure, and no real AI calls.
+
+Subfeature 2.6.2 does not implement AI Task Candidate Extraction, Task record creation, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, live AI calls, or deployment.
+
 ## Security Rules
 
 - Do not send emails.
@@ -154,6 +167,7 @@ Subfeature 2.6.1 does not implement Prompt Builder, AI task candidate extraction
 - Persist only immutable source records and metadata annotations.
 - Do not run AI task extraction against email previews until a later approved subfeature.
 - Do not call real AI providers until live AI provider implementation is explicitly approved.
+- Do not place raw provider payloads, OAuth material, authorization headers, encryption keys, or credential metadata in prompt packages.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.
 - Persist refresh tokens only after encrypted token storage is implemented.

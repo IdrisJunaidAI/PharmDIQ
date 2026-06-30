@@ -24,11 +24,46 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of AI Gateway foundation.
+- Awaiting review of Prompt Builder Framework.
 
 ### Next Milestone
 
-- v0.8.1: Prompt Builder after approval.
+- v0.8.2: AI Task Candidate Extraction after approval.
+
+## [0.8.1] - 2026-06-29
+
+### Added
+
+- Prompt Builder Framework under `src/domains/ai/prompt-builders/`.
+- Prompt Builder interface, base prompt builder, prompt sanitizer, and stable prompt versioning.
+- Prompt package model with prompt ID, version, use case, system instructions, user instructions, input summary, allowed output format, redaction status, source record IDs, correlation ID, and metadata.
+- Tests for prompt package output, versioning, validation, redaction, rejected unsafe input, source tracking, correlation propagation, no secret exposure, and no real AI calls.
+
+### Changed
+
+- Extended AI domain exports to include prompt builders.
+- Updated AI architecture, domain, security, sequence, Phase 2, README, and ADR 0005 documentation for prompt preparation.
+
+### Security
+
+- Prompt packages redact sensitive metadata and reject raw provider payload markers.
+- Prompt Builder does not call real AI providers and does not require API keys.
+- Prompt Builder does not implement task extraction, Task record creation, or task deduplication.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- AI task candidate extraction not implemented.
+- Task records and task deduplication not changed.
+- Not deployed.
+
+### Next Milestone
+
+- v0.8.2: AI Task Candidate Extraction after approval.
 
 ## [0.8.0] - 2026-06-29
 

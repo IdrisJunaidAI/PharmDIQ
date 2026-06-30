@@ -8,7 +8,7 @@ PharmDIQ uses a modular Next.js architecture:
 - API layer: Route handlers for task capture, task lookup, daily report generation, approval queue, scheduled report execution, health diagnostics, and Outlook email previews.
 - Domain layer: Lightweight `src/domains/` boundaries for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Data layer: Prisma ORM with PostgreSQL.
-- AI layer: Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, safe typed errors, and future structured output validation.
+- AI layer: Provider-agnostic AI Gateway and Prompt Builder Framework with deterministic mock provider, live-provider placeholders, safe typed errors, prompt sanitization, prompt versioning, and future structured output validation.
 - Integration layer: Microsoft Graph Client SDK, Outlook email retrieval service, plus Zoom and Twilio scaffolds.
 
 ## Frontend Views
@@ -30,6 +30,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews.
 - Source record persistence service that stores immutable normalized provider records and performs duplicate detection before insert.
 - AI Gateway facade with `generateStructuredOutput`, `generateSummary`, and `classifyContent` methods.
+- Prompt Builder Framework for safe, versioned, reusable prompt packages.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -46,7 +47,7 @@ PharmDIQ uses a modular Next.js architecture:
 Domain boundaries live under `src/domains/`:
 
 - `credentials`: encrypted credentials, repositories, encryption, lifecycle states, and credential audit placeholders.
-- `ai`: provider-agnostic AI Gateway, provider registry, mock provider, response contracts, safe errors, and future telemetry boundary.
+- `ai`: provider-agnostic AI Gateway, Prompt Builder Framework, provider registry, mock provider, response contracts, safe errors, and future telemetry boundary.
 - `integrations`: provider-aware OAuth helpers, Microsoft Graph Client SDK, Outlook email retrieval, and connector boundaries.
 - `source-records`: immutable source persistence, provider payload normalization, ingestion statuses, and duplicate detection.
 - `tasks`: task validation, extraction boundary, deduplication, priority scoring, and task persistence.
@@ -64,13 +65,14 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 3. New source records are persisted as immutable communication history.
 4. Duplicate source records are not inserted; existing metadata may be annotated.
 5. AI Gateway requests can be routed through deterministic mock mode for structured output, summaries, and classification without calling external providers.
-6. Prompt building and AI task candidate extraction are future controlled subfeatures.
-7. Zod validates future JSON task drafts.
-8. Deduplication checks source references and semantic overlap in a future subfeature.
-9. New or updated tasks are persisted after approval of later phases.
-10. Audit log records sensitive changes.
-11. Priority score ranks task in the executive dashboard.
-12. Daily report generator summarizes active priorities at 8:00 AM local time.
+6. Prompt Builder prepares safe, versioned prompt packages from approved source record summaries without calling providers.
+7. AI task candidate extraction is a future controlled subfeature.
+8. Zod validates future JSON task drafts.
+9. Deduplication checks source references and semantic overlap in a future subfeature.
+10. New or updated tasks are persisted after approval of later phases.
+11. Audit log records sensitive changes.
+12. Priority score ranks task in the executive dashboard.
+13. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Human Approval Boundary
 

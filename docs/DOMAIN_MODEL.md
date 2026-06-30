@@ -20,20 +20,21 @@ Path: `src/domains/ai/`
 
 Purpose:
 
-- Own the provider-agnostic AI Gateway, provider registry, mock provider, live-provider placeholders, AI response contracts, safe errors, and future AI telemetry boundary.
+- Own the provider-agnostic AI Gateway, Prompt Builder Framework, provider registry, mock provider, live-provider placeholders, AI response contracts, safe errors, and future AI telemetry boundary.
 
 Belongs here:
 
 - AI Gateway interfaces and facade methods.
 - Provider interfaces and provider registry.
 - Deterministic mock provider behavior.
+- Prompt Builder interfaces, base builders, sanitizers, and prompt versioning.
 - AI response and request schemas.
 - AI telemetry event contracts.
 - Live AI provider placeholders until approved implementation.
 
 Does not belong here:
 
-- Task extraction prompts.
+- Final task extraction implementations.
 - Task record persistence.
 - Task deduplication.
 - Source record persistence.
