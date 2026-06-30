@@ -22,6 +22,8 @@ The gateway uses an AI Provider interface and provider registry. `MockAIProvider
 
 Subfeature 2.6.2 adds a Prompt Builder Framework under `src/domains/ai/prompt-builders/`. Prompt builders prepare safe, reusable, versioned prompt packages before any future gateway request. Prompt packages include prompt ID, prompt version, use case, system instructions, user instructions, input summary, allowed output format, redaction status, source record IDs, correlation ID, creation timestamp, and safe metadata.
 
+Subfeature 2.6.3 adds an in-memory Task Candidate Extraction Engine under `src/domains/tasks/`. The extractor reads immutable Source Records, builds a task extraction prompt package, calls the AI Gateway abstraction, and validates advisory Task Candidates. It does not create Task records, deduplicate tasks, mutate Source Records, modify Outlook, send email, update calendars, call live AI providers, or deploy.
+
 ## Alternatives Considered
 
 - Call OpenAI directly from task extraction code. Rejected because it couples business logic to one provider and risks bypassing provider governance.
@@ -34,9 +36,11 @@ Subfeature 2.6.2 adds a Prompt Builder Framework under `src/domains/ai/prompt-bu
 - Mock mode allows deterministic tests without network calls or API keys.
 - Live provider implementations can be added later without changing business logic contracts.
 - Health diagnostics can report AI readiness without exposing secrets or probing external providers.
-- Task extraction remains blocked until the Prompt Builder and extraction subfeatures are separately approved.
+- Task Candidate Extraction is now available as an in-memory advisory boundary; Task creation and deduplication remain blocked until separately approved.
 - Prompt Builder can prepare future extraction inputs without calling providers or creating tasks.
 - Prompt packages can be versioned, reviewed, and tested before extraction is introduced.
+- Task Candidate Extraction can be tested with source records and mock AI behavior before Task persistence or deduplication exists.
+- Future confidence and explainability hardening can build on a stable candidate schema.
 
 ## Security Rules
 
@@ -45,10 +49,13 @@ Subfeature 2.6.2 adds a Prompt Builder Framework under `src/domains/ai/prompt-bu
 - Redact sensitive metadata and reject raw provider payloads before prompt packages are built.
 - Treat AI output as advisory and validate structured outputs before any future persistence.
 - Do not create Task records or bypass task validation through the AI Gateway.
+- Keep Task Candidates in memory until persistence is explicitly approved.
+- Keep low-confidence candidates flagged for human review and avoid invented due dates, owners, critical priority, or severe risk.
+- Do not mutate Source Records or external systems during extraction.
 
 ## Future Considerations
 
-- Add AI Task Candidate Extraction as a separate reviewed subfeature.
+- Add Confidence and Explainability Engine as a separate reviewed subfeature.
 - Add provider-specific live implementations only after secret management, logging, rate limits, prompt controls, and validation policies are approved.
 - Add durable AI telemetry and audit events.
 - Add structured output validators tied to source records and task candidate schemas.

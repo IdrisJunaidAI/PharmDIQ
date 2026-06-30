@@ -83,7 +83,7 @@ Security rules:
 
 ## AI Gateway
 
-Subfeatures 2.6.1 and 2.6.2 add a provider-agnostic AI Gateway foundation and Prompt Builder Framework. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval. The Prompt Builder prepares reusable prompt packages without running extraction.
+Subfeatures 2.6.1, 2.6.2, and 2.6.3 add a provider-agnostic AI Gateway foundation, Prompt Builder Framework, and in-memory AI Task Candidate Extraction Engine. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval. The Prompt Builder prepares reusable prompt packages. The extractor produces advisory Task Candidates only.
 
 Security rules:
 
@@ -98,6 +98,10 @@ Security rules:
 - Redact sensitive prompt metadata before prompt packages are returned.
 - Reject full raw provider payloads or credential payloads before prompt packages are built.
 - Track source record IDs and correlation IDs without exposing full source payloads.
+- Keep Task Candidates in memory until persistence is explicitly approved.
+- Do not mutate Source Records during candidate extraction.
+- Keep low-confidence candidates flagged for human review and avoid invented due dates, owners, companies, dependencies, critical priority, or severe risk.
+- Do not modify Outlook, send email, update calendars, or perform task deduplication during candidate extraction.
 
 ## Approval Controls
 

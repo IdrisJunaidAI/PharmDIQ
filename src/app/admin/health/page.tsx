@@ -55,6 +55,9 @@ const componentIcons = {
   mockAIProvider: BrainCircuit,
   providerRegistry: ServerCog,
   aiConfiguration: KeyRound,
+  taskCandidateExtractor: BrainCircuit,
+  taskExtractionPromptBuilder: ServerCog,
+  taskCandidateValidator: ShieldCheck,
   scheduler: TimerReset
 };
 
@@ -130,6 +133,9 @@ export default function AdminHealthPage() {
         <HealthCard title="Mock AI Provider" component={health.mockAIProvider} icon="mockAIProvider" />
         <HealthCard title="Provider Registry" component={health.providerRegistry} icon="providerRegistry" />
         <HealthCard title="AI Configuration" component={health.aiConfiguration} icon="aiConfiguration" />
+        <HealthCard title="Task Candidate Extractor" component={health.taskCandidateExtractor} icon="taskCandidateExtractor" />
+        <HealthCard title="Task Extraction Prompt Builder" component={health.taskExtractionPromptBuilder} icon="taskExtractionPromptBuilder" />
+        <HealthCard title="Task Candidate Validator" component={health.taskCandidateValidator} icon="taskCandidateValidator" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

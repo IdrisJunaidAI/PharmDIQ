@@ -31,6 +31,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Source record persistence service that stores immutable normalized provider records and performs duplicate detection before insert.
 - AI Gateway facade with `generateStructuredOutput`, `generateSummary`, and `classifyContent` methods.
 - Prompt Builder Framework for safe, versioned, reusable prompt packages.
+- AI Task Candidate Extraction Engine that reads immutable source records and returns in-memory advisory candidates.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -50,7 +51,7 @@ Domain boundaries live under `src/domains/`:
 - `ai`: provider-agnostic AI Gateway, Prompt Builder Framework, provider registry, mock provider, response contracts, safe errors, and future telemetry boundary.
 - `integrations`: provider-aware OAuth helpers, Microsoft Graph Client SDK, Outlook email retrieval, and connector boundaries.
 - `source-records`: immutable source persistence, provider payload normalization, ingestion statuses, and duplicate detection.
-- `tasks`: task validation, extraction boundary, deduplication, priority scoring, and task persistence.
+- `tasks`: task candidate extraction, task validation, extraction boundary, deduplication, priority scoring, and task persistence.
 - `reports`: report generation and future scheduled report workflows.
 - `approvals`: human approval workflows and external action guardrails.
 - `audit`: future durable audit trails and compliance evidence sinks.
@@ -66,13 +67,14 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 4. Duplicate source records are not inserted; existing metadata may be annotated.
 5. AI Gateway requests can be routed through deterministic mock mode for structured output, summaries, and classification without calling external providers.
 6. Prompt Builder prepares safe, versioned prompt packages from approved source record summaries without calling providers.
-7. AI task candidate extraction is a future controlled subfeature.
-8. Zod validates future JSON task drafts.
-9. Deduplication checks source references and semantic overlap in a future subfeature.
-10. New or updated tasks are persisted after approval of later phases.
-11. Audit log records sensitive changes.
-12. Priority score ranks task in the executive dashboard.
-13. Daily report generator summarizes active priorities at 8:00 AM local time.
+7. AI Task Candidate Extraction reads immutable source records, calls the AI Gateway abstraction, and returns in-memory advisory candidates.
+8. Task Candidates are validated for required fields, allowed values, confidence range, date safety, and source-record linkage.
+9. Confidence and explainability hardening is a future controlled subfeature.
+10. Deduplication checks source references and semantic overlap in a future subfeature.
+11. New or updated tasks are persisted only after approval of later phases.
+12. Audit log records sensitive changes.
+13. Priority score ranks task in the executive dashboard.
+14. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Human Approval Boundary
 

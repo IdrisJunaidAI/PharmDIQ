@@ -47,6 +47,9 @@ describe("getHealthSnapshot", () => {
     expect(health.mockAIProvider.status).toBe("mock");
     expect(health.providerRegistry.status).toBe("configured");
     expect(health.aiConfiguration.status).toBe("mock");
+    expect(health.taskCandidateExtractor.status).toBe("healthy");
+    expect(health.taskExtractionPromptBuilder.status).toBe("configured");
+    expect(health.taskCandidateValidator.status).toBe("healthy");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -85,6 +88,9 @@ describe("getHealthSnapshot", () => {
     expect(health.mockAIProvider.status).toBe("mock");
     expect(health.providerRegistry.status).toBe("configured");
     expect(health.aiConfiguration.status).toBe("mock");
+    expect(health.taskCandidateExtractor.status).toBe("healthy");
+    expect(health.taskExtractionPromptBuilder.status).toBe("configured");
+    expect(health.taskCandidateValidator.status).toBe("healthy");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -151,6 +157,9 @@ describe("GET /api/health", () => {
         mockAIProvider: expect.objectContaining({ status: expect.any(String) }),
         providerRegistry: expect.objectContaining({ status: expect.any(String) }),
         aiConfiguration: expect.objectContaining({ status: expect.any(String) }),
+        taskCandidateExtractor: expect.objectContaining({ status: expect.any(String) }),
+        taskExtractionPromptBuilder: expect.objectContaining({ status: expect.any(String) }),
+        taskCandidateValidator: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

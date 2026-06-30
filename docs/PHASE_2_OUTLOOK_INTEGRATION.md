@@ -157,6 +157,19 @@ Implemented scope:
 
 Subfeature 2.6.2 does not implement AI Task Candidate Extraction, Task record creation, task deduplication, calendar retrieval, Teams integration, Outlook write operations, email sending, live AI calls, or deployment.
 
+## Subfeature 2.6.3: AI Task Candidate Extraction
+
+Implemented scope:
+
+- In-memory Task Candidate Extraction Engine under `src/domains/tasks/`.
+- Task Candidate schema with source linkage, priority, risk, business impact, confidence, extraction reason, provider metadata, and prompt version.
+- Task Candidate validation for required fields, allowed values, confidence range, safe due dates, source-record linkage, and low-confidence critical-field safety.
+- Task Extraction Prompt Builder that builds safe prompt packages from immutable Source Records.
+- AI Gateway integration through the gateway abstraction with `MockAIProvider` by default.
+- Health dashboard fields for Task Candidate Extractor, Task Extraction Prompt Builder, and Task Candidate Validator.
+
+Subfeature 2.6.3 does not create Task records, perform task deduplication, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
+
 ## Security Rules
 
 - Do not send emails.
@@ -168,6 +181,8 @@ Subfeature 2.6.2 does not implement AI Task Candidate Extraction, Task record cr
 - Do not run AI task extraction against email previews until a later approved subfeature.
 - Do not call real AI providers until live AI provider implementation is explicitly approved.
 - Do not place raw provider payloads, OAuth material, authorization headers, encryption keys, or credential metadata in prompt packages.
+- Do not persist Task Candidates as Tasks until a later approved subfeature.
+- Do not perform task deduplication during Task Candidate Extraction.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.
 - Persist refresh tokens only after encrypted token storage is implemented.

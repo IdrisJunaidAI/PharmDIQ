@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.2 Prompt Builder Framework is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.6.3 AI Task Candidate Extraction is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -889,3 +889,75 @@ After every future completed subfeature, update this document before stopping fo
 - Keep future extraction routed through the Prompt Builder Framework and provider-agnostic AI Gateway.
 
 **Next Planned Subfeature:** Subfeature 2.6.3 AI Task Candidate Extraction may proceed only after user review and explicit approval.
+
+### Subfeature 2.6.3 AI Task Candidate Extraction
+
+**Date:** 2026-06-29
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / AI Gateway Foundation
+
+**Subfeature:** 2.6.3 AI Task Candidate Extraction
+
+**Objective:** Implement the in-memory AI Task Candidate Extraction Engine that reads persisted Source Records, uses the Prompt Builder Framework and AI Gateway abstraction, and produces structured Task Candidates without creating Task records, performing task deduplication, mutating Outlook, sending email, updating calendars, calling live AI providers, or deploying.
+
+**Files Added:**
+
+- `src/domains/ai/prompt-builders/task-extraction-prompt-builder.ts`
+- `src/domains/tasks/task-candidate-extractor.ts`
+- `src/lib/__tests__/task-candidate-extractor.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/0005-ai-gateway-architecture.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/ai/prompt-builders/index.ts`
+- `src/domains/tasks/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- Prisma Client generated successfully.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `12` test files and `87` tests.
+- Production build passed and included existing dynamic health and Outlook preview routes.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Task Candidates are generated in memory only.
+- Task records are not created.
+- Task deduplication is not performed.
+- Confidence and explainability behavior is intentionally lightweight and will be hardened in Subfeature 2.6.4.
+- Real AI providers are not called.
+- No deployment was performed.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.6.3 before any Subfeature 2.6.4 work begins.
+- Implement Confidence and Explainability Engine only after explicit approval.
+- Keep future Task creation and deduplication behind separate controlled subfeatures.
+
+**Next Planned Subfeature:** Subfeature 2.6.4 Confidence and Explainability Engine may proceed only after user review and explicit approval.

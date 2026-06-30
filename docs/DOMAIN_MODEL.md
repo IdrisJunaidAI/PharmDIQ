@@ -120,6 +120,8 @@ Belongs here:
 - Task types and validation schemas.
 - Task repository interfaces.
 - Task extraction boundary.
+- In-memory Task Candidate Extraction Engine.
+- Task Candidate schema and validator.
 - Deduplication and priority scoring.
 
 Does not belong here:
@@ -128,6 +130,8 @@ Does not belong here:
 - Provider API clients.
 - Report formatting.
 - Approval delivery enforcement.
+- Source record mutation.
+- Live AI provider calls.
 
 ## Reports
 

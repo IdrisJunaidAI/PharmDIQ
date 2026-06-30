@@ -1,5 +1,6 @@
 import packageJson from "../../package.json";
 import { getAIGatewayHealth } from "@/domains/ai";
+import { getTaskCandidateExtractionHealth } from "@/domains/tasks";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
@@ -47,6 +48,9 @@ export interface HealthSnapshot {
   mockAIProvider: HealthComponent;
   providerRegistry: HealthComponent;
   aiConfiguration: HealthComponent;
+  taskCandidateExtractor: HealthComponent;
+  taskExtractionPromptBuilder: HealthComponent;
+  taskCandidateValidator: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -146,6 +150,7 @@ export function getHealthSnapshot(
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
+  const taskCandidateHealth = getTaskCandidateExtractionHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -174,6 +179,9 @@ export function getHealthSnapshot(
     aiGatewayHealth.mockAIProvider,
     aiGatewayHealth.providerRegistry,
     aiGatewayHealth.aiConfiguration,
+    taskCandidateHealth.taskCandidateExtractor,
+    taskCandidateHealth.taskExtractionPromptBuilder,
+    taskCandidateHealth.taskCandidateValidator,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -206,6 +214,9 @@ export function getHealthSnapshot(
     mockAIProvider: aiGatewayHealth.mockAIProvider,
     providerRegistry: aiGatewayHealth.providerRegistry,
     aiConfiguration: aiGatewayHealth.aiConfiguration,
+    taskCandidateExtractor: taskCandidateHealth.taskCandidateExtractor,
+    taskExtractionPromptBuilder: taskCandidateHealth.taskExtractionPromptBuilder,
+    taskCandidateValidator: taskCandidateHealth.taskCandidateValidator,
     scheduler,
     buildMetadata,
     overallHealth

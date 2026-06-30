@@ -24,11 +24,49 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Prompt Builder Framework.
+- Awaiting review of AI Task Candidate Extraction.
 
 ### Next Milestone
 
-- v0.8.2: AI Task Candidate Extraction after approval.
+- v0.8.3: Confidence and Explainability Engine after approval.
+
+## [0.8.2] - 2026-06-29
+
+### Added
+
+- In-memory AI Task Candidate Extraction Engine under `src/domains/tasks/`.
+- Task Candidate schema, validation, safe extraction errors, and source-record linkage checks.
+- Task Extraction Prompt Builder for safe prompt packages from immutable source records.
+- Health diagnostics and dashboard cards for Task Candidate Extractor, Task Extraction Prompt Builder, and Task Candidate Validator.
+- Tests for explicit tasks, follow-ups, approvals, deadlines, low-confidence handling, prompt integration, AI Gateway integration, invalid JSON, validation failures, no Task creation, no deduplication, no source mutation, no real AI calls, and no secret exposure.
+
+### Changed
+
+- Extended task and AI domain exports for task candidate extraction and task extraction prompt building.
+- Updated architecture, domain, security, sequence, Phase 2, README, and ADR 0005 documentation for advisory Task Candidates.
+
+### Security
+
+- Task Candidates are generated in memory only and are not persisted as Task records.
+- The extractor uses the AI Gateway abstraction with mock provider behavior by default.
+- The extractor does not deduplicate tasks, mutate source records, modify Outlook, send email, update calendars, or call real AI providers.
+- Low-confidence candidates remain flagged for human review and must not invent due dates, owners, critical priority, or severe risk.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Task records are not created.
+- Task deduplication is not performed.
+- Confidence and explainability hardening remains a future subfeature.
+- Not deployed.
+
+### Next Milestone
+
+- v0.8.3: Confidence and Explainability Engine after approval.
 
 ## [0.8.1] - 2026-06-29
 

@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## D. Future Outlook Email Ingestion Flow
 
-This is future planned architecture. Task extraction and deduplication are not implemented in Subfeature 2.5.
+This is future planned architecture beyond Task Candidate Extraction. Task creation and deduplication are not implemented in Subfeature 2.6.3.
 
 ```mermaid
 sequenceDiagram
@@ -112,7 +112,7 @@ sequenceDiagram
     participant SourceRecords as Source Record Store
     participant PromptBuilder as Prompt Builder
     participant Gateway as AI Gateway
-    participant Extraction as Future Task Extraction Engine
+    participant Extraction as Task Candidate Extractor
     participant Deduplication as Deduplication Engine
     participant Tasks as Task Register
     participant Audit as Audit Logger
@@ -124,12 +124,12 @@ sequenceDiagram
     Scheduler->>Graph: Request Outlook messages with decrypted token
     Graph-->>Scheduler: Email payloads
     Scheduler->>SourceRecords: Store immutable source records
-    SourceRecords->>Extraction: Send source text only in a future approved subfeature
+    SourceRecords->>Extraction: Send immutable source record reference
     Extraction->>PromptBuilder: Build future versioned extraction prompt package
     PromptBuilder-->>Extraction: Safe prompt package with source IDs and correlation ID
     Extraction->>Gateway: Request structured task candidate output
     Gateway-->>Extraction: Provider-agnostic validated AI response
-    Extraction-->>Deduplication: Structured task candidates
+    Extraction-->>Deduplication: Future structured task candidates
     Deduplication-->>Tasks: Create or update task register
     Tasks->>Audit: Record task creation or update
 ```
@@ -191,4 +191,33 @@ sequenceDiagram
         Builder->>Package: Assemble system instructions, user instructions, input summary, source IDs
         Package-->>Service: Prompt package for future gateway call
     end
+```
+
+## G. AI Task Candidate Extraction
+
+Subfeature 2.6.3 implements in-memory Task Candidate Extraction. It reads immutable Source Records, uses the Prompt Builder Framework and AI Gateway abstraction, and returns advisory Task Candidates only. It does not create Task records, deduplicate tasks, mutate Source Records, modify Outlook, send email, update calendars, call live AI providers, or deploy.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Orchestrator as Future Extraction Orchestrator
+    participant SourceRepo as Source Record Repository
+    participant Extractor as Task Candidate Extractor
+    participant PromptBuilder as Task Extraction Prompt Builder
+    participant Gateway as AI Gateway
+    participant Mock as MockAIProvider
+    participant Validator as Task Candidate Validator
+
+    Orchestrator->>SourceRepo: Load stored source records by ID or user scope
+    SourceRepo-->>Extractor: Immutable SourceRecord values
+    Extractor->>PromptBuilder: Build safe prompt package from source metadata and preview
+    PromptBuilder-->>Extractor: Redacted prompt package with source ID and correlation ID
+    Extractor->>Gateway: generateStructuredOutput with TaskCandidate schema
+    Gateway->>Mock: Execute deterministic mock provider by default
+    Mock-->>Gateway: Mock structured response
+    Gateway-->>Extractor: Safe gateway response metadata
+    Extractor->>Extractor: Analyze explicit tasks, follow-ups, approvals, deadlines, risk, and uncertainty
+    Extractor->>Validator: Validate required fields, allowed values, dates, confidence, and source linkage
+    Validator-->>Extractor: Valid advisory TaskCandidate
+    Extractor-->>Orchestrator: In-memory TaskCandidate results; no Task records created
 ```
