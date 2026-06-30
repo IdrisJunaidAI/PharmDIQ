@@ -11,6 +11,12 @@ PharmDIQ uses a modular Next.js architecture:
 - AI layer: Provider-agnostic AI Gateway and Prompt Builder Framework with deterministic mock provider, live-provider placeholders, safe typed errors, prompt sanitization, prompt versioning, and structured output validation.
 - Integration layer: Microsoft Graph Client SDK, Outlook email retrieval service, plus Zoom and Twilio scaffolds.
 
+## Architecture Governance
+
+Architecture decisions are documented through Architecture Decision Records under `docs/ADR/`.
+
+The [ADR Index and Architecture Catalog](ADR/README.md) is the authoritative entry point for ADR status, architecture history, domain ownership, dependency direction, architecture principles, and future ADR authoring guidelines.
+
 ## Frontend Views
 
 - Executive dashboard.

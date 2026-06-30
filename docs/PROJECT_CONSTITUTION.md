@@ -81,6 +81,7 @@ Domain folders must not become dumping grounds. Shared utilities belong in `src/
 - `prisma/`: database schema and persistence model definitions.
 - `docs/`: architecture, security, setup, phase, governance, and operational documentation.
 - `docs/ADR/`: Architecture Decision Records for decisions that affect long-term system shape.
+- `docs/ADR/README.md`: authoritative ADR Index and Architecture Catalog.
 - `CHANGELOG.md`: official release history.
 - `docs/DEVELOPMENT_LOG.md`: detailed engineering journal for completed subfeatures.
 
@@ -96,6 +97,7 @@ Required documentation touchpoints include:
 - `docs/TECHNICAL_ARCHITECTURE.md` for architecture behavior.
 - `docs/SECURITY_MODEL.md` for security behavior.
 - `docs/ADR/` when a decision changes long-term architecture.
+- `docs/ADR/README.md` when ADRs are added, superseded, deprecated, archived, or materially changed.
 - `docs/SEQUENCE_DIAGRAMS.md` when workflow sequencing changes.
 - Phase-specific documents when phase behavior changes.
 

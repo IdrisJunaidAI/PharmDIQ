@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.8 Audit Logging Framework is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.8.1 ADR Index and Architecture Catalog is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -1183,5 +1183,59 @@ After every future completed subfeature, update this document before stopping fo
 - Review and approve Subfeature 2.8 before any Subfeature 2.9 work begins.
 - Implement integration testing only after explicit approval.
 - Keep durable audit persistence and review queues behind separate controlled subfeatures.
+
+**Next Planned Subfeature:** Subfeature 2.9 Integration Testing may proceed only after user review and explicit approval.
+
+### Subfeature 2.8.1 ADR Index and Architecture Catalog
+
+**Date:** 2026-06-30
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Architecture Governance
+
+**Subfeature:** 2.8.1 ADR Index and Architecture Catalog
+
+**Objective:** Create an ADR Index and Architecture Catalog that becomes the authoritative entry point for PharmDIQ's architectural evolution without modifying runtime behavior, business logic, APIs, AI behavior, Task records, Source Records, Outlook, calendars, or deployment behavior.
+
+**Files Added:**
+
+- `docs/ADR/README.md`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PROJECT_CONSTITUTION.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+
+**Tests Performed:**
+
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+
+**Validation Results:**
+
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit tests passed with `15` test files and `116` tests.
+- Production build passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- ADR dates are based on the subfeature history already recorded in `docs/DEVELOPMENT_LOG.md`.
+- ADR Index is documentation-only and does not enforce ADR lifecycle status automatically.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.8.1 before any Subfeature 2.9 work begins.
+- Keep future ADR additions synchronized with `docs/ADR/README.md`.
 
 **Next Planned Subfeature:** Subfeature 2.9 Integration Testing may proceed only after user review and explicit approval.

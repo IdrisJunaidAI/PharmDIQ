@@ -24,11 +24,42 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Audit Logging Framework.
+- Awaiting review of ADR Index and Architecture Catalog.
 
 ### Next Milestone
 
-- v0.9.2: Integration Testing after approval.
+- v0.9.3: Integration Testing after approval.
+
+## [0.9.2] - 2026-06-30
+
+### Added
+
+- ADR Index and Architecture Catalog at `docs/ADR/README.md`.
+- ADR catalog table covering all current ADRs from 0001 through 0007.
+- ADR lifecycle status definitions, architecture timeline, domain ownership catalog, dependency map, architecture principles, and future ADR guidelines.
+
+### Changed
+
+- Updated README, technical architecture documentation, Project Constitution, and development log to reference the ADR Index as the architecture decision entry point.
+
+### Security
+
+- Documentation and governance only.
+- No runtime behavior, APIs, AI behavior, Task records, Source Records, Outlook, calendars, credentials, or deployment behavior changed.
+
+### Validation
+
+- Passed `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Architecture catalog is documentation-only.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.3: Integration Testing after approval.
 
 ## [0.9.1] - 2026-06-29
 
@@ -66,7 +97,7 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Next Milestone
 
-- v0.9.2: Integration Testing after approval.
+- v0.9.2: ADR Index and Architecture Catalog after approval.
 
 ## [0.9.0] - 2026-06-29
 
