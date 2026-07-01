@@ -63,6 +63,10 @@ describe("getHealthSnapshot", () => {
     expect(health.auditValidator.status).toBe("healthy");
     expect(health.auditService.status).toBe("placeholder");
     expect(health.auditReadiness.status).toBe("configured");
+    expect(health.integrationTestReadiness.status).toBe("healthy");
+    expect(health.integrationFixtures.status).toBe("configured");
+    expect(health.domainIntegrationCoverage.status).toBe("configured");
+    expect(health.securityBoundaryCoverage.status).toBe("configured");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -117,6 +121,10 @@ describe("getHealthSnapshot", () => {
     expect(health.auditValidator.status).toBe("healthy");
     expect(health.auditService.status).toBe("placeholder");
     expect(health.auditReadiness.status).toBe("configured");
+    expect(health.integrationTestReadiness.status).toBe("healthy");
+    expect(health.integrationFixtures.status).toBe("configured");
+    expect(health.domainIntegrationCoverage.status).toBe("configured");
+    expect(health.securityBoundaryCoverage.status).toBe("configured");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -199,6 +207,10 @@ describe("GET /api/health", () => {
         auditValidator: expect.objectContaining({ status: expect.any(String) }),
         auditService: expect.objectContaining({ status: expect.any(String) }),
         auditReadiness: expect.objectContaining({ status: expect.any(String) }),
+        integrationTestReadiness: expect.objectContaining({ status: expect.any(String) }),
+        integrationFixtures: expect.objectContaining({ status: expect.any(String) }),
+        domainIntegrationCoverage: expect.objectContaining({ status: expect.any(String) }),
+        securityBoundaryCoverage: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

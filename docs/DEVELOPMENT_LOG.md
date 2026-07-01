@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.8.1 ADR Index and Architecture Catalog is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.9 Integration Testing Framework is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -1185,6 +1185,81 @@ After every future completed subfeature, update this document before stopping fo
 - Keep durable audit persistence and review queues behind separate controlled subfeatures.
 
 **Next Planned Subfeature:** Subfeature 2.9 Integration Testing may proceed only after user review and explicit approval.
+
+### Subfeature 2.9 Integration Testing Framework
+
+**Date:** 2026-06-30
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Engineering Validation
+
+**Subfeature:** 2.9 Integration Testing Framework
+
+**Objective:** Implement a mock-first Integration Testing Framework that verifies Phase 2 domain boundaries across Source Records, AI Gateway, Prompt Builder, Task Candidate Extraction, Confidence and Explainability, Task Deduplication, Audit Logging, Health API, and Health Dashboard without persistence side effects, external mutations, live provider calls, or secret exposure.
+
+**Files Added:**
+
+- `src/domains/tests/integration/deduplication-audit.integration.test.ts`
+- `src/domains/tests/integration/error-propagation.integration.test.ts`
+- `src/domains/tests/integration/health.integration.test.ts`
+- `src/domains/tests/integration/integration-test-fixtures.ts`
+- `src/domains/tests/integration/integration-test-helpers.ts`
+- `src/domains/tests/integration/security-boundary.integration.test.ts`
+- `src/domains/tests/integration/source-record-to-ai.integration.test.ts`
+- `src/domains/tests/integration/task-intelligence.integration.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/README.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/SEQUENCE_DIAGRAMS.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `docs/TESTING_PLAN.md`
+- `src/app/admin/health/page.tsx`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+
+**Validation Results:**
+
+- Prisma Client generation passed.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit and integration tests passed with `21` test files and `128` tests.
+- Production build passed.
+- Git diff whitespace check passed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending
+
+**Known Limitations:**
+
+- Integration testing is not end-to-end workflow testing.
+- Tests use deterministic fixtures, mock providers, in-memory repositories, and safe placeholders only.
+- No live Microsoft tenant, live Outlook mailbox, live AI provider, production credential, production database, Task persistence, durable audit persistence, or review queue persistence is exercised.
+- Synthetic unsafe markers are used only to prove redaction, rejection, and exclusion behavior.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.9 before any Subfeature 2.9.0.1 work begins.
+- Implement Repository Quality Dashboard only after explicit approval.
+- Implement End to End Workflow Testing only after the dashboard is reviewed and explicitly approved.
+
+**Next Planned Subfeature:** Subfeature 2.9.0.1 Repository Quality Dashboard may proceed only after user review and explicit approval.
 
 ### Subfeature 2.8.1 ADR Index and Architecture Catalog
 

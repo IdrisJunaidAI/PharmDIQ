@@ -71,6 +71,10 @@ const componentIcons = {
   auditValidator: ShieldCheck,
   auditService: Database,
   auditReadiness: Activity,
+  integrationTestReadiness: ShieldCheck,
+  integrationFixtures: ServerCog,
+  domainIntegrationCoverage: Repeat2,
+  securityBoundaryCoverage: LockKeyhole,
   scheduler: TimerReset
 };
 
@@ -162,6 +166,10 @@ export default function AdminHealthPage() {
         <HealthCard title="Audit Validator" component={health.auditValidator} icon="auditValidator" />
         <HealthCard title="Audit Service" component={health.auditService} icon="auditService" />
         <HealthCard title="Audit Readiness" component={health.auditReadiness} icon="auditReadiness" />
+        <HealthCard title="Integration Test Readiness" component={health.integrationTestReadiness} icon="integrationTestReadiness" />
+        <HealthCard title="Integration Fixtures" component={health.integrationFixtures} icon="integrationFixtures" />
+        <HealthCard title="Domain Integration Coverage" component={health.domainIntegrationCoverage} icon="domainIntegrationCoverage" />
+        <HealthCard title="Security Boundary Coverage" component={health.securityBoundaryCoverage} icon="securityBoundaryCoverage" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

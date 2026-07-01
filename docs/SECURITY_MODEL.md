@@ -163,6 +163,21 @@ Security rules:
 - Do not create or update Task records through audit logging.
 - Do not mutate Source Records, Outlook, calendars, email, or external systems through audit logging.
 
+## Integration Testing Framework
+
+Subfeature 2.9 adds mock-first integration testing for Phase 2 domain boundaries. The framework verifies that Source Records, Prompt Builder, AI Gateway mock provider, Task Candidate Extraction, Confidence and Explainability, AI Decision Trace preparation, Task Deduplication, Audit Logging, Health API, and the Health Dashboard integrate safely.
+
+Security rules:
+
+- Use deterministic fixtures, mock providers, in-memory repositories, and safe placeholders only.
+- Do not require Microsoft tenant access, OpenAI keys, Azure keys, Anthropic keys, Gemini keys, live Outlook mailbox access, production database access, production credentials, or client secrets.
+- Use synthetic unsafe markers only to prove rejection, redaction, or exclusion behavior.
+- Do not include real secrets, OAuth tokens, API keys, authorization headers, encryption keys, mailbox payloads, raw AI provider payloads, or private credential metadata in fixtures.
+- Verify that integration outputs do not expose synthetic unsafe markers.
+- Verify that errors remain typed or safely normalized and preserve request IDs or correlation IDs where available.
+- Verify that integration paths do not create Task records, update Task records, persist review queues, mutate Source Records, modify Outlook, modify calendars, send email, or call external systems.
+- Keep end-to-end workflow testing separate from integration testing until explicitly approved.
+
 ## Compliance-Sensitive Categories
 
 The task schema includes flags for quality, regulatory, audit, patient safety, data integrity, vendor qualification, controlled documents, CAPA, complaints, and inspection readiness.

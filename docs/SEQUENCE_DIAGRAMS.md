@@ -322,3 +322,41 @@ sequenceDiagram
     Health->>Service: Read audit readiness only
     Service-->>Health: Healthy, Configured, Placeholder, or Unavailable status only
 ```
+
+## K. Mock-First Integration Testing Framework
+
+Subfeature 2.9 implements deterministic integration tests for Phase 2 domain boundaries. This is not end-to-end workflow testing. Tests use fixtures, mock providers, and in-memory services only; they do not call live Microsoft Graph, live AI providers, production databases, Outlook, calendars, email, or deployment systems.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Tests as Integration Test Runner
+    participant Fixtures as Deterministic Fixtures
+    participant SourceRepo as In-memory Source Repository
+    participant Prompt as Prompt Builder
+    participant Gateway as AI Gateway Mock Provider
+    participant Extractor as Task Candidate Extractor
+    participant Intelligence as Confidence and Explainability
+    participant Dedup as Task Deduplication Engine
+    participant Audit as In-memory Audit Service
+    participant Health as Health API and Dashboard
+
+    Tests->>Fixtures: Load synthetic source, candidate, AI, deduplication, audit, and unsafe-marker fixtures
+    Tests->>SourceRepo: Store mock Source Record in memory
+    Tests->>Prompt: Build safe prompt package from Source Record metadata
+    Prompt-->>Tests: Prompt package with safe metadata, source IDs, and correlation ID
+    Tests->>Gateway: Invoke deterministic mock provider through AI Gateway
+    Gateway-->>Extractor: Safe mock response with provider and model metadata
+    Extractor-->>Tests: Advisory Task Candidate only
+    Tests->>Intelligence: Evaluate confidence, explainability, business rules, and decision trace
+    Intelligence-->>Tests: Human review flags and in-memory trace metadata
+    Tests->>Dedup: Evaluate advisory deduplication outcomes
+    Dedup-->>Tests: In-memory outcome only; no merge or persistence
+    Tests->>Audit: Build, validate, and accept audit events in memory
+    Audit-->>Tests: Accepted audit responses with in_memory persistence
+    Tests->>Health: Verify integration readiness and safe health output
+    Health-->>Tests: Healthy, Configured, Placeholder, or Unavailable statuses only
+    Tests--xSourceRepo: Assert no Source Record mutation
+    Tests--xGateway: Assert no live AI call
+    Tests--xAudit: Assert no durable audit or review queue persistence
+```

@@ -18,9 +18,11 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 10. Task deduplication against task register.
 11. Audit logging framework.
 12. Integration testing.
-13. Outlook calendar ingestion.
-14. Integration UI updates.
-15. Documentation cleanup and Phase 2 completion report.
+13. Repository quality dashboard.
+14. End to end workflow testing.
+15. Outlook calendar ingestion.
+16. Integration UI updates.
+17. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -210,6 +212,22 @@ Implemented scope:
 - Health dashboard fields for Audit Framework, Audit Builder, Audit Validator, Audit Service, and Audit Readiness.
 
 Subfeature 2.8 does not create Task records, update Task records, persist review queues, persist durable audit events, mutate Source Records, modify Outlook, send email, update calendars, call real AI providers, or deploy.
+
+## Subfeature 2.9: Integration Testing Framework
+
+Implemented scope:
+
+- Mock-first integration test structure under `src/domains/tests/integration/`.
+- Reusable integration fixtures for Outlook previews, Microsoft Graph-style responses, Source Records, Task Candidates, AI Gateway responses, confidence results, AI Decision Traces, deduplication outcomes, audit events, request IDs, and correlation IDs.
+- Source Record to Prompt Builder to AI Gateway mock to Task Candidate Extraction coverage.
+- Task Candidate to Confidence Engine, Explainability Engine, Business Rule Validator, Human Review Flags, and AI Decision Trace coverage.
+- Task Deduplication to Audit Logging coverage across new candidates, possible duplicates, possible updates, related candidates, and human review outcomes.
+- Health API and Health Dashboard coverage for integration readiness statuses.
+- Security boundary coverage for synthetic unsafe markers, prompt redaction, audit rejection, private source metadata exclusion, no real AI calls, and no external API calls.
+- Error propagation coverage across Microsoft Graph, Source Record, Prompt Builder, AI Gateway, Task Candidate Extraction, Confidence, Deduplication, Audit, and Health boundaries.
+- Health dashboard fields for Integration Test Readiness, Integration Fixtures, Domain Integration Coverage, and Security Boundary Coverage.
+
+Subfeature 2.9 does not implement end-to-end workflow testing, Task creation, Task updates, review queue persistence, Source Record mutation, Outlook mutation, calendar mutation, email sending, live AI provider calls, live Microsoft Graph calls, production secrets, database migrations, or deployment.
 
 ## Security Rules
 

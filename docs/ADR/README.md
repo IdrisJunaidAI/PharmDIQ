@@ -60,7 +60,9 @@ Audit Logging Framework
   ↓
 ADR Index and Architecture Catalog
   ↓
-Future Integration Testing
+Integration Testing Framework
+  ↓
+Future Repository Quality Dashboard
 ```
 
 ## Domain Ownership Catalog
@@ -102,6 +104,7 @@ Supporting domains:
 - Health observes safe readiness across domains without exposing secrets.
 - Reports consume approved task and operational data after persistence exists.
 - Approvals gate future external actions before anything leaves PharmDIQ.
+- Integration tests verify cross-domain boundaries with mock providers and deterministic fixtures before end-to-end workflow testing.
 
 ## Architecture Principles
 
@@ -117,6 +120,7 @@ Supporting domains:
 - Least privilege governs OAuth scopes and provider access.
 - Server-side secrets keep credentials and tokens out of browser surfaces.
 - Modular design keeps new subfeatures small, reviewed, and testable.
+- Mock-first testing validates integration safety before live providers or production deployment are considered.
 
 ## Future ADR Guidelines
 

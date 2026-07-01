@@ -69,6 +69,10 @@ export interface HealthSnapshot {
   auditValidator: HealthComponent;
   auditService: HealthComponent;
   auditReadiness: HealthComponent;
+  integrationTestReadiness: HealthComponent;
+  integrationFixtures: HealthComponent;
+  domainIntegrationCoverage: HealthComponent;
+  securityBoundaryCoverage: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -151,6 +155,28 @@ function summarizeTokenRepository(env: Record<string, string | undefined>): Heal
   return component("placeholder", "Credential repository falls back to non-persistent placeholder behavior.");
 }
 
+/** Returns safe health components for mock-first integration testing readiness. */
+export function getIntegrationTestingHealth() {
+  return {
+    integrationTestReadiness: component(
+      "healthy",
+      "Mock-first integration tests verify Phase 2 domain boundaries without live providers or persistence side effects."
+    ),
+    integrationFixtures: component(
+      "configured",
+      "Deterministic integration fixtures are available for source records, task candidates, AI responses, deduplication, and audit events."
+    ),
+    domainIntegrationCoverage: component(
+      "configured",
+      "Source Record, AI, Task Intelligence, Deduplication, Audit, and Health boundaries have integration coverage."
+    ),
+    securityBoundaryCoverage: component(
+      "configured",
+      "Security boundary tests verify secret redaction, rejection, and safe health output."
+    )
+  };
+}
+
 export function getHealthSnapshot(
   env: Record<string, string | undefined> = process.env,
   now: Date = new Date()
@@ -172,6 +198,7 @@ export function getHealthSnapshot(
   const confidenceHealth = getConfidenceExplainabilityHealth();
   const deduplicationHealth = getTaskDeduplicationHealth();
   const auditHealth = getAuditFrameworkHealth();
+  const integrationTestingHealth = getIntegrationTestingHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -216,6 +243,10 @@ export function getHealthSnapshot(
     auditHealth.auditValidator,
     auditHealth.auditService,
     auditHealth.auditReadiness,
+    integrationTestingHealth.integrationTestReadiness,
+    integrationTestingHealth.integrationFixtures,
+    integrationTestingHealth.domainIntegrationCoverage,
+    integrationTestingHealth.securityBoundaryCoverage,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -264,6 +295,10 @@ export function getHealthSnapshot(
     auditValidator: auditHealth.auditValidator,
     auditService: auditHealth.auditService,
     auditReadiness: auditHealth.auditReadiness,
+    integrationTestReadiness: integrationTestingHealth.integrationTestReadiness,
+    integrationFixtures: integrationTestingHealth.integrationFixtures,
+    domainIntegrationCoverage: integrationTestingHealth.domainIntegrationCoverage,
+    securityBoundaryCoverage: integrationTestingHealth.securityBoundaryCoverage,
     scheduler,
     buildMetadata,
     overallHealth

@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing Framework, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -15,7 +15,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Approval queue, integration connection page, settings page, and audit log page.
 - Prisma schema for users, companies, integrations, tasks, task updates, reports, approvals, source records, notification history, and audit logs.
 - Lightweight domain boundaries under `src/domains/` for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
-- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, in-memory Task Candidate Extraction, Confidence and Explainability Engine, advisory Task Deduplication Engine, Audit Logging Framework, safe typed errors, and health diagnostics.
+- Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, in-memory Task Candidate Extraction, Confidence and Explainability Engine, advisory Task Deduplication Engine, Audit Logging Framework, mock-first Integration Testing Framework, safe typed errors, and health diagnostics.
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
@@ -35,6 +35,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Confidence and Explainability Engine for advisory Task Candidates
 - Deterministic advisory Task Deduplication Engine
 - Provider-agnostic in-memory Audit Logging Framework
+- Mock-first Phase 2 Integration Testing Framework
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -123,6 +124,10 @@ The Task Deduplication Engine compares Task Candidates against task-like records
 
 The Audit Logging Framework lives under `src/domains/audit/` and provides strongly typed audit events, a fluent audit builder, secret-safe validation, and an in-memory audit service for AI and workflow traceability. It supports Task Candidate, confidence, explainability, deduplication, human review, prompt, AI Gateway, mock provider, validation, and health events without database persistence or review queues.
 
+## Integration Testing Framework
+
+The Integration Testing Framework lives under `src/domains/tests/integration/` and verifies Phase 2 domain boundaries with deterministic fixtures, mock providers, in-memory repositories, and safe placeholders. It covers Source Record to AI flow, Task Intelligence, Deduplication to Audit, Health API and dashboard readiness, security boundaries, and error propagation. It does not require Microsoft tenant access, AI provider keys, live Outlook access, production credentials, or production database access.
+
 ## Development Governance
 
 PharmDIQ follows a gated SDLC. Each phase must stop after completion for review, testing, security validation, documentation updates, bug fixes, and User Acceptance Testing readiness. Deployment is never automatic and requires an explicit user approval after a deployment readiness report.
@@ -133,7 +138,7 @@ Architecture decisions are indexed in the [ADR Index and Architecture Catalog](d
 
 ## Security Posture
 
-PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, prompt package sanitization, in-memory Task Candidate Extraction, Confidence and Explainability evaluation, business rule validation, in-memory AI Decision Traces, advisory Task Deduplication outcomes, and in-memory Audit Logging Framework events. Task creation, Task updates, automatic candidate merges, trace persistence, deduplication outcome persistence, durable audit persistence, review queues, and external system mutation remain blocked until review and approval.
+PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local and integration testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, prompt package sanitization, in-memory Task Candidate Extraction, Confidence and Explainability evaluation, business rule validation, in-memory AI Decision Traces, advisory Task Deduplication outcomes, and in-memory Audit Logging Framework events. Task creation, Task updates, automatic candidate merges, trace persistence, deduplication outcome persistence, durable audit persistence, review queues, live provider calls, and external system mutation remain blocked until review and approval.
 
 ## Project Documentation
 
@@ -166,7 +171,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.8.1 ADR Index and Architecture Catalog. Next controlled subfeature: 2.9 Integration Testing.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.9 Integration Testing Framework. Next controlled subfeature: 2.9.0.1 Repository Quality Dashboard.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

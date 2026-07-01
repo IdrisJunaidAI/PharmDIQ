@@ -43,6 +43,7 @@ The [ADR Index and Architecture Catalog](ADR/README.md) is the authoritative ent
 - Business Rule Validator for missing evidence, inferred fields, vague actions, escalation, approval, and compliance sensitivity.
 - Advisory Task Deduplication Engine for deterministic candidate, source, conversation, and task-like record comparison.
 - Audit Logging Framework for provider-agnostic event contracts, fluent event building, validation, and in-memory audit acceptance.
+- Integration Testing Framework for mock-first cross-domain verification without live providers, external mutation, or persistence side effects.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -84,8 +85,17 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 10. Advisory Task Deduplication compares candidates against task-like records, source relationships, and other candidates in the same batch.
 11. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
 12. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
-13. Priority score ranks task in the executive dashboard.
-14. Daily report generator summarizes active priorities at 8:00 AM local time.
+13. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
+14. Priority score ranks task in the executive dashboard.
+15. Daily report generator summarizes active priorities at 8:00 AM local time.
+
+## Integration Testing Boundary
+
+Subfeature 2.9 adds deterministic integration tests under `src/domains/tests/integration/`.
+
+The framework verifies domain-to-domain behavior across Source Records, Prompt Builder, AI Gateway mock provider, Task Candidate Extraction, Confidence and Explainability, AI Decision Trace preparation, Task Deduplication, Audit Logging, Health API, and the Health Dashboard. Tests use in-memory repositories, deterministic mock providers, and synthetic fixtures only.
+
+Integration tests are not end-to-end workflow tests. They do not create or update Task records, persist review queues, mutate Source Records, call Microsoft Graph, call live AI providers, modify Outlook, modify calendars, send email, or require production credentials.
 
 ## Human Approval Boundary
 

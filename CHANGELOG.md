@@ -24,11 +24,43 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of ADR Index and Architecture Catalog.
+- Awaiting review of Integration Testing Framework.
 
 ### Next Milestone
 
-- v0.9.3: Integration Testing after approval.
+- v0.9.4: Repository Quality Dashboard after approval.
+
+## [0.9.3] - 2026-06-30
+
+### Added
+
+- Mock-first Integration Testing Framework under `src/domains/tests/integration/`.
+- Deterministic integration fixtures and helpers for Source Records, Outlook previews, AI Gateway responses, Task Candidates, confidence results, deduplication outcomes, audit events, request IDs, and correlation IDs.
+- Integration coverage for Source Record to AI, Task Intelligence, Deduplication to Audit, Health API and dashboard readiness, security boundaries, and error propagation.
+- Health diagnostics and dashboard cards for Integration Test Readiness, Integration Fixtures, Domain Integration Coverage, and Security Boundary Coverage.
+
+### Changed
+
+- Updated README, technical architecture, security, sequence diagrams, Phase 2 documentation, testing plan, ADR index timeline, and development log for the Integration Testing Framework.
+
+### Security
+
+- Integration tests use mock providers, in-memory repositories, deterministic fixtures, and safe placeholders only.
+- Tests verify no live AI calls, no live Microsoft Graph calls, no Outlook mutation, no calendar mutation, no email sending, no Source Record mutation, no Task persistence, no review queue persistence, and no secret exposure.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+### Status
+
+- Ready for review.
+- Integration testing is complete; end-to-end workflow testing remains a future controlled subfeature.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.4: Repository Quality Dashboard after approval.
 
 ## [0.9.2] - 2026-06-30
 
