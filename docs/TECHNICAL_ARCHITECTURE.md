@@ -17,6 +17,8 @@ Architecture decisions are documented through Architecture Decision Records unde
 
 The [ADR Index and Architecture Catalog](ADR/README.md) is the authoritative entry point for ADR status, architecture history, domain ownership, dependency direction, architecture principles, and future ADR authoring guidelines.
 
+The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for repository validation status, domain health, quality risks, deployment blockers, and next-phase readiness. It is not a deployment readiness report.
+
 ## Frontend Views
 
 - Executive dashboard.
@@ -96,6 +98,12 @@ Subfeature 2.9 adds deterministic integration tests under `src/domains/tests/int
 The framework verifies domain-to-domain behavior across Source Records, Prompt Builder, AI Gateway mock provider, Task Candidate Extraction, Confidence and Explainability, AI Decision Trace preparation, Task Deduplication, Audit Logging, Health API, and the Health Dashboard. Tests use in-memory repositories, deterministic mock providers, and synthetic fixtures only.
 
 Integration tests are not end-to-end workflow tests. They do not create or update Task records, persist review queues, mutate Source Records, call Microsoft Graph, call live AI providers, modify Outlook, modify calendars, send email, or require production credentials.
+
+## Repository Quality Dashboard
+
+Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as an evidence-based operational quality snapshot after Integration Testing. It summarizes validation metrics, test layers, integration status, architecture documentation status, domain health, risks, deployment blockers, quality gates, and remaining Phase 2 work.
+
+The Quality Dashboard is documentation-only and does not modify runtime behavior, APIs, business logic, AI behavior, database schema, external integrations, or deployment readiness.
 
 ## Human Approval Boundary
 

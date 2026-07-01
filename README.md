@@ -136,6 +136,8 @@ The authoritative engineering governance baseline is maintained in the [Project 
 
 Architecture decisions are indexed in the [ADR Index and Architecture Catalog](docs/ADR/README.md).
 
+Repository quality status is summarized in the [Quality Dashboard](docs/QUALITY_DASHBOARD.md).
+
 ## Security Posture
 
 PharmDIQ is designed for least privilege OAuth access, encrypted token storage, audit logging, role based access control, and human approval before any external communication. Phase 2 now includes the enterprise credential management layer, Microsoft Graph Client SDK, Outlook email preview retrieval, source record persistence, and AI Gateway foundation: AES-256-GCM encryption, provider-agnostic credential repository interfaces, lifecycle statuses, token refresh and revocation placeholders, safe health reporting, relative-path-only Graph requests, typed safe errors, secret-free logging hooks, metadata-only email normalization, mock-first local and integration testing, immutable source records, duplicate detection, deterministic mock AI behavior, unavailable live AI provider placeholders, prompt package sanitization, in-memory Task Candidate Extraction, Confidence and Explainability evaluation, business rule validation, in-memory AI Decision Traces, advisory Task Deduplication outcomes, and in-memory Audit Logging Framework events. Task creation, Task updates, automatic candidate merges, trace persistence, deduplication outcome persistence, durable audit persistence, review queues, live provider calls, and external system mutation remain blocked until review and approval.
@@ -147,6 +149,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [SDLC Governance](docs/SDLC_GOVERNANCE.md)
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
+- [Quality Dashboard](docs/QUALITY_DASHBOARD.md)
 - [ADR Index and Architecture Catalog](docs/ADR/README.md)
 - [Domain Model](docs/DOMAIN_MODEL.md)
 - [Security Model](docs/SECURITY_MODEL.md)
@@ -171,7 +174,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.9 Integration Testing Framework. Next controlled subfeature: 2.9.0.1 Repository Quality Dashboard.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.9.0.1 Repository Quality Dashboard. Next controlled subfeature: 2.9.1 End to End Workflow Testing.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

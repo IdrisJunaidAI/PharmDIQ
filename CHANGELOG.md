@@ -24,11 +24,44 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Integration Testing Framework.
+- Awaiting review of Repository Quality Dashboard.
 
 ### Next Milestone
 
-- v0.9.4: Repository Quality Dashboard after approval.
+- v0.9.5: End to End Workflow Testing after approval.
+
+## [0.9.4] - 2026-06-30
+
+### Added
+
+- Repository Quality Dashboard at `docs/QUALITY_DASHBOARD.md`.
+- Quality scorecard covering validation, security, domain safety, documentation, ADR coverage, health readiness, and deployment readiness.
+- Evidence-based validation metrics for Prisma generation, TypeScript, ESLint, tests, build, diff check, secret scan, and current test counts.
+- Domain health, quality risk, deployment blocker, quality gate, and Phase 2 remaining-work summaries.
+
+### Changed
+
+- Updated README, technical architecture, testing plan, Phase 2 documentation, and development log to reference the Quality Dashboard.
+
+### Security
+
+- Documentation-only operational dashboard.
+- Deployment readiness remains No-Go.
+- No runtime behavior, business logic, APIs, AI behavior, database schema, Task records, review queues, Source Records, Outlook, calendars, email, Microsoft Graph, external systems, or deployment behavior changed.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and `git diff --check`.
+
+### Status
+
+- Ready for review.
+- Quality Dashboard is documentation-only and does not claim production readiness.
+- Not deployed.
+
+### Next Milestone
+
+- v0.9.5: End to End Workflow Testing after approval.
 
 ## [0.9.3] - 2026-06-30
 

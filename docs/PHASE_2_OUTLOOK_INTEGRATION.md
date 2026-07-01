@@ -229,6 +229,18 @@ Implemented scope:
 
 Subfeature 2.9 does not implement end-to-end workflow testing, Task creation, Task updates, review queue persistence, Source Record mutation, Outlook mutation, calendar mutation, email sending, live AI provider calls, live Microsoft Graph calls, production secrets, database migrations, or deployment.
 
+## Subfeature 2.9.0.1: Repository Quality Dashboard
+
+Implemented scope:
+
+- Repository Quality Dashboard at `docs/QUALITY_DASHBOARD.md`.
+- Quality scorecard for TypeScript, ESLint, unit tests, integration tests, build, Prisma, security scan, secret exposure, Source Record safety, Outlook mutation safety, AI provider safety, Task persistence safety, audit logging safety, documentation, ADR coverage, Health Dashboard, and deployment readiness.
+- Validation metrics for Prisma generation, TypeScript, ESLint, tests, build, diff check, secret-pattern scan, test file count, and total test count.
+- Test coverage summary for unit tests, integration tests, health tests, security boundary tests, mock provider tests, and domain integration tests.
+- Architecture documentation status, domain health summary, quality risks, deployment blockers, quality gate requirements, and Phase 2 remaining-work summary.
+
+Subfeature 2.9.0.1 is documentation-only. It does not implement End to End Workflow Testing, runtime behavior, business logic, APIs, AI behavior, database schema changes, Task records, review queues, Source Record mutation, Outlook mutation, calendar mutation, email sending, Microsoft Graph changes, external system changes, production readiness, or deployment.
+
 ## Security Rules
 
 - Do not send emails.

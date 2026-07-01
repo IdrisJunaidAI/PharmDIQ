@@ -60,6 +60,12 @@ The integration suite uses mock providers, in-memory repositories, deterministic
 
 Integration testing is not end-to-end workflow testing. End-to-end tests should remain a separate controlled subfeature.
 
+## Repository Quality Dashboard
+
+Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as the current evidence-based quality snapshot after Integration Testing. It records validation results, test counts, integration status, security boundaries, domain health, documentation status, deployment blockers, and remaining quality gates before staging or production can be considered.
+
+The dashboard is documentation-only and does not replace End to End Workflow Testing, CI/CD validation, security review, client UAT, or a formal Deployment Readiness Review.
+
 ## Required Test Expansion
 
 Add coverage for:
@@ -73,7 +79,6 @@ Add coverage for:
 - Audit log creation.
 - RBAC permissions.
 - Cron authorization.
-- Repository quality dashboard.
 - End-to-end workflow testing after dashboard approval.
 
 ## Manual QA
