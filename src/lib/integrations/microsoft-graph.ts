@@ -21,7 +21,7 @@ export const microsoftRequiredScopes = [
   "Calendars.Read"
 ] as const;
 
-export const microsoftForbiddenScopes = ["Mail.Send", "Mail.ReadWrite", "Calendars.ReadWrite"] as const;
+export const microsoftAllowedScopes = new Set<string>(microsoftRequiredScopes);
 
 export interface MicrosoftOAuthConfig {
   clientId: string;
@@ -71,7 +71,7 @@ export function validateMicrosoftOAuthEnv(
   const scopes = parseScopes(env.MICROSOFT_SCOPES);
   const scopeSet = new Set(scopes);
   const missingScopes = microsoftRequiredScopes.filter((scope) => !scopeSet.has(scope));
-  const forbiddenScopes = microsoftForbiddenScopes.filter((scope) => scopeSet.has(scope));
+  const forbiddenScopes = scopes.filter((scope) => !microsoftAllowedScopes.has(scope));
 
   if (missingEnv.length || missingScopes.length || forbiddenScopes.length) {
     return {
