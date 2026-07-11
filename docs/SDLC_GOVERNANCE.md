@@ -88,6 +88,17 @@ Before any production deployment, generate a Deployment Readiness Report coverin
 
 Wait for explicit user approval before deploying.
 
+## Deployment Readiness Review Status
+
+Subfeature 2.11 creates the current Deployment Readiness Report, Risk Register, Environment Variable Inventory, Rollback Plan draft, and Staging Readiness Checklist.
+
+The current decisions are:
+
+- Future staging planning: Conditional Go.
+- Staging deployment: No-Go until checklist blockers are closed.
+- Production deployment: No-Go.
+- Client UAT: No-Go until staging and UAT gates are approved.
+
 ## Current Standing Instruction
 
-Subfeature 2.10 CI/CD Pipeline is complete. Do not begin Subfeature 2.11 Deployment Readiness Review until the user explicitly authorizes it.
+Subfeature 2.11 Deployment Readiness Review is complete. Do not begin Subfeature 2.12 Observability and Operations Foundation until the user explicitly authorizes it.

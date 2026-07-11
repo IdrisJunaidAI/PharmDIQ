@@ -7,14 +7,14 @@
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
-| Latest completed subfeature | Subfeature 2.10 CI/CD Pipeline |
-| Current milestone | Subfeature 2.11 Deployment Readiness Review |
-| Current release status | `v0.10.0` CI/CD Pipeline awaiting review |
+| Latest completed subfeature | Subfeature 2.11 Deployment Readiness Review |
+| Current milestone | Subfeature 2.12 Observability and Operations Foundation |
+| Current release status | `v0.10.1` Deployment Readiness Review awaiting review |
 | Current deployment status | No-Go |
-| Current Go / No-Go status | Go for Subfeature 2.11 only after user review and explicit approval; No-Go for deployment |
-| Recommended next phase | Subfeature 2.11 Deployment Readiness Review after approval |
+| Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
+| Recommended next phase | Subfeature 2.12 Observability and Operations Foundation after approval |
 
-This dashboard is an operational quality snapshot after Subfeature 2.10 CI/CD Pipeline. It is not a production readiness report and does not approve staging or production deployment.
+This dashboard is an operational quality snapshot after Subfeature 2.11 Deployment Readiness Review. It does not approve staging or production deployment.
 
 ## Quality Scorecard
 
@@ -29,6 +29,11 @@ This dashboard is an operational quality snapshot after Subfeature 2.10 CI/CD Pi
 | GitHub Actions | Configured | `.github/workflows/ci.yml` | CI uses Node.js `24`, pnpm `11.7.0`, pnpm cache, concurrency cancellation, and no required secrets. |
 | Automated validation gates | Complete | Workflow steps | Prisma generate, TypeScript, ESLint, tests, build, and `git diff --check` are automated. |
 | Remaining manual gates | Required | SDLC governance | Code review, security review, UAT readiness, branch protection configuration, deployment readiness review, and deployment approval remain manual. |
+| Deployment Readiness Review | Complete | `docs/DEPLOYMENT_READINESS_REPORT.md` | Future staging planning is Conditional Go; staging deployment and production deployment are No-Go. |
+| Risk Register | Complete | `docs/RISK_REGISTER.md` | Deployment, security, database, provider, UAT, and operations risks are tracked. |
+| Environment Variable Inventory | Complete | `docs/ENVIRONMENT_VARIABLES.md` | Known variables are documented with local, CI, staging, production, secret, and placeholder status. |
+| Rollback Readiness | Draft | `docs/ROLLBACK_PLAN.md` | Rollback strategy is documented but not validated. |
+| Staging Checklist | Draft | `docs/STAGING_READINESS_CHECKLIST.md` | Staging gates are documented; staging infrastructure is not configured. |
 | Build | Healthy | `pnpm build` passed | Next.js production build completed. |
 | Prisma | Healthy | `pnpm prisma generate` passed | Prisma Client generation completed; no schema change in this subfeature. |
 | Security scan | Needs Review | Lightweight secret-pattern scan against touched files passed | No dependency or SAST scanner is configured yet. |
@@ -74,6 +79,26 @@ Latest validation results for the current repository state:
 | Domain integration tests | Complete | Verifies Phase 2 domain boundaries across Source Records, AI, Tasks, Audit, and Health. |
 | End to End Workflow Testing | Complete | Covers full advisory workflow traceability, human review routing, failure safety, and no external mutation. |
 | CI validation | Complete | GitHub Actions runs local quality gates on pull requests and branch pushes. |
+
+## Readiness Decision Matrix Summary
+
+| Area | Decision | Notes |
+| --- | --- | --- |
+| Local development readiness | Go | Mock-first local validation passes. |
+| CI validation readiness | Go | GitHub Actions CI validates required gates. |
+| Integration testing readiness | Go | Mock-first integration tests are complete for current scope. |
+| End to End Workflow Testing readiness | Go | Mock-first advisory workflow tests are complete for current scope. |
+| Future staging planning | Conditional Go | Repository evidence supports planning only. |
+| Staging deployment readiness | No-Go | Infrastructure, secrets, staging database, monitoring, rollback validation, and smoke tests are missing. |
+| Production deployment readiness | No-Go | Production blockers remain. |
+| Live Microsoft Graph readiness | Needs Review | Live tenant, redirect URI, credentials, and monitoring require approval. |
+| Live Outlook readiness | Needs Review | Mock retrieval is complete; live mailbox testing is not approved. |
+| Live AI provider readiness | Needs Review | AI Gateway is mock-first; live provider controls are incomplete. |
+| Database migration readiness | Needs Review | Prisma generate passes; staging and production migration approval are incomplete. |
+| Secrets management readiness | Needs Review | Inventory exists; staging and production secrets are not configured. |
+| Monitoring readiness | Not Started | Health exists; full observability remains future work. |
+| Rollback readiness | Needs Review | Draft rollback plan exists but is unvalidated. |
+| Client UAT readiness | No-Go | No staging environment or UAT signoff exists. |
 
 ## CI/CD Pipeline Status
 
@@ -137,14 +162,19 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | Document | Status | Notes |
 | --- | --- | --- |
 | `README.md` | Complete | Current project summary, validation commands, and documentation index are maintained. |
-| `CHANGELOG.md` | Complete | Official release history through `v0.10.0`. |
-| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.10. |
+| `CHANGELOG.md` | Complete | Official release history through `v0.10.1`. |
+| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.11. |
 | `docs/PROJECT_CONSTITUTION.md` | Complete | Authoritative governance baseline. No change required for this documentation-only dashboard. |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture, integration testing, e2e workflow testing, and CI validation boundaries. |
-| `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, and e2e workflow testing security rules. |
+| `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, e2e workflow testing, and readiness security rules. |
 | `docs/SEQUENCE_DIAGRAMS.md` | Complete | Includes Phase 2 workflow, mock-first integration testing, and e2e workflow testing sequence diagrams. |
-| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through CI/CD Pipeline. |
-| `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers, e2e workflow testing, CI validation, and remaining test expansion. |
+| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through Deployment Readiness Review. |
+| `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers, e2e workflow testing, CI validation, readiness review validation, and remaining test expansion. |
+| `docs/DEPLOYMENT_READINESS_REPORT.md` | Complete | Current readiness report and decision matrix. |
+| `docs/RISK_REGISTER.md` | Complete | Current deployment and operational risk register. |
+| `docs/ENVIRONMENT_VARIABLES.md` | Complete | Environment variable inventory. |
+| `docs/ROLLBACK_PLAN.md` | Draft | Draft rollback strategy only; not validated. |
+| `docs/STAGING_READINESS_CHECKLIST.md` | Draft | Staging checklist only; no staging infrastructure created. |
 | `docs/ADR/README.md` | Complete | Architecture catalog entry point with ADR index and architecture timeline. |
 
 ADR count: 7.
@@ -172,11 +202,13 @@ Current ADRs:
 | Health | Complete safe health snapshot and admin dashboard | Complete for current scope | Complete | Health checks are configuration/status oriented and do not prove production infrastructure readiness. |
 | Reports | Foundation present | Partial | Partial | Production scheduled report workflows are not complete. |
 | Approvals | Foundation present | Partial | Partial | Review queues and production approval workflows require future hardening. |
-| Testing | Complete unit, integration, end-to-end workflow, and CI validation baseline for current Phase 2 scope | Complete for current scope | Complete | Coverage reports and performance benchmarks are not implemented. |
+| Testing | Complete unit, integration, end-to-end workflow, CI validation, and readiness review baseline for current Phase 2 scope | Complete for current scope | Complete | Coverage reports and performance benchmarks are not implemented. |
 
 ## Current Deployment Readiness
 
-Deployment readiness is No-Go.
+Deployment readiness is No-Go for production and No-Go for staging deployment.
+
+Future staging planning is Conditional Go.
 
 PharmDIQ is not production ready.
 
@@ -188,7 +220,7 @@ No production secrets should be introduced.
 
 No live client tenant should be connected.
 
-Deployment requires a future formal Deployment Readiness Review.
+Deployment requires closure of readiness blockers and a future explicit deployment approval.
 
 ## Quality Risks
 
@@ -202,19 +234,19 @@ Deployment requires a future formal Deployment Readiness Review.
 - No production database migration approval.
 - No client UAT.
 - Branch protection enforcement is documented but not configured from code.
-- No formal staging environment readiness check yet.
+- Staging checklist exists but is not satisfied.
+- Rollback plan exists but is not validated.
 - No measured code coverage percentage yet.
 - No performance benchmark baseline yet.
 
 ## Deployment Blockers
 
 - Branch protection rules are not enforced in repository settings yet.
-- Deployment Readiness Review not complete.
 - Observability and Operations Foundation not complete.
 - Production secrets not configured.
 - Staging environment not provisioned.
 - Client UAT not complete.
-- Rollback plan not written.
+- Rollback plan is drafted but not validated.
 - Monitoring and incident response not configured.
 - Production database migration review not complete.
 - Production auth and RBAC hardening not complete.
@@ -239,16 +271,19 @@ The following must pass before staging deployment is considered:
 - Rollback plan review
 - Monitoring review
 
-Passing these checks does not automatically approve deployment. Deployment still requires a formal Deployment Readiness Review and explicit user approval.
+Passing these checks does not automatically approve deployment. Deployment still requires closure of readiness blockers and explicit user approval.
 
 ## Phase 2 Remaining Work
 
-- Subfeature 2.11 Deployment Readiness Review
 - Subfeature 2.12 Observability and Operations Foundation
 - Phase 3 Staging Environment
 
 ## Go / No-Go Recommendation
 
-Proceeding to Subfeature 2.11 Deployment Readiness Review is a Go after user review and explicit approval.
+Proceeding to Subfeature 2.12 Observability and Operations Foundation is a Go after user review and explicit approval.
+
+Future staging planning is Conditional Go.
+
+Staging deployment is No-Go.
 
 Deployment is No-Go.

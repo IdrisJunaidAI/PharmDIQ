@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, GitHub Actions CI validation, Deployment Readiness Review documentation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -19,6 +19,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
+- Deployment Readiness Review, risk register, environment variable inventory, rollback plan draft, and staging readiness checklist.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 
 ## Technology Stack
@@ -115,6 +116,20 @@ The workflow runs:
 
 Node.js and pnpm versions were not pinned in the repository before this subfeature, so CI uses documented stable defaults: Node.js `24` and pnpm `11.7.0`. CI sets only `CI=true` and `NEXT_TELEMETRY_DISABLED=1`. No GitHub repository secrets, production database URLs, live Microsoft Graph credentials, live Outlook access, live AI provider keys, staging environment, production environment, or deployment job are configured.
 
+## Deployment Readiness
+
+Subfeature 2.11 adds a formal Deployment Readiness Review. The review concludes:
+
+- Local development readiness: Go.
+- CI validation readiness: Go.
+- Future staging planning: Conditional Go.
+- Staging deployment: No-Go until staging infrastructure, secrets, database, monitoring, rollback validation, and approval gates are complete.
+- Production deployment: No-Go.
+- Live Microsoft Graph, Outlook, and AI provider readiness: Needs Review.
+- Client UAT readiness: No-Go.
+
+No deployment occurred.
+
 ## Health Check
 
 Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, mock, mocked, healthy, or unavailable status values.
@@ -175,6 +190,11 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [SDLC Governance](docs/SDLC_GOVERNANCE.md)
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [Quality Dashboard](docs/QUALITY_DASHBOARD.md)
+- [Deployment Readiness Report](docs/DEPLOYMENT_READINESS_REPORT.md)
+- [Risk Register](docs/RISK_REGISTER.md)
+- [Environment Variable Inventory](docs/ENVIRONMENT_VARIABLES.md)
+- [Rollback Plan](docs/ROLLBACK_PLAN.md)
+- [Staging Readiness Checklist](docs/STAGING_READINESS_CHECKLIST.md)
 - [ADR Index and Architecture Catalog](docs/ADR/README.md)
 - [Domain Model](docs/DOMAIN_MODEL.md)
 - [Security Model](docs/SECURITY_MODEL.md)
@@ -199,7 +219,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.10 CI/CD Pipeline. Next controlled subfeature: 2.11 Deployment Readiness Review.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.11 Deployment Readiness Review. Next controlled subfeature: 2.12 Observability and Operations Foundation.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

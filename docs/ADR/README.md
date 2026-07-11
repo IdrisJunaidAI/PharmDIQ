@@ -67,6 +67,8 @@ Repository Quality Dashboard
 End to End Workflow Testing
   ↓
 CI/CD Pipeline
+  ↓
+Deployment Readiness Review
 ```
 
 ## Domain Ownership Catalog

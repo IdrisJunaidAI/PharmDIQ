@@ -24,11 +24,50 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of CI/CD Pipeline.
+- Awaiting review of Deployment Readiness Review.
 
 ### Next Milestone
 
-- v0.10.1: Deployment Readiness Review after approval.
+- v0.10.2: Observability and Operations Foundation after approval.
+
+## [0.10.1] - 2026-07-11
+
+### Added
+
+- Deployment Readiness Report at `docs/DEPLOYMENT_READINESS_REPORT.md`.
+- Risk Register at `docs/RISK_REGISTER.md`.
+- Environment Variable Inventory at `docs/ENVIRONMENT_VARIABLES.md`.
+- Draft Rollback Plan at `docs/ROLLBACK_PLAN.md`.
+- Staging Readiness Checklist at `docs/STAGING_READINESS_CHECKLIST.md`.
+- Readiness decision matrix covering local development, CI, integration testing, e2e testing, staging, production, live providers, database, secrets, monitoring, rollback, and client UAT.
+
+### Changed
+
+- Updated README, Development Log, Quality Dashboard, Testing Plan, Deployment Plan, SDLC Governance, Technical Architecture, Security Model, Phase 2 documentation, and ADR Index for Subfeature 2.11 readiness review status.
+
+### Security
+
+- No production secrets were added.
+- No live Microsoft Graph, Outlook, AI provider, staging, production, database, hosting provider, or external system was connected.
+- Production readiness remains No-Go.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff --check`, and a lightweight secret-pattern scan against touched files locally.
+- Latest test run passed with 22 test files and 139 tests.
+
+### Status
+
+- Ready for review.
+- Deployment Readiness Review is documentation-only.
+- Future staging planning is Conditional Go.
+- Staging deployment is No-Go until blockers are closed.
+- Production deployment is No-Go.
+- Not deployed.
+
+### Next Milestone
+
+- v0.10.2: Observability and Operations Foundation after approval.
 
 ## [0.10.0] - 2026-07-11
 

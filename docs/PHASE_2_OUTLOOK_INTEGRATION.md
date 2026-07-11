@@ -279,6 +279,33 @@ Subfeature 2.10 is Continuous Integration only. Continuous Delivery readiness is
 
 Node.js and pnpm versions were not pinned in the repository before this subfeature, so CI documents and uses Node.js `24` and pnpm `11.7.0`.
 
+## Subfeature 2.11: Deployment Readiness Review
+
+Implemented scope:
+
+- Deployment Readiness Report at `docs/DEPLOYMENT_READINESS_REPORT.md`.
+- Readiness decision matrix for local development, CI validation, integration testing, end-to-end workflow testing, staging, production, live Microsoft Graph, live Outlook, live AI providers, database migrations, secrets, monitoring, rollback, and client UAT.
+- Risk Register at `docs/RISK_REGISTER.md`.
+- Environment Variable Inventory at `docs/ENVIRONMENT_VARIABLES.md`.
+- Draft Rollback Plan at `docs/ROLLBACK_PLAN.md`.
+- Staging Readiness Checklist at `docs/STAGING_READINESS_CHECKLIST.md`.
+- CI/CD review confirming validation gates and no deployment jobs.
+- Testing, security, database, Microsoft Graph, AI provider, observability, rollback, and staging readiness reviews.
+
+Subfeature 2.11 is documentation-only. It does not deploy, create staging infrastructure, create production infrastructure, configure hosting providers, configure production secrets, connect live Microsoft Graph, connect live Outlook, connect live AI providers, use client credentials, create or update Task records, persist review queues, mutate Source Records, mutate Outlook, mutate calendars, mutate email, mutate Microsoft Graph, or mutate external systems.
+
+Current decisions:
+
+- Local development readiness: Go.
+- CI validation readiness: Go.
+- Future staging planning: Conditional Go.
+- Staging deployment readiness: No-Go.
+- Production deployment readiness: No-Go.
+- Live Microsoft Graph readiness: Needs Review.
+- Live Outlook readiness: Needs Review.
+- Live AI provider readiness: Needs Review.
+- Client UAT readiness: No-Go.
+
 ## Security Rules
 
 - Do not send emails.
@@ -296,7 +323,7 @@ Node.js and pnpm versions were not pinned in the repository before this subfeatu
 - Do not persist AI Decision Traces until a durable audit repository is separately approved.
 - Do not persist audit events until durable audit storage is separately approved.
 - Do not deploy from CI/CD validation workflows.
-- Do not add staging or production deployment jobs until Deployment Readiness Review is completed and explicitly approved.
+- Do not add staging or production deployment jobs until the relevant deployment readiness blockers are closed and explicitly approved.
 - Do not include raw provider payloads, prompt text, mailbox bodies, credentials, OAuth material, authorization headers, encryption keys, access tokens, or refresh tokens in audit events.
 - Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.

@@ -37,6 +37,8 @@ Current automated tests include:
 - Health API shape and safe configuration output.
 - Phase 2 Integration Testing Framework.
 - End to End Workflow Testing for the full advisory executive intelligence pipeline.
+- CI validation through GitHub Actions.
+- Deployment Readiness Review validation through documentation, risk, environment, rollback, and staging readiness review.
 
 Run:
 
@@ -92,6 +94,20 @@ CI sets only `CI=true` and `NEXT_TELEMETRY_DISABLED=1`. It does not require GitH
 
 CI integration and end-to-end workflow tests remain mock-first. They must not call live providers, mutate external systems, persist review queues, create Task records, or use production credentials.
 
+## Deployment Readiness Review
+
+Subfeature 2.11 adds documentation-only readiness review artifacts:
+
+- `docs/DEPLOYMENT_READINESS_REPORT.md`
+- `docs/RISK_REGISTER.md`
+- `docs/ENVIRONMENT_VARIABLES.md`
+- `docs/ROLLBACK_PLAN.md`
+- `docs/STAGING_READINESS_CHECKLIST.md`
+
+The review summarizes local validation, CI validation, unit tests, integration tests, end-to-end workflow tests, health tests, security boundary tests, mock provider tests, error propagation tests, and traceability tests.
+
+The review does not deploy, create infrastructure, configure secrets, connect live providers, mutate source records, create Task records, or approve production.
+
 ## End to End Workflow Testing
 
 Subfeature 2.9.1 adds deterministic end-to-end workflow tests under `src/domains/tests/e2e/`.
@@ -125,6 +141,10 @@ Add coverage for:
 - RBAC permissions.
 - Cron authorization.
 - CI/CD validation.
+- Deployment readiness report review.
+- Risk register review.
+- Environment variable inventory review.
+- Staging checklist execution after a staging environment is separately approved.
 - Future staging smoke tests after a separately approved staging environment exists.
 - Coverage reporting.
 - Performance benchmark reporting.

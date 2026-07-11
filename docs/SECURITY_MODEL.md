@@ -196,6 +196,28 @@ Security rules:
 
 The task schema includes flags for quality, regulatory, audit, patient safety, data integrity, vendor qualification, controlled documents, CAPA, complaints, and inspection readiness.
 
+## Deployment Readiness Security Review
+
+Subfeature 2.11 reviews security readiness without deploying or connecting live systems.
+
+Current security readiness:
+
+- Secret exposure protections are healthy for current mock-first scope.
+- OAuth and credential foundations exist, but live tenant operations require review.
+- Microsoft scopes remain read-only.
+- CI does not require secrets and does not call live providers.
+- Mock-first tests verify no external mutation.
+- Prompt and audit boundaries reject unsafe raw payload markers.
+- Durable audit persistence is not implemented.
+- Review queue persistence is not implemented.
+- Production RBAC hardening is not complete.
+- Production secrets are not configured.
+- Client UAT is not complete.
+
+Production deployment remains No-Go.
+
+Future staging planning is Conditional Go, but staging deployment remains No-Go until staging secrets, database, monitoring, rollback validation, and approval gates are complete.
+
 ## Production Hardening
 
 Before production use:

@@ -48,6 +48,7 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - Integration Testing Framework for mock-first cross-domain verification without live providers, external mutation, or persistence side effects.
 - End to End Workflow Testing harness for mock-first advisory workflow validation, traceability, human review routing, and external mutation protection.
 - GitHub Actions CI pipeline for repository validation gates without deployment.
+- Deployment Readiness Review documentation package for readiness decisions, risk tracking, environment inventory, rollback planning, and staging readiness.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -92,8 +93,9 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 13. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
 14. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
 15. GitHub Actions CI validates pull requests and branch pushes with Prisma generation, TypeScript, ESLint, tests, production build, and whitespace checks.
-16. Priority score ranks task in the executive dashboard.
-17. Daily report generator summarizes active priorities at 8:00 AM local time.
+16. Deployment Readiness Review evaluates local, CI, staging, production, live-provider, database, secret, monitoring, rollback, and UAT readiness without deploying.
+17. Priority score ranks task in the executive dashboard.
+18. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Integration Testing Boundary
 
@@ -115,7 +117,7 @@ End to End Workflow tests do not create or update Task records, persist review q
 
 Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as an evidence-based operational quality snapshot after Integration Testing. It summarizes validation metrics, test layers, integration status, architecture documentation status, domain health, risks, deployment blockers, quality gates, and remaining Phase 2 work.
 
-The Quality Dashboard is maintained through Subfeature 2.10. It documents repository quality status and CI validation coverage, but it does not approve staging or production deployment.
+The Quality Dashboard is maintained through Subfeature 2.11. It documents repository quality status, CI validation coverage, readiness decisions, risk register status, environment inventory status, and remaining blockers, but it does not approve staging or production deployment.
 
 ## CI/CD Validation Boundary
 
@@ -125,6 +127,14 @@ The workflow validates pull requests and pushes to `main` and `feature/phase-2-m
 
 The workflow does not deploy, publish artifacts to hosting, create infrastructure, create staging environments, create production environments, connect to Microsoft Graph, connect to Outlook, connect to live AI providers, use production secrets, run migrations, mutate databases, create Task records, persist review queues, or mutate Source Records.
 
+## Deployment Readiness Review Boundary
+
+Subfeature 2.11 adds readiness documentation only. It creates the Deployment Readiness Report, Risk Register, Environment Variable Inventory, Rollback Plan draft, and Staging Readiness Checklist.
+
+The review does not deploy, provision staging, provision production, configure hosting, configure secrets, run migrations, connect live Microsoft Graph, connect Outlook, call live AI providers, mutate Source Records, persist review queues, create Task records, or modify external systems.
+
+Current architecture readiness supports future staging planning only. Staging deployment and production deployment remain blocked until the documented readiness gates are satisfied.
+
 ## Human Approval Boundary
 
 External actions are modeled as approval records. Delivery services must call `assertHumanApprovalBeforeExternalAction` before sending anything outside PharmDIQ.
@@ -133,5 +143,5 @@ External actions are modeled as approval records. Delivery services must call `a
 
 - Local development: `.env.local`, local PostgreSQL, `pnpm dev`.
 - CI validation: GitHub Actions with safe mock-first tests and no secrets.
-- Preview: hosted PostgreSQL and platform secrets.
-- Production: managed PostgreSQL, encrypted token storage, scheduled cron, observability, and enforced RBAC.
+- Future staging: not configured; readiness checklist exists.
+- Production: not configured; deployment readiness is No-Go.

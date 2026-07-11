@@ -8,7 +8,9 @@ Codex must never deploy automatically.
 
 Subfeature 2.10 adds CI validation only. No deployment job, hosting provider deployment, staging deployment, production deployment, production environment, staging environment, production database access, or production secret usage is configured.
 
-Future deployment work requires Subfeature 2.11 Deployment Readiness Review and explicit user approval before any deployment action.
+Subfeature 2.11 adds the Deployment Readiness Review. It concludes that future staging planning is Conditional Go, staging deployment is No-Go, and production deployment is No-Go.
+
+Future deployment work still requires explicit user approval before any deployment action.
 
 ## Recommended Platform
 
@@ -75,6 +77,27 @@ Current CI/CD status:
 
 The CI workflow validates code quality but does not approve deployment.
 
+## Current Readiness Decision
+
+Current readiness decisions are documented in `docs/DEPLOYMENT_READINESS_REPORT.md`.
+
+- Local development: Go.
+- CI validation: Go.
+- Future staging planning: Conditional Go.
+- Staging deployment: No-Go.
+- Production deployment: No-Go.
+- Live Microsoft Graph: Needs Review.
+- Live Outlook: Needs Review.
+- Live AI provider: Needs Review.
+- Client UAT: No-Go.
+
+Supporting documents:
+
+- `docs/RISK_REGISTER.md`
+- `docs/ENVIRONMENT_VARIABLES.md`
+- `docs/ROLLBACK_PLAN.md`
+- `docs/STAGING_READINESS_CHECKLIST.md`
+
 ## Deployment Readiness Report
 
 Before production deployment, PharmDIQ must produce a report covering:
@@ -93,4 +116,4 @@ Before production deployment, PharmDIQ must produce a report covering:
 - Known risks.
 - Go/No Go recommendation.
 
-Deployment may proceed only after the user explicitly approves the report.
+Deployment may proceed only after the user explicitly approves a future deployment-specific readiness report.
