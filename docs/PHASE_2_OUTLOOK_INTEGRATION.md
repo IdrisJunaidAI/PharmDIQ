@@ -257,6 +257,28 @@ Implemented scope:
 
 Subfeature 2.9.1 does not implement product functionality, Task creation, Task updates, review queues, durable audit persistence, Outlook mutation, calendar mutation, email sending, live Microsoft Graph calls, live AI provider calls, production credentials, production database usage, staging readiness, production readiness, or deployment.
 
+## Subfeature 2.10: CI/CD Pipeline
+
+Implemented scope:
+
+- GitHub Actions workflow at `.github/workflows/ci.yml`.
+- Pull request validation.
+- Push validation for `main`.
+- Push validation for `feature/phase-2-microsoft-graph`.
+- Dependency installation through pnpm.
+- Prisma Client generation with `pnpm prisma generate`.
+- TypeScript validation with `pnpm typecheck`.
+- ESLint validation with `pnpm lint`.
+- Full Vitest suite with `pnpm test`.
+- Next.js production build with `pnpm build`.
+- Whitespace validation with `git diff --check`.
+- Workflow concurrency control for superseded runs.
+- CI workflow summary documenting provider and deployment boundaries.
+
+Subfeature 2.10 is Continuous Integration only. Continuous Delivery readiness is documentation-only. It does not create a deployment job, staging environment, production environment, hosting provider configuration, production infrastructure, production database access, production secrets, live Microsoft Graph access, live Outlook access, live AI provider access, Task records, review queues, Source Record mutations, Outlook mutations, calendar mutations, email sending, database migrations, or deployment.
+
+Node.js and pnpm versions were not pinned in the repository before this subfeature, so CI documents and uses Node.js `24` and pnpm `11.7.0`.
+
 ## Security Rules
 
 - Do not send emails.
@@ -273,6 +295,8 @@ Subfeature 2.9.1 does not implement product functionality, Task creation, Task u
 - Do not persist deduplication outcomes until a review queue or persistence boundary is separately approved.
 - Do not persist AI Decision Traces until a durable audit repository is separately approved.
 - Do not persist audit events until durable audit storage is separately approved.
+- Do not deploy from CI/CD validation workflows.
+- Do not add staging or production deployment jobs until Deployment Readiness Review is completed and explicitly approved.
 - Do not include raw provider payloads, prompt text, mailbox bodies, credentials, OAuth material, authorization headers, encryption keys, access tokens, or refresh tokens in audit events.
 - Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.

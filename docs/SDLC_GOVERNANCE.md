@@ -26,6 +26,34 @@ Each completed phase must include:
 
 Deployment is not permitted until all required testing and validation phases pass successfully.
 
+## Pull Request and Branch Validation
+
+Pull requests and protected branch pushes should pass GitHub Actions CI before review completion or merge.
+
+The current CI quality gates are:
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+
+CI must use safe placeholder or mock-only behavior. CI must not require live provider credentials, production secrets, production databases, external system mutation, staging deployment, or production deployment.
+
+## Recommended Branch Protection
+
+Recommended future branch protection rules should be configured in GitHub repository settings, not from application code:
+
+- Require CI checks to pass.
+- Require pull request review.
+- Require branches to be up to date before merge.
+- Block force pushes.
+- Block direct pushes to `main`.
+- Consider signed commits only if the project chooses that later.
+
+Availability and enforcement may depend on GitHub repository plan and repository settings.
+
 ## Required Phase Completion Report
 
 At the completion of every phase, provide:
@@ -62,4 +90,4 @@ Wait for explicit user approval before deploying.
 
 ## Current Standing Instruction
 
-After Phase 1, do not begin Phase 2 until the user explicitly authorizes it.
+Subfeature 2.10 CI/CD Pipeline is complete. Do not begin Subfeature 2.11 Deployment Readiness Review until the user explicitly authorizes it.

@@ -67,6 +67,31 @@ Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as the current evidence-base
 
 The dashboard is documentation-only and does not replace CI/CD validation, security review, client UAT, or a formal Deployment Readiness Review.
 
+## CI Validation
+
+Subfeature 2.10 adds GitHub Actions validation at `.github/workflows/ci.yml`.
+
+The CI workflow runs on:
+
+- Pull requests.
+- Pushes to `main`.
+- Pushes to `feature/phase-2-microsoft-graph`.
+
+The CI workflow runs the same required validation gates used locally:
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+
+CI uses Node.js `24` and pnpm `11.7.0` because no repository runtime version was previously pinned in `package.json`, `.nvmrc`, `.node-version`, or `packageManager`.
+
+CI sets only `CI=true` and `NEXT_TELEMETRY_DISABLED=1`. It does not require GitHub repository secrets, production database URLs, live Microsoft Graph credentials, live Outlook access, live AI provider keys, staging infrastructure, or production infrastructure.
+
+CI integration and end-to-end workflow tests remain mock-first. They must not call live providers, mutate external systems, persist review queues, create Task records, or use production credentials.
+
 ## End to End Workflow Testing
 
 Subfeature 2.9.1 adds deterministic end-to-end workflow tests under `src/domains/tests/e2e/`.
@@ -100,6 +125,9 @@ Add coverage for:
 - RBAC permissions.
 - Cron authorization.
 - CI/CD validation.
+- Future staging smoke tests after a separately approved staging environment exists.
+- Coverage reporting.
+- Performance benchmark reporting.
 
 ## Manual QA
 

@@ -1,0 +1,75 @@
+name: PharmDIQ CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - feature/phase-2-microsoft-graph
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pharmdiq-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: true
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  validation:
+    name: Validation gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm prisma generate
+
+      - name: Run TypeScript check
+        run: pnpm typecheck
+
+      - name: Run ESLint
+        run: pnpm lint
+
+      - name: Run test suite
+        run: pnpm test
+
+      - name: Run production build
+        run: pnpm build
+
+      - name: Run whitespace diff check
+        run: git diff --check
+
+      - name: Write validation summary
+        if: always()
+        run: |
+          {
+            echo "## PharmDIQ CI Validation"
+            echo ""
+            echo "- Deployment: not configured"
+            echo "- Live Microsoft Graph: not used"
+            echo "- Live Outlook: not used"
+            echo "- Live AI providers: not used"
+            echo "- Production secrets: not required"
+            echo "- Gates: Prisma generate, typecheck, lint, test, build, git diff --check"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -37,6 +37,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Provider-agnostic in-memory Audit Logging Framework
 - Mock-first Phase 2 Integration Testing Framework
 - Mock-first End to End Workflow Testing harness
+- GitHub Actions CI validation pipeline
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -91,11 +92,28 @@ The UI can render without a database by using demo data, but persistent task sto
 ## Verification
 
 ```bash
+pnpm prisma generate
 pnpm typecheck
 pnpm lint
 pnpm test
 pnpm build
+git diff --check
 ```
+
+## CI/CD Validation
+
+Subfeature 2.10 adds GitHub Actions continuous integration validation at `.github/workflows/ci.yml`. The workflow runs on pull requests, pushes to `main`, and pushes to `feature/phase-2-microsoft-graph`.
+
+The workflow runs:
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+
+Node.js and pnpm versions were not pinned in the repository before this subfeature, so CI uses documented stable defaults: Node.js `24` and pnpm `11.7.0`. CI sets only `CI=true` and `NEXT_TELEMETRY_DISABLED=1`. No GitHub repository secrets, production database URLs, live Microsoft Graph credentials, live Outlook access, live AI provider keys, staging environment, production environment, or deployment job are configured.
 
 ## Health Check
 
@@ -181,7 +199,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.9.1 End to End Workflow Testing. Next controlled subfeature: 2.10 CI/CD Pipeline.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.10 CI/CD Pipeline. Next controlled subfeature: 2.11 Deployment Readiness Review.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

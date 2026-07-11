@@ -47,6 +47,7 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - Audit Logging Framework for provider-agnostic event contracts, fluent event building, validation, and in-memory audit acceptance.
 - Integration Testing Framework for mock-first cross-domain verification without live providers, external mutation, or persistence side effects.
 - End to End Workflow Testing harness for mock-first advisory workflow validation, traceability, human review routing, and external mutation protection.
+- GitHub Actions CI pipeline for repository validation gates without deployment.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -90,8 +91,9 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 12. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
 13. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
 14. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
-15. Priority score ranks task in the executive dashboard.
-16. Daily report generator summarizes active priorities at 8:00 AM local time.
+15. GitHub Actions CI validates pull requests and branch pushes with Prisma generation, TypeScript, ESLint, tests, production build, and whitespace checks.
+16. Priority score ranks task in the executive dashboard.
+17. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Integration Testing Boundary
 
@@ -113,7 +115,15 @@ End to End Workflow tests do not create or update Task records, persist review q
 
 Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as an evidence-based operational quality snapshot after Integration Testing. It summarizes validation metrics, test layers, integration status, architecture documentation status, domain health, risks, deployment blockers, quality gates, and remaining Phase 2 work.
 
-The Quality Dashboard is documentation-only and is maintained through Subfeature 2.9.1. It does not modify runtime behavior, APIs, business logic, AI behavior, database schema, external integrations, or deployment readiness.
+The Quality Dashboard is maintained through Subfeature 2.10. It documents repository quality status and CI validation coverage, but it does not approve staging or production deployment.
+
+## CI/CD Validation Boundary
+
+Subfeature 2.10 adds GitHub Actions Continuous Integration at `.github/workflows/ci.yml`.
+
+The workflow validates pull requests and pushes to `main` and `feature/phase-2-microsoft-graph` by running Prisma Client generation, TypeScript, ESLint, Vitest, the Next.js production build, and `git diff --check`.
+
+The workflow does not deploy, publish artifacts to hosting, create infrastructure, create staging environments, create production environments, connect to Microsoft Graph, connect to Outlook, connect to live AI providers, use production secrets, run migrations, mutate databases, create Task records, persist review queues, or mutate Source Records.
 
 ## Human Approval Boundary
 
@@ -122,5 +132,6 @@ External actions are modeled as approval records. Delivery services must call `a
 ## Runtime Environments
 
 - Local development: `.env.local`, local PostgreSQL, `pnpm dev`.
+- CI validation: GitHub Actions with safe mock-first tests and no secrets.
 - Preview: hosted PostgreSQL and platform secrets.
 - Production: managed PostgreSQL, encrypted token storage, scheduled cron, observability, and enforced RBAC.

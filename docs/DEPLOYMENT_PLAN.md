@@ -6,6 +6,10 @@ Deployment is not permitted directly after implementation. PharmDIQ must pass th
 
 Codex must never deploy automatically.
 
+Subfeature 2.10 adds CI validation only. No deployment job, hosting provider deployment, staging deployment, production deployment, production environment, staging environment, production database access, or production secret usage is configured.
+
+Future deployment work requires Subfeature 2.11 Deployment Readiness Review and explicit user approval before any deployment action.
+
 ## Recommended Platform
 
 - Next.js hosting with serverless route handlers.
@@ -29,13 +33,17 @@ Codex must never deploy automatically.
 12. Configure `NEXTAUTH_SECRET`.
 13. Configure `CRON_SECRET`.
 14. Configure OAuth credentials.
-15. Run `pnpm typecheck`.
-16. Run `pnpm test`.
-17. Run `pnpm build`.
-18. Apply database migrations in a controlled environment.
-19. Enable platform logs and error monitoring.
-20. Produce the Deployment Readiness Report.
-21. Wait for explicit user approval.
+15. Run `pnpm prisma generate`.
+16. Run `pnpm typecheck`.
+17. Run `pnpm lint`.
+18. Run `pnpm test`.
+19. Run `pnpm build`.
+20. Run `git diff --check`.
+21. Apply database migrations in a controlled environment.
+22. Enable platform logs and error monitoring.
+23. Confirm GitHub Actions CI gates pass for the reviewed branch or pull request.
+24. Produce the Deployment Readiness Report.
+25. Wait for explicit user approval.
 
 ## Scheduled Report
 
@@ -54,6 +62,18 @@ Authorization: Bearer <CRON_SECRET>
 - Enable secret scanning.
 - Add backup and recovery policy for PostgreSQL.
 - Add observability for ingestion failures and delayed reports.
+
+## CI/CD Boundary
+
+Current CI/CD status:
+
+- Continuous Integration: configured through GitHub Actions.
+- Continuous Delivery readiness: documentation-only.
+- Staging deployment: not configured.
+- Production deployment: not configured.
+- Deployment readiness: No-Go.
+
+The CI workflow validates code quality but does not approve deployment.
 
 ## Deployment Readiness Report
 

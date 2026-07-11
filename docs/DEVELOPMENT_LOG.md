@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.9.1 End to End Workflow Testing is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.10 CI/CD Pipeline is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,75 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Subfeature 2.10 CI/CD Pipeline
+
+**Date:** 2026-07-11
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Operational Validation Infrastructure
+
+**Subfeature:** 2.10 CI/CD Pipeline
+
+**Objective:** Add GitHub Actions continuous integration validation for PharmDIQ pull requests and branch pushes while keeping Continuous Delivery as documentation-only and deployment explicitly blocked.
+
+**Files Added:**
+
+- `.github/workflows/ci.yml`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/README.md`
+- `docs/DEPLOYMENT_PLAN.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/QUALITY_DASHBOARD.md`
+- `docs/SDLC_GOVERNANCE.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `docs/TESTING_PLAN.md`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+- Lightweight secret-pattern scan against touched files
+
+**Validation Results:**
+
+- Prisma Client generation passed.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit, integration, and end-to-end workflow tests passed with `22` test files and `139` tests.
+- Production build passed.
+- Git diff whitespace check passed.
+- Lightweight secret-pattern scan passed for touched files.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** `ci: add GitHub Actions validation pipeline`
+
+**Known Limitations:**
+
+- CI/CD is Continuous Integration only for this subfeature.
+- Continuous Delivery readiness is documentation-only.
+- No deployment job, staging environment, production environment, production secrets, production database, live Microsoft Graph access, live Outlook access, live AI provider access, Task persistence, review queue persistence, Source Record mutation, Outlook mutation, calendar mutation, email sending, or infrastructure provisioning is configured.
+- Branch protection is documented as recommended future repository configuration but was not configured from code.
+- Coverage percentages and performance benchmarks are still not measured by a dedicated CI job.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.10 before any Subfeature 2.11 work begins.
+- Complete Deployment Readiness Review as a separate controlled subfeature before any staging or production deployment can be considered.
+- Configure GitHub branch protection rules in repository settings after the project owner approves the policy.
+
+**Next Planned Subfeature:** Subfeature 2.11 Deployment Readiness Review may proceed only after user review and explicit approval.
 
 ### Subfeature 2.9.1 End to End Workflow Testing
 

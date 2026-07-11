@@ -24,11 +24,46 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of End to End Workflow Testing.
+- Awaiting review of CI/CD Pipeline.
 
 ### Next Milestone
 
-- v0.10.0: CI/CD Pipeline after approval.
+- v0.10.1: Deployment Readiness Review after approval.
+
+## [0.10.0] - 2026-07-11
+
+### Added
+
+- GitHub Actions CI workflow at `.github/workflows/ci.yml`.
+- Pull request validation for the repository quality gates.
+- Push validation for `main` and `feature/phase-2-microsoft-graph`.
+- Automated gates for Prisma Client generation, TypeScript, ESLint, Vitest, production build, and whitespace diff checking.
+- CI workflow summary documenting that deployment and live providers are not configured.
+
+### Changed
+
+- Updated README, Development Log, ADR Index, Testing Plan, Quality Dashboard, Technical Architecture, SDLC Governance, Deployment Plan, and Phase 2 documentation for CI/CD validation readiness.
+
+### Security
+
+- CI uses no real secrets, no production database URL, no client credentials, no live Microsoft Graph access, no live Outlook access, and no live AI provider keys.
+- CI does not create Task records, persist review queues, mutate Source Records, mutate Outlook, mutate calendars, send email, create infrastructure, configure staging, configure production, or deploy.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff --check`, and a lightweight secret-pattern scan against touched files locally.
+- Latest test run passed with 22 test files and 139 tests.
+
+### Status
+
+- Ready for review.
+- CI/CD is validation-only.
+- Deployment readiness remains No-Go.
+- Not deployed.
+
+### Next Milestone
+
+- v0.10.1: Deployment Readiness Review after approval.
 
 ## [0.9.5] - 2026-06-30
 

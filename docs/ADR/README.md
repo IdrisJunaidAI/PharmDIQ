@@ -66,7 +66,7 @@ Repository Quality Dashboard
   ↓
 End to End Workflow Testing
   ↓
-Future CI/CD Pipeline
+CI/CD Pipeline
 ```
 
 ## Domain Ownership Catalog
