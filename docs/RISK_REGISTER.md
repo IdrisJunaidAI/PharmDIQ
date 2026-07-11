@@ -1,6 +1,6 @@
 # Risk Register
 
-This register tracks known deployment, staging, production, integration, security, and operational risks for PharmDIQ after Subfeature 2.11 Deployment Readiness Review.
+This register tracks known deployment, staging, production, integration, security, and operational risks for PharmDIQ after Subfeature 2.12 Observability and Operations Foundation.
 
 | Risk ID | Risk Title | Severity | Likelihood | Impact | Mitigation | Owner | Status | Related Phase |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -13,8 +13,8 @@ This register tracks known deployment, staging, production, integration, securit
 | R-007 | No durable audit persistence | High | High | Compliance and traceability evidence is in memory only. | Implement durable audit repository, retention policy, and access controls. | Audit Lead | Open | Audit Readiness |
 | R-008 | No review queue persistence | High | High | Human review workflow cannot support durable operational handoff. | Design and implement review queue persistence after approval. | Product Engineering | Open | Approvals |
 | R-009 | No Task persistence for AI candidates | High | High | Advisory workflow cannot create or update durable task intelligence records. | Implement approved review-to-task workflow with audit controls. | Product Engineering | Open | Tasks |
-| R-010 | No observability foundation | Critical | High | Staging and production incidents would be hard to detect, triage, or prove. | Complete Subfeature 2.12 Observability and Operations Foundation. | Operations Lead | Open | Phase 2.12 |
-| R-011 | No incident response runbook | High | High | Operational response responsibilities and escalation paths are undefined. | Create incident response runbook and escalation matrix. | Operations Lead | Open | Phase 2.12 |
+| R-010 | Runtime observability backend not configured | High | High | Staging and production incidents would be hard to detect outside local health and CI evidence. | Subfeature 2.12 added structured logging, redaction, metrics catalog, trace helpers, and runbooks; configure runtime backend in future staging work. | Operations Lead | Mitigated in part | Phase 3 |
+| R-011 | Incident response plan not validated | High | High | Operational response responsibilities exist in draft form but are not proven in staging. | Subfeature 2.12 added an incident response draft; validate escalation, containment, and recovery in staging. | Operations Lead | Mitigated in part | Phase 3 |
 | R-012 | No rollback validation | High | Medium | Deployment failure recovery is unproven. | Validate rollback in staging before production approval. | Release Lead | Open | Rollback Readiness |
 | R-013 | No client UAT | High | High | The client has not validated workflows, wording, risk posture, or executive usability. | Prepare staging UAT plan after staging readiness gates pass. | Product Owner | Open | UAT |
 | R-014 | No production RBAC hardening | Critical | High | Production access control is incomplete. | Implement authenticated roles, authorization middleware, and access tests. | Security Lead | Open | Security Hardening |
@@ -22,13 +22,15 @@ This register tracks known deployment, staging, production, integration, securit
 | R-016 | No performance benchmarking | Medium | Medium | Latency, throughput, and resource requirements are unknown. | Add benchmark scenarios and performance thresholds. | Engineering Lead | Open | Performance Readiness |
 | R-017 | Branch protection not enforced from repository settings | Medium | Medium | CI checks and reviews may not be required before merge. | Configure GitHub branch protection after owner approval. | Repository Admin | Open | SDLC Governance |
 | R-018 | Staging secrets not provisioned | High | High | Staging cannot safely validate environment-dependent behavior. | Provision staging-only secrets through approved secret manager. | Security Lead | Open | Staging Readiness |
-| R-019 | Monitoring and alerting not configured | High | High | Errors and failures may go unnoticed in staging or production. | Add structured logs, metrics, tracing, alerts, and dashboards. | Operations Lead | Open | Phase 2.12 |
+| R-019 | Monitoring and alerting backend not configured | High | High | Errors and failures may go unnoticed in staging or production runtime. | Use the 2.12 observability foundation to select and configure staging-safe logging, metrics, tracing, alerts, and dashboards. | Operations Lead | Open | Phase 3 |
 | R-020 | Live provider testing could expose sensitive payloads if controls regress | Critical | Medium | Sensitive business or mailbox data could leak to providers. | Keep synthetic or test data only, enforce redaction, and require security review before live testing. | Security Lead | Open | Live Provider Readiness |
 
 ## Summary
 
 Production deployment remains No-Go.
 
-Staging deployment remains No-Go until the open staging, secrets, database, monitoring, rollback, and approval risks are addressed.
+Staging deployment remains No-Go until the open staging, secrets, database, monitoring backend, rollback, and approval risks are addressed.
 
 Future staging planning is Conditional Go after explicit approval.
+
+Subfeature 2.12 partially mitigates observability and incident response planning risks, but it does not close runtime monitoring, alerting, rollback validation, staging, production, or UAT risks.

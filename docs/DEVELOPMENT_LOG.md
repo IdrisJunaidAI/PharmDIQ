@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.11 Deployment Readiness Review is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.12 Observability and Operations Foundation is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,93 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Subfeature 2.12 Observability and Operations Foundation
+
+**Date:** 2026-07-11
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Operations Foundation
+
+**Subfeature:** 2.12 Observability and Operations Foundation
+
+**Objective:** Establish a safe observability and operations foundation with structured logging, redaction, metrics catalog, trace context, health readiness, runbooks, incident response planning, and documentation before staging work begins, without deploying or connecting live providers.
+
+**Files Added:**
+
+- `docs/ADR/0008-observability-and-operations-foundation.md`
+- `docs/INCIDENT_RESPONSE_PLAN.md`
+- `docs/MONITORING_METRICS_CATALOG.md`
+- `docs/OBSERVABILITY_PLAN.md`
+- `docs/OPERATIONS_RUNBOOK.md`
+- `docs/TRACEABILITY_GUIDE.md`
+- `src/domains/observability/index.ts`
+- `src/domains/observability/log-types.ts`
+- `src/domains/observability/logger.ts`
+- `src/domains/observability/metrics.ts`
+- `src/domains/observability/redaction.ts`
+- `src/domains/observability/tracing.ts`
+- `src/lib/__tests__/observability.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `README.md`
+- `docs/ADR/README.md`
+- `docs/DEPLOYMENT_PLAN.md`
+- `docs/DEPLOYMENT_READINESS_REPORT.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_2_OUTLOOK_INTEGRATION.md`
+- `docs/QUALITY_DASHBOARD.md`
+- `docs/RISK_REGISTER.md`
+- `docs/SDLC_GOVERNANCE.md`
+- `docs/SECURITY_MODEL.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `docs/TESTING_PLAN.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/index.ts`
+- `src/lib/__tests__/health.test.ts`
+- `src/lib/health.ts`
+
+**Tests Performed:**
+
+- `pnpm prisma generate`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `git diff --check`
+- Lightweight secret-pattern scan against touched files
+
+**Validation Results:**
+
+- Prisma Client generation passed.
+- TypeScript validation passed.
+- ESLint validation passed.
+- Unit, integration, and end-to-end workflow tests passed with `23` test files and `146` tests.
+- Production build passed.
+- Git diff whitespace check passed.
+- Lightweight secret-pattern scan passed for touched files.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** `chore: add observability operations foundation`
+
+**Known Limitations:**
+
+- No log shipping backend, metrics backend, tracing backend, error monitoring vendor, staging infrastructure, production infrastructure, production monitoring vendor, live provider monitoring, incident response validation, rollback validation, or performance benchmark backend was configured.
+- Operations and incident response plans are draft operational documents until staging validation.
+- Future staging planning remains Conditional Go; staging deployment remains No-Go.
+- Production deployment remains No-Go.
+
+**Outstanding Tasks:**
+
+- Review and approve Subfeature 2.12 before Phase 3 Staging Environment planning begins.
+- Select and configure staging-safe observability backends only in a separately approved phase.
+- Validate incident response and rollback procedures in staging before production readiness can be considered.
+
+**Next Planned Phase:** Phase 3 Staging Environment planning may proceed only after user review and explicit approval.
 
 ### Subfeature 2.11 Deployment Readiness Review
 

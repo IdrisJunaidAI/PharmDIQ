@@ -80,6 +80,13 @@ const componentIcons = {
   advisoryPipelineSafety: ShieldCheck,
   humanReviewRouting: ServerCog,
   externalMutationProtection: LockKeyhole,
+  structuredLogging: ServerCog,
+  redactionUtility: LockKeyhole,
+  metricsCatalog: Activity,
+  traceContext: Repeat2,
+  operationsRunbooks: ServerCog,
+  incidentResponseReadiness: ShieldCheck,
+  observabilityReadiness: Activity,
   scheduler: TimerReset
 };
 
@@ -180,6 +187,17 @@ export default function AdminHealthPage() {
         <HealthCard title="Advisory Pipeline Safety" component={health.advisoryPipelineSafety} icon="advisoryPipelineSafety" />
         <HealthCard title="Human Review Routing" component={health.humanReviewRouting} icon="humanReviewRouting" />
         <HealthCard title="External Mutation Protection" component={health.externalMutationProtection} icon="externalMutationProtection" />
+        <HealthCard title="Structured Logging" component={health.structuredLogging} icon="structuredLogging" />
+        <HealthCard title="Redaction Utility" component={health.redactionUtility} icon="redactionUtility" />
+        <HealthCard title="Metrics Catalog" component={health.metricsCatalog} icon="metricsCatalog" />
+        <HealthCard title="Trace Context" component={health.traceContext} icon="traceContext" />
+        <HealthCard title="Operations Runbooks" component={health.operationsRunbooks} icon="operationsRunbooks" />
+        <HealthCard
+          title="Incident Response Readiness"
+          component={health.incidentResponseReadiness}
+          icon="incidentResponseReadiness"
+        />
+        <HealthCard title="Observability Readiness" component={health.observabilityReadiness} icon="observabilityReadiness" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

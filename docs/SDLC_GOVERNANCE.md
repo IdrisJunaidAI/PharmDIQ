@@ -92,6 +92,8 @@ Wait for explicit user approval before deploying.
 
 Subfeature 2.11 creates the current Deployment Readiness Report, Risk Register, Environment Variable Inventory, Rollback Plan draft, and Staging Readiness Checklist.
 
+Subfeature 2.12 creates the Observability and Operations Foundation, including safe structured logging, redaction, metrics catalog, trace context, operations runbook, incident response draft, observability plan, and traceability guide.
+
 The current decisions are:
 
 - Future staging planning: Conditional Go.
@@ -101,4 +103,4 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Subfeature 2.11 Deployment Readiness Review is complete. Do not begin Subfeature 2.12 Observability and Operations Foundation until the user explicitly authorizes it.
+Subfeature 2.12 Observability and Operations Foundation is complete. Do not begin Phase 3 Staging Environment planning until the user explicitly authorizes it.

@@ -15,6 +15,7 @@ Detailed implementation history remains in `docs/DEVELOPMENT_LOG.md`. Release-or
 | 0005 | [AI Gateway Architecture](0005-ai-gateway-architecture.md) | Accepted | Phase 2 | 2026-06-29 | AI Gateway, Prompt Builder, Task Candidate Extraction | Establishes provider-agnostic AI access, mock-only local behavior, prompt preparation, candidate extraction, confidence, deduplication, and audit traceability boundaries. |
 | 0006 | [Task Deduplication Architecture](0006-task-deduplication-architecture.md) | Accepted | Phase 2 | 2026-06-29 | Task Deduplication | Defines deterministic advisory deduplication, similarity signals, human review rules, and no-persistence/no-mutation boundaries. |
 | 0007 | [Audit Logging Framework](0007-audit-logging-framework.md) | Accepted | Phase 2 | 2026-06-29 | Audit Logging | Defines provider-agnostic audit events, traceability, validation, in-memory audit acceptance, and future durable persistence boundaries. |
+| 0008 | [Observability and Operations Foundation](0008-observability-and-operations-foundation.md) | Accepted | Phase 2 | 2026-07-11 | Observability and Operations Foundation | Defines safe structured logging, redaction, trace context, metrics catalog, health readiness, runbooks, incident response planning, and no-backend/no-deployment boundaries. |
 
 ## ADR Status Definitions
 
@@ -69,6 +70,8 @@ End to End Workflow Testing
 CI/CD Pipeline
   ↓
 Deployment Readiness Review
+  ↓
+Observability and Operations Foundation
 ```
 
 ## Domain Ownership Catalog
@@ -81,6 +84,7 @@ Deployment Readiness Review
 | AI | Owns provider-agnostic AI Gateway, provider registry, mock provider, prompt builders, prompt sanitization, response contracts, and future AI telemetry boundary. |
 | Tasks | Owns Task Candidates, task validation, confidence/explainability, advisory deduplication, priority scoring, and future Task persistence boundaries. |
 | Audit | Owns provider-agnostic audit event contracts, audit builders, audit validators, in-memory audit service, and future durable audit sinks. |
+| Observability | Owns safe structured logging contracts, redaction utilities, metrics catalog, trace context conventions, operations readiness documentation, and future backend boundaries. |
 | Health | Owns safe readiness and configuration diagnostics without exposing secrets or live payloads. |
 | Reports | Owns executive reporting, daily report generation, and future scheduled reporting workflows. |
 | Approvals | Owns human approval workflows, future review states, and external action authorization guardrails. |
@@ -122,6 +126,7 @@ Supporting domains:
 - Explainability and confidence validation make AI decisions reviewable.
 - Human review is required for ambiguous, high-risk, or consequential outcomes.
 - Auditability is designed before persistence or external action.
+- Observability must be secret-safe, payload-safe, and operationally useful before staging or production monitoring backends are introduced.
 - Security by default blocks secret exposure in APIs, UI, logs, tests, and documentation.
 - Least privilege governs OAuth scopes and provider access.
 - Server-side secrets keep credentials and tokens out of browser surfaces.

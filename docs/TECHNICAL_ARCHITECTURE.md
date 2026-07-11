@@ -49,6 +49,7 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - End to End Workflow Testing harness for mock-first advisory workflow validation, traceability, human review routing, and external mutation protection.
 - GitHub Actions CI pipeline for repository validation gates without deployment.
 - Deployment Readiness Review documentation package for readiness decisions, risk tracking, environment inventory, rollback planning, and staging readiness.
+- Observability domain for structured logging, redaction, metrics catalog, trace context, and safe operational readiness.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -73,6 +74,7 @@ Domain boundaries live under `src/domains/`:
 - `approvals`: human approval workflows and external action guardrails.
 - `audit`: provider-agnostic audit event contracts, validation, in-memory audit service, future durable audit trails, and compliance evidence sinks.
 - `health`: safe readiness and diagnostic reporting.
+- `observability`: safe structured logging, redaction, metrics catalog, trace context, and operations readiness conventions.
 
 Existing implementation modules remain in `src/lib/` and are re-exported through domain index files where safe. Future subfeatures should add to the matching domain boundary first and move existing implementation files only through small, reviewed refactors.
 
@@ -94,8 +96,9 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 14. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
 15. GitHub Actions CI validates pull requests and branch pushes with Prisma generation, TypeScript, ESLint, tests, production build, and whitespace checks.
 16. Deployment Readiness Review evaluates local, CI, staging, production, live-provider, database, secret, monitoring, rollback, and UAT readiness without deploying.
-17. Priority score ranks task in the executive dashboard.
-18. Daily report generator summarizes active priorities at 8:00 AM local time.
+17. Observability foundation standardizes safe structured logs, redaction, trace context, metrics catalog, and health statuses without connecting a backend.
+18. Priority score ranks task in the executive dashboard.
+19. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Integration Testing Boundary
 
@@ -134,6 +137,21 @@ Subfeature 2.11 adds readiness documentation only. It creates the Deployment Rea
 The review does not deploy, provision staging, provision production, configure hosting, configure secrets, run migrations, connect live Microsoft Graph, connect Outlook, call live AI providers, mutate Source Records, persist review queues, create Task records, or modify external systems.
 
 Current architecture readiness supports future staging planning only. Staging deployment and production deployment remain blocked until the documented readiness gates are satisfied.
+
+## Observability and Operations Boundary
+
+Subfeature 2.12 adds `src/domains/observability/` and supporting documentation.
+
+The implementation provides local contracts and helpers only:
+
+- Structured logging event shape.
+- Redaction utility.
+- Metrics catalog.
+- Trace context helpers.
+- Health readiness statuses.
+- Operations runbook and incident response draft.
+
+It does not configure log shipping, metrics storage, tracing backend, alerting, monitoring vendors, staging infrastructure, production infrastructure, live providers, external mutations, Task persistence, review queues, or deployment.
 
 ## Human Approval Boundary
 

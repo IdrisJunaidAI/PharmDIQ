@@ -4,7 +4,7 @@ import { getHealthSnapshot } from "@/lib/health";
 
 const configuredEnv = {
   NODE_ENV: "test",
-  DATABASE_URL: "postgresql://pharmdiq:secret@db.internal:5432/pharmdiq",
+  DATABASE_URL: "configured-database-url",
   OPENAI_API_KEY: "configured-openai-test-value",
   TOKEN_ENCRYPTION_KEY: "base64-32-byte-test-key-value",
   MICROSOFT_TOKEN_ENCRYPTION_KEY: "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=",
@@ -72,18 +72,25 @@ describe("getHealthSnapshot", () => {
     expect(health.advisoryPipelineSafety.status).toBe("healthy");
     expect(health.humanReviewRouting.status).toBe("configured");
     expect(health.externalMutationProtection.status).toBe("healthy");
+    expect(health.structuredLogging.status).toBe("healthy");
+    expect(health.redactionUtility.status).toBe("healthy");
+    expect(health.metricsCatalog.status).toBe("configured");
+    expect(health.traceContext.status).toBe("configured");
+    expect(health.operationsRunbooks.status).toBe("configured");
+    expect(health.incidentResponseReadiness.status).toBe("placeholder");
+    expect(health.observabilityReadiness.status).toBe("configured");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
     expect(serialized).not.toContain("configured-openai-test-value");
-    expect(serialized).not.toContain("postgresql://");
+    expect(serialized).not.toContain("configured-database-url");
   });
 
   it("reports placeholder and missing configuration safely", () => {
     const health = getHealthSnapshot(
       {
         NODE_ENV: "test",
-        DATABASE_URL: "postgresql://user:password@localhost:5432/pharmdiq",
+        DATABASE_URL: "user:password@placeholder-db",
         MICROSOFT_CLIENT_ID: "replace_with_microsoft_client_id",
         MICROSOFT_SCOPES: configuredEnv.MICROSOFT_SCOPES
       },
@@ -135,6 +142,13 @@ describe("getHealthSnapshot", () => {
     expect(health.advisoryPipelineSafety.status).toBe("healthy");
     expect(health.humanReviewRouting.status).toBe("configured");
     expect(health.externalMutationProtection.status).toBe("healthy");
+    expect(health.structuredLogging.status).toBe("healthy");
+    expect(health.redactionUtility.status).toBe("healthy");
+    expect(health.metricsCatalog.status).toBe("configured");
+    expect(health.traceContext.status).toBe("configured");
+    expect(health.operationsRunbooks.status).toBe("configured");
+    expect(health.incidentResponseReadiness.status).toBe("placeholder");
+    expect(health.observabilityReadiness.status).toBe("configured");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -226,6 +240,13 @@ describe("GET /api/health", () => {
         advisoryPipelineSafety: expect.objectContaining({ status: expect.any(String) }),
         humanReviewRouting: expect.objectContaining({ status: expect.any(String) }),
         externalMutationProtection: expect.objectContaining({ status: expect.any(String) }),
+        structuredLogging: expect.objectContaining({ status: expect.any(String) }),
+        redactionUtility: expect.objectContaining({ status: expect.any(String) }),
+        metricsCatalog: expect.objectContaining({ status: expect.any(String) }),
+        traceContext: expect.objectContaining({ status: expect.any(String) }),
+        operationsRunbooks: expect.objectContaining({ status: expect.any(String) }),
+        incidentResponseReadiness: expect.objectContaining({ status: expect.any(String) }),
+        observabilityReadiness: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

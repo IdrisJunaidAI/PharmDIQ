@@ -7,14 +7,14 @@
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
-| Latest completed subfeature | Subfeature 2.11 Deployment Readiness Review |
-| Current milestone | Subfeature 2.12 Observability and Operations Foundation |
-| Current release status | `v0.10.1` Deployment Readiness Review awaiting review |
+| Latest completed subfeature | Subfeature 2.12 Observability and Operations Foundation |
+| Current milestone | Phase 3 Staging Environment planning |
+| Current release status | `v0.10.2` Observability and Operations Foundation awaiting review |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next phase | Subfeature 2.12 Observability and Operations Foundation after approval |
+| Recommended next phase | Phase 3 Staging Environment planning after approval |
 
-This dashboard is an operational quality snapshot after Subfeature 2.11 Deployment Readiness Review. It does not approve staging or production deployment.
+This dashboard is an operational quality snapshot after Subfeature 2.12 Observability and Operations Foundation. It does not approve staging or production deployment.
 
 ## Quality Scorecard
 
@@ -34,6 +34,14 @@ This dashboard is an operational quality snapshot after Subfeature 2.11 Deployme
 | Environment Variable Inventory | Complete | `docs/ENVIRONMENT_VARIABLES.md` | Known variables are documented with local, CI, staging, production, secret, and placeholder status. |
 | Rollback Readiness | Draft | `docs/ROLLBACK_PLAN.md` | Rollback strategy is documented but not validated. |
 | Staging Checklist | Draft | `docs/STAGING_READINESS_CHECKLIST.md` | Staging gates are documented; staging infrastructure is not configured. |
+| Observability Foundation | Complete | `src/domains/observability/` and `docs/OBSERVABILITY_PLAN.md` | Safe local observability contracts exist; no backend is configured. |
+| Structured Logging | Complete | `src/domains/observability/logger.ts` | Structured events are redacted before sink emission. |
+| Redaction Utility | Complete | `src/domains/observability/redaction.ts` | Secret-like keys and values, mailbox bodies, raw provider payloads, and database URLs are redacted. |
+| Metrics Catalog | Complete | `src/domains/observability/metrics.ts` and `docs/MONITORING_METRICS_CATALOG.md` | Metrics are cataloged; no vendor backend is connected. |
+| Traceability | Complete | `src/domains/observability/tracing.ts` and `docs/TRACEABILITY_GUIDE.md` | Request, correlation, workflow, source, candidate, and audit IDs are standardized. |
+| Operations Runbook | Complete | `docs/OPERATIONS_RUNBOOK.md` | Local validation, CI triage, mock/live boundaries, health review, and escalation placeholders are documented. |
+| Incident Response | Draft | `docs/INCIDENT_RESPONSE_PLAN.md` | Incident response is drafted but not validated in staging or production. |
+| Monitoring Readiness | Needs Review | Observability docs and risk register | Foundation exists; runtime logging, metrics, tracing, alerting, and vendor backend are future work. |
 | Build | Healthy | `pnpm build` passed | Next.js production build completed. |
 | Prisma | Healthy | `pnpm prisma generate` passed | Prisma Client generation completed; no schema change in this subfeature. |
 | Security scan | Needs Review | Lightweight secret-pattern scan against touched files passed | No dependency or SAST scanner is configured yet. |
@@ -43,9 +51,9 @@ This dashboard is an operational quality snapshot after Subfeature 2.11 Deployme
 | AI provider safety | Healthy | Mock provider tests and integration tests | No real AI provider calls or API keys are required. |
 | Task persistence safety | Healthy | Integration tests assert no Task records are created or updated | Task persistence remains a future controlled subfeature. |
 | Audit logging safety | Healthy | Audit framework tests and deduplication-to-audit integration tests | Audit events remain in memory only. |
-| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, architecture, testing, SDLC, deployment, and phase docs updated | Documentation is current through Subfeature 2.10. |
-| ADR coverage | Complete | 7 ADRs plus `docs/ADR/README.md` index | ADR index is the architecture catalog entry point. |
-| Health dashboard | Complete | `/api/health` and `/admin/health` include integration and e2e workflow readiness statuses | Health output reports safe statuses only. |
+| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, architecture, testing, SDLC, deployment, and phase docs updated | Documentation is current through Subfeature 2.12. |
+| ADR coverage | Complete | 8 ADRs plus `docs/ADR/README.md` index | ADR index is the architecture catalog entry point. |
+| Health dashboard | Complete | `/api/health` and `/admin/health` include integration, e2e workflow, and observability readiness statuses | Health output reports safe statuses only. |
 | Deployment readiness | Blocked | Deployment readiness section below | Production readiness is No-Go. |
 
 ## Validation Metrics
@@ -57,12 +65,12 @@ Latest validation results for the current repository state:
 | `pnpm prisma generate` | Passed | Prisma Client generated successfully. |
 | `pnpm typecheck` | Passed | TypeScript validation completed with `tsc --noEmit`. |
 | `pnpm lint` | Passed | ESLint completed. |
-| `pnpm test` | Passed | 22 test files passed; 139 tests passed. |
+| `pnpm test` | Passed | 23 test files passed; 146 tests passed. |
 | `pnpm build` | Passed | Next.js production build completed. |
 | `git diff --check` | Passed | No whitespace errors reported. |
 | Lightweight secret-pattern scan | Passed for touched files | No real secret-shaped values found in touched files. |
-| Test file count | 22 | Repository test files under `src/**/*.test.ts`. |
-| Total test count | 139 | Latest Vitest run. |
+| Test file count | 23 | Repository test files under `src/**/*.test.ts`. |
+| Total test count | 146 | Latest Vitest run. |
 | Statement coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Branch coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Performance benchmark | Not Yet Measured | No performance benchmark suite is configured yet. |
@@ -79,6 +87,7 @@ Latest validation results for the current repository state:
 | Domain integration tests | Complete | Verifies Phase 2 domain boundaries across Source Records, AI, Tasks, Audit, and Health. |
 | End to End Workflow Testing | Complete | Covers full advisory workflow traceability, human review routing, failure safety, and no external mutation. |
 | CI validation | Complete | GitHub Actions runs local quality gates on pull requests and branch pushes. |
+| Observability tests | Complete | Covers structured log shape, redaction, trace context, metrics catalog, health output, and no side effects. |
 
 ## Readiness Decision Matrix Summary
 
@@ -96,7 +105,7 @@ Latest validation results for the current repository state:
 | Live AI provider readiness | Needs Review | AI Gateway is mock-first; live provider controls are incomplete. |
 | Database migration readiness | Needs Review | Prisma generate passes; staging and production migration approval are incomplete. |
 | Secrets management readiness | Needs Review | Inventory exists; staging and production secrets are not configured. |
-| Monitoring readiness | Not Started | Health exists; full observability remains future work. |
+| Monitoring readiness | Needs Review | Structured logging, metrics catalog, tracing conventions, and health statuses exist; runtime backend, dashboards, and alerting are not configured. |
 | Rollback readiness | Needs Review | Draft rollback plan exists but is unvalidated. |
 | Client UAT readiness | No-Go | No staging environment or UAT signoff exists. |
 
@@ -162,14 +171,19 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | Document | Status | Notes |
 | --- | --- | --- |
 | `README.md` | Complete | Current project summary, validation commands, and documentation index are maintained. |
-| `CHANGELOG.md` | Complete | Official release history through `v0.10.1`. |
-| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.11. |
+| `CHANGELOG.md` | Complete | Official release history through `v0.10.2`. |
+| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.12. |
 | `docs/PROJECT_CONSTITUTION.md` | Complete | Authoritative governance baseline. No change required for this documentation-only dashboard. |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture, integration testing, e2e workflow testing, and CI validation boundaries. |
 | `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, e2e workflow testing, and readiness security rules. |
 | `docs/SEQUENCE_DIAGRAMS.md` | Complete | Includes Phase 2 workflow, mock-first integration testing, and e2e workflow testing sequence diagrams. |
-| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through Deployment Readiness Review. |
+| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through Observability and Operations Foundation. |
 | `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers, e2e workflow testing, CI validation, readiness review validation, and remaining test expansion. |
+| `docs/OBSERVABILITY_PLAN.md` | Complete | Safe observability strategy and gaps. |
+| `docs/OPERATIONS_RUNBOOK.md` | Complete | Operational triage and validation runbook. |
+| `docs/INCIDENT_RESPONSE_PLAN.md` | Draft | Incident response plan pending staging validation. |
+| `docs/MONITORING_METRICS_CATALOG.md` | Complete | Metrics catalog without backend setup. |
+| `docs/TRACEABILITY_GUIDE.md` | Complete | Trace context and workflow tracing guide. |
 | `docs/DEPLOYMENT_READINESS_REPORT.md` | Complete | Current readiness report and decision matrix. |
 | `docs/RISK_REGISTER.md` | Complete | Current deployment and operational risk register. |
 | `docs/ENVIRONMENT_VARIABLES.md` | Complete | Environment variable inventory. |
@@ -177,7 +191,7 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | `docs/STAGING_READINESS_CHECKLIST.md` | Draft | Staging checklist only; no staging infrastructure created. |
 | `docs/ADR/README.md` | Complete | Architecture catalog entry point with ADR index and architecture timeline. |
 
-ADR count: 7.
+ADR count: 8.
 
 Current ADRs:
 
@@ -188,6 +202,7 @@ Current ADRs:
 - `docs/ADR/0005-ai-gateway-architecture.md`
 - `docs/ADR/0006-task-deduplication-architecture.md`
 - `docs/ADR/0007-audit-logging-framework.md`
+- `docs/ADR/0008-observability-and-operations-foundation.md`
 
 ## Domain Health Summary
 
@@ -202,7 +217,8 @@ Current ADRs:
 | Health | Complete safe health snapshot and admin dashboard | Complete for current scope | Complete | Health checks are configuration/status oriented and do not prove production infrastructure readiness. |
 | Reports | Foundation present | Partial | Partial | Production scheduled report workflows are not complete. |
 | Approvals | Foundation present | Partial | Partial | Review queues and production approval workflows require future hardening. |
-| Testing | Complete unit, integration, end-to-end workflow, CI validation, and readiness review baseline for current Phase 2 scope | Complete for current scope | Complete | Coverage reports and performance benchmarks are not implemented. |
+| Observability | Safe local foundation complete | Complete for current scope | Complete | No runtime log shipping, metrics backend, tracing backend, alerting, or production monitoring vendor configured. |
+| Testing | Complete unit, integration, end-to-end workflow, CI validation, readiness review, and observability baseline for current Phase 2 scope | Complete for current scope | Complete | Coverage reports and performance benchmarks are not implemented. |
 
 ## Current Deployment Readiness
 
@@ -230,19 +246,21 @@ Deployment requires closure of readiness blockers and a future explicit deployme
 - No durable audit persistence.
 - No review queue persistence.
 - No Task persistence.
-- No production monitoring.
+- No production monitoring backend.
 - No production database migration approval.
 - No client UAT.
 - Branch protection enforcement is documented but not configured from code.
 - Staging checklist exists but is not satisfied.
 - Rollback plan exists but is not validated.
+- Incident response plan exists but is not validated.
+- Observability foundation exists but runtime backend is not configured.
 - No measured code coverage percentage yet.
 - No performance benchmark baseline yet.
 
 ## Deployment Blockers
 
 - Branch protection rules are not enforced in repository settings yet.
-- Observability and Operations Foundation not complete.
+- Runtime observability backend not configured.
 - Production secrets not configured.
 - Staging environment not provisioned.
 - Client UAT not complete.
@@ -275,12 +293,11 @@ Passing these checks does not automatically approve deployment. Deployment still
 
 ## Phase 2 Remaining Work
 
-- Subfeature 2.12 Observability and Operations Foundation
 - Phase 3 Staging Environment
 
 ## Go / No-Go Recommendation
 
-Proceeding to Subfeature 2.12 Observability and Operations Foundation is a Go after user review and explicit approval.
+Proceeding to Phase 3 Staging Environment planning is a Conditional Go after user review and explicit approval.
 
 Future staging planning is Conditional Go.
 

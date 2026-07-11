@@ -6,6 +6,7 @@ import {
   getTaskCandidateExtractionHealth,
   getTaskDeduplicationHealth
 } from "@/domains/tasks";
+import { operationalMetricsCatalog } from "@/domains/observability";
 import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryption-service";
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
@@ -78,6 +79,13 @@ export interface HealthSnapshot {
   advisoryPipelineSafety: HealthComponent;
   humanReviewRouting: HealthComponent;
   externalMutationProtection: HealthComponent;
+  structuredLogging: HealthComponent;
+  redactionUtility: HealthComponent;
+  metricsCatalog: HealthComponent;
+  traceContext: HealthComponent;
+  operationsRunbooks: HealthComponent;
+  incidentResponseReadiness: HealthComponent;
+  observabilityReadiness: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -208,6 +216,40 @@ export function getEndToEndWorkflowTestingHealth() {
   };
 }
 
+/** Returns safe health components for observability and operations readiness. */
+export function getObservabilityOperationsHealth() {
+  return {
+    structuredLogging: component(
+      "healthy",
+      "Structured logging contract is available with safe operational fields and no backend dependency."
+    ),
+    redactionUtility: component(
+      "healthy",
+      "Reusable redaction utility protects tokens, secrets, database URLs, mailbox bodies, and raw provider payloads."
+    ),
+    metricsCatalog: component(
+      operationalMetricsCatalog.length > 0 ? "configured" : "unavailable",
+      "Operational metrics catalog is documented in code and does not connect to a vendor backend."
+    ),
+    traceContext: component(
+      "configured",
+      "Trace context conventions connect request IDs, correlation IDs, workflow IDs, source records, task candidates, and audit events."
+    ),
+    operationsRunbooks: component(
+      "configured",
+      "Operations runbook documentation is available for local validation, CI triage, health review, and escalation placeholders."
+    ),
+    incidentResponseReadiness: component(
+      "placeholder",
+      "Incident response plan is drafted but not validated in staging or production."
+    ),
+    observabilityReadiness: component(
+      "configured",
+      "Observability foundation is ready for controlled staging planning; production monitoring remains future work."
+    )
+  };
+}
+
 export function getHealthSnapshot(
   env: Record<string, string | undefined> = process.env,
   now: Date = new Date()
@@ -231,6 +273,7 @@ export function getHealthSnapshot(
   const auditHealth = getAuditFrameworkHealth();
   const integrationTestingHealth = getIntegrationTestingHealth();
   const e2eWorkflowHealth = getEndToEndWorkflowTestingHealth();
+  const observabilityHealth = getObservabilityOperationsHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -284,6 +327,13 @@ export function getHealthSnapshot(
     e2eWorkflowHealth.advisoryPipelineSafety,
     e2eWorkflowHealth.humanReviewRouting,
     e2eWorkflowHealth.externalMutationProtection,
+    observabilityHealth.structuredLogging,
+    observabilityHealth.redactionUtility,
+    observabilityHealth.metricsCatalog,
+    observabilityHealth.traceContext,
+    observabilityHealth.operationsRunbooks,
+    observabilityHealth.incidentResponseReadiness,
+    observabilityHealth.observabilityReadiness,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -341,6 +391,13 @@ export function getHealthSnapshot(
     advisoryPipelineSafety: e2eWorkflowHealth.advisoryPipelineSafety,
     humanReviewRouting: e2eWorkflowHealth.humanReviewRouting,
     externalMutationProtection: e2eWorkflowHealth.externalMutationProtection,
+    structuredLogging: observabilityHealth.structuredLogging,
+    redactionUtility: observabilityHealth.redactionUtility,
+    metricsCatalog: observabilityHealth.metricsCatalog,
+    traceContext: observabilityHealth.traceContext,
+    operationsRunbooks: observabilityHealth.operationsRunbooks,
+    incidentResponseReadiness: observabilityHealth.incidentResponseReadiness,
+    observabilityReadiness: observabilityHealth.observabilityReadiness,
     scheduler,
     buildMetadata,
     overallHealth

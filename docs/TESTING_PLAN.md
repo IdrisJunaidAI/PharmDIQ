@@ -39,6 +39,7 @@ Current automated tests include:
 - End to End Workflow Testing for the full advisory executive intelligence pipeline.
 - CI validation through GitHub Actions.
 - Deployment Readiness Review validation through documentation, risk, environment, rollback, and staging readiness review.
+- Observability foundation validation for structured logging, redaction, trace context, metrics catalog, health output, and no side effects.
 
 Run:
 
@@ -108,6 +109,30 @@ The review summarizes local validation, CI validation, unit tests, integration t
 
 The review does not deploy, create infrastructure, configure secrets, connect live providers, mutate source records, create Task records, or approve production.
 
+## Observability and Operations Foundation
+
+Subfeature 2.12 adds tests for:
+
+- Structured logger event shape.
+- Safe metadata handling.
+- Secret redaction.
+- Authorization header redaction.
+- Token redaction.
+- Database URL redaction.
+- Mailbox body protection.
+- Raw provider payload protection.
+- Trace context creation.
+- Correlation ID preservation.
+- Metrics catalog shape.
+- Health endpoint safe output.
+- No external provider call.
+- No deployment behavior.
+- No Task creation.
+- No Source Record mutation.
+- No secret exposure.
+
+Observability tests are local and do not connect to a monitoring backend.
+
 ## End to End Workflow Testing
 
 Subfeature 2.9.1 adds deterministic end-to-end workflow tests under `src/domains/tests/e2e/`.
@@ -148,6 +173,8 @@ Add coverage for:
 - Future staging smoke tests after a separately approved staging environment exists.
 - Coverage reporting.
 - Performance benchmark reporting.
+- Runtime monitoring backend validation.
+- Incident response tabletop or staging rehearsal.
 
 ## Manual QA
 

@@ -10,6 +10,8 @@ Subfeature 2.10 adds CI validation only. No deployment job, hosting provider dep
 
 Subfeature 2.11 adds the Deployment Readiness Review. It concludes that future staging planning is Conditional Go, staging deployment is No-Go, and production deployment is No-Go.
 
+Subfeature 2.12 adds the Observability and Operations Foundation. It improves staging planning readiness with safe logging, redaction, metrics catalog, trace context, operations runbook, incident response draft, and health statuses, but it does not configure runtime monitoring backends or approve deployment.
+
 Future deployment work still requires explicit user approval before any deployment action.
 
 ## Recommended Platform
@@ -90,6 +92,7 @@ Current readiness decisions are documented in `docs/DEPLOYMENT_READINESS_REPORT.
 - Live Outlook: Needs Review.
 - Live AI provider: Needs Review.
 - Client UAT: No-Go.
+- Runtime monitoring backend: Needs Review.
 
 Supporting documents:
 
@@ -97,6 +100,11 @@ Supporting documents:
 - `docs/ENVIRONMENT_VARIABLES.md`
 - `docs/ROLLBACK_PLAN.md`
 - `docs/STAGING_READINESS_CHECKLIST.md`
+- `docs/OBSERVABILITY_PLAN.md`
+- `docs/OPERATIONS_RUNBOOK.md`
+- `docs/INCIDENT_RESPONSE_PLAN.md`
+- `docs/MONITORING_METRICS_CATALOG.md`
+- `docs/TRACEABILITY_GUIDE.md`
 
 ## Deployment Readiness Report
 

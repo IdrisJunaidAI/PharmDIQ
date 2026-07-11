@@ -306,6 +306,30 @@ Current decisions:
 - Live AI provider readiness: Needs Review.
 - Client UAT readiness: No-Go.
 
+## Subfeature 2.12: Observability and Operations Foundation
+
+Implemented scope:
+
+- Observability domain under `src/domains/observability/`.
+- Structured logging contract with safe event fields and injected sink behavior.
+- Redaction utility for common secret keys, secret-shaped values, database URLs, mailbox bodies, raw provider payloads, and prompt text.
+- Trace context helpers for request IDs, correlation IDs, workflow IDs, Source Record IDs, Task Candidate IDs, and Audit Event IDs.
+- Operational metrics catalog in code and documentation.
+- Health API and admin health dashboard statuses for structured logging, redaction utility, metrics catalog, trace context, operations runbooks, incident response readiness, and observability readiness.
+- Observability Plan, Operations Runbook, Incident Response Plan, Monitoring Metrics Catalog, Traceability Guide, and ADR 0008.
+- Tests for redaction, structured logging, trace context, metrics catalog, health output, and no source metadata mutation.
+
+Subfeature 2.12 does not configure a runtime logging backend, metrics backend, distributed tracing backend, error monitoring vendor, alerting, staging infrastructure, production infrastructure, hosting provider, production secrets, live Microsoft Graph access, live Outlook access, live AI provider access, Task records, review queues, Source Record mutations, Outlook mutations, calendar mutations, email sending, database migrations, or deployment.
+
+Current decisions:
+
+- Observability foundation readiness: Go for controlled local and staging-planning use.
+- Runtime monitoring backend readiness: Needs Review.
+- Incident response readiness: Draft and unvalidated.
+- Future staging planning: Conditional Go after user approval.
+- Staging deployment readiness: No-Go.
+- Production deployment readiness: No-Go.
+
 ## Security Rules
 
 - Do not send emails.
@@ -325,6 +349,8 @@ Current decisions:
 - Do not deploy from CI/CD validation workflows.
 - Do not add staging or production deployment jobs until the relevant deployment readiness blockers are closed and explicitly approved.
 - Do not include raw provider payloads, prompt text, mailbox bodies, credentials, OAuth material, authorization headers, encryption keys, access tokens, or refresh tokens in audit events.
+- Do not include raw provider payloads, prompt text, mailbox bodies, credentials, OAuth material, authorization headers, encryption keys, access tokens, refresh tokens, database URLs, or client secrets in logs.
+- Do not connect a runtime observability backend until a separately approved staging or production monitoring phase.
 - Do not allow confidence bands to bypass human review, business validation, source evidence requirements, or future approval workflows.
 - Do not expose access tokens or refresh tokens in logs, frontend, browser storage, or API responses.
 - Use environment variables only for credentials.

@@ -2,7 +2,7 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, GitHub Actions CI validation, Deployment Readiness Review documentation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, GitHub Actions CI validation, Deployment Readiness Review documentation, Observability and Operations Foundation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
@@ -20,6 +20,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
 - Deployment Readiness Review, risk register, environment variable inventory, rollback plan draft, and staging readiness checklist.
+- Observability domain with structured logging, redaction, metrics catalog, trace context helpers, operations runbook, incident response plan, and safe health statuses.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 
 ## Technology Stack
@@ -39,6 +40,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Mock-first Phase 2 Integration Testing Framework
 - Mock-first End to End Workflow Testing harness
 - GitHub Actions CI validation pipeline
+- Safe Observability and Operations Foundation
 - Microsoft Graph Client SDK, Outlook email retrieval service, Zoom, and Twilio connector scaffolds
 
 ## Local Setup
@@ -130,6 +132,21 @@ Subfeature 2.11 adds a formal Deployment Readiness Review. The review concludes:
 
 No deployment occurred.
 
+## Observability and Operations
+
+Subfeature 2.12 adds a safe observability foundation:
+
+- Structured logging contract.
+- Secret and payload redaction utility.
+- Metrics catalog.
+- Trace context helpers.
+- Health statuses for observability readiness.
+- Operations runbook.
+- Incident response plan.
+- Traceability guide.
+
+No monitoring vendor, metrics backend, log shipper, tracing backend, staging infrastructure, production infrastructure, or deployment was configured.
+
 ## Health Check
 
 Run the app locally and open `http://localhost:3000/admin/health` for safe internal diagnostics. The backing API is available at `GET /api/health` and reports only safe configured, missing, placeholder, mock, mocked, healthy, or unavailable status values.
@@ -195,6 +212,11 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Environment Variable Inventory](docs/ENVIRONMENT_VARIABLES.md)
 - [Rollback Plan](docs/ROLLBACK_PLAN.md)
 - [Staging Readiness Checklist](docs/STAGING_READINESS_CHECKLIST.md)
+- [Observability Plan](docs/OBSERVABILITY_PLAN.md)
+- [Operations Runbook](docs/OPERATIONS_RUNBOOK.md)
+- [Incident Response Plan](docs/INCIDENT_RESPONSE_PLAN.md)
+- [Monitoring Metrics Catalog](docs/MONITORING_METRICS_CATALOG.md)
+- [Traceability Guide](docs/TRACEABILITY_GUIDE.md)
 - [ADR Index and Architecture Catalog](docs/ADR/README.md)
 - [Domain Model](docs/DOMAIN_MODEL.md)
 - [Security Model](docs/SECURITY_MODEL.md)
@@ -214,17 +236,19 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [ADR 0005 AI Gateway Architecture](docs/ADR/0005-ai-gateway-architecture.md)
 - [ADR 0006 Task Deduplication Architecture](docs/ADR/0006-task-deduplication-architecture.md)
 - [ADR 0007 Audit Logging Framework](docs/ADR/0007-audit-logging-framework.md)
+- [ADR 0008 Observability and Operations Foundation](docs/ADR/0008-observability-and-operations-foundation.md)
 
 ## Roadmap
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.11 Deployment Readiness Review. Next controlled subfeature: 2.12 Observability and Operations Foundation.
-2. Phase 3: Teams meeting ingestion and action item extraction.
-3. Phase 4: Zoom meeting and transcript ingestion.
-4. Phase 5: SMS and call log ingestion.
-5. Phase 6: AI extraction, deduplication, scoring, and progressive task memory.
-6. Phase 7: Scheduled 8:00 AM daily report generation.
-7. Phase 8: Approval workflow for draft external actions.
-8. Phase 9: Audit hardening, encrypted tokens, monitoring, and production deployment.
-9. Phase 10: Multi-company founder support.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.12 Observability and Operations Foundation.
+2. Phase 3: Staging Environment planning after explicit approval.
+3. Phase 4: Teams meeting ingestion and action item extraction.
+4. Phase 5: Zoom meeting and transcript ingestion.
+5. Phase 6: SMS and call log ingestion.
+6. Phase 7: AI extraction, deduplication, scoring, and progressive task memory.
+7. Phase 8: Scheduled 8:00 AM daily report generation.
+8. Phase 9: Approval workflow for draft external actions.
+9. Phase 10: Audit hardening, encrypted tokens, monitoring, and production deployment.
+10. Phase 11: Multi-company founder support.

@@ -218,6 +218,19 @@ Production deployment remains No-Go.
 
 Future staging planning is Conditional Go, but staging deployment remains No-Go until staging secrets, database, monitoring, rollback validation, and approval gates are complete.
 
+## Observability Security Rules
+
+Subfeature 2.12 adds safe observability utilities.
+
+Security rules:
+
+- Redact authorization headers, tokens, API keys, client secrets, passwords, database URLs, encryption keys, mailbox bodies, raw Microsoft Graph payloads, raw AI provider payloads, and prompt text before log emission.
+- Use injected log sinks only; do not configure production log shipping in this subfeature.
+- Keep metrics free of mailbox contents, raw provider payloads, prompts, tokens, client identifiers, and patient or client-identifying content.
+- Use request IDs and correlation IDs for traceability without exposing sensitive payloads.
+- Do not connect monitoring vendors, live providers, staging, production, or external systems.
+- Do not create Task records, persist review queues, mutate Source Records, or mutate Outlook.
+
 ## Production Hardening
 
 Before production use:

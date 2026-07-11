@@ -24,11 +24,51 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Deployment Readiness Review.
+- Awaiting review of Observability and Operations Foundation.
 
 ### Next Milestone
 
-- v0.10.2: Observability and Operations Foundation after approval.
+- v0.10.3: Phase 3 Staging Environment planning after approval.
+
+## [0.10.2] - 2026-07-11
+
+### Added
+
+- Observability domain under `src/domains/observability/`.
+- Safe structured logging contract with injected sink behavior.
+- Reusable redaction utility for secrets, tokens, database URLs, mailbox bodies, raw provider payloads, and prompt text.
+- Operational metrics catalog in code and documentation.
+- Trace context helpers for request, correlation, workflow, source record, task candidate, and audit event IDs.
+- Health API and admin health dashboard statuses for structured logging, redaction, metrics catalog, trace context, operations runbooks, incident response readiness, and observability readiness.
+- Observability Plan, Operations Runbook, Incident Response Plan, Monitoring Metrics Catalog, Traceability Guide, and ADR 0008.
+- Tests for logger shape, safe metadata, redaction, trace context, metrics catalog, and health output.
+
+### Changed
+
+- Updated README, Development Log, Quality Dashboard, Risk Register, Deployment Readiness Report, Deployment Plan, SDLC Governance, Testing Plan, Technical Architecture, Security Model, Phase 2 documentation, and ADR Index for observability readiness.
+
+### Security
+
+- Observability utilities redact common secret keys and secret-shaped values before log emission.
+- No production monitoring vendor, staging infrastructure, production infrastructure, production secrets, live providers, client credentials, Task persistence, review queue persistence, Source Record mutation, external mutation, or deployment was added.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff --check`, and a lightweight secret-pattern scan against touched files locally.
+- Latest test run passed with 23 test files and 146 tests.
+
+### Status
+
+- Ready for review.
+- Observability and operations foundation is safe and local.
+- Future staging planning remains Conditional Go.
+- Staging deployment is No-Go.
+- Production deployment is No-Go.
+- Not deployed.
+
+### Next Milestone
+
+- v0.10.3: Phase 3 Staging Environment planning after approval.
 
 ## [0.10.1] - 2026-07-11
 
