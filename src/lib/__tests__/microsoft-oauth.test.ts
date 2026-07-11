@@ -49,6 +49,16 @@ describe("Microsoft OAuth configuration", () => {
     expect(validation.forbiddenScopes).toEqual(["Mail.Send", "Calendars.ReadWrite"]);
   });
 
+  it("rejects every Microsoft scope outside the approved read-only allowlist", () => {
+    const validation = validateMicrosoftOAuthEnv({
+      ...validEnv,
+      MICROSOFT_SCOPES: `${validEnv.MICROSOFT_SCOPES} Mail.Send.Shared User.ReadWrite .default`
+    });
+
+    expect(validation.ok).toBe(false);
+    expect(validation.forbiddenScopes).toEqual(["Mail.Send.Shared", "User.ReadWrite", ".default"]);
+  });
+
   it("builds a least-privilege Microsoft authorization URL", () => {
     const url = new URL(
       buildMicrosoftOAuthUrl(getMicrosoftOAuthConfig(validEnv), {
