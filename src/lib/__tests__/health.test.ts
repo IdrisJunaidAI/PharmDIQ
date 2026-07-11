@@ -67,6 +67,11 @@ describe("getHealthSnapshot", () => {
     expect(health.integrationFixtures.status).toBe("configured");
     expect(health.domainIntegrationCoverage.status).toBe("configured");
     expect(health.securityBoundaryCoverage.status).toBe("configured");
+    expect(health.endToEndWorkflowTesting.status).toBe("healthy");
+    expect(health.workflowTraceability.status).toBe("configured");
+    expect(health.advisoryPipelineSafety.status).toBe("healthy");
+    expect(health.humanReviewRouting.status).toBe("configured");
+    expect(health.externalMutationProtection.status).toBe("healthy");
     expect(health.scheduler.status).toBe("placeholder");
     expect(health.overallHealth).toBe("degraded");
     expect(serialized).not.toContain("client-secret");
@@ -125,6 +130,11 @@ describe("getHealthSnapshot", () => {
     expect(health.integrationFixtures.status).toBe("configured");
     expect(health.domainIntegrationCoverage.status).toBe("configured");
     expect(health.securityBoundaryCoverage.status).toBe("configured");
+    expect(health.endToEndWorkflowTesting.status).toBe("healthy");
+    expect(health.workflowTraceability.status).toBe("configured");
+    expect(health.advisoryPipelineSafety.status).toBe("healthy");
+    expect(health.humanReviewRouting.status).toBe("configured");
+    expect(health.externalMutationProtection.status).toBe("healthy");
     expect(health.overallHealth).toBe("degraded");
   });
 
@@ -211,6 +221,11 @@ describe("GET /api/health", () => {
         integrationFixtures: expect.objectContaining({ status: expect.any(String) }),
         domainIntegrationCoverage: expect.objectContaining({ status: expect.any(String) }),
         securityBoundaryCoverage: expect.objectContaining({ status: expect.any(String) }),
+        endToEndWorkflowTesting: expect.objectContaining({ status: expect.any(String) }),
+        workflowTraceability: expect.objectContaining({ status: expect.any(String) }),
+        advisoryPipelineSafety: expect.objectContaining({ status: expect.any(String) }),
+        humanReviewRouting: expect.objectContaining({ status: expect.any(String) }),
+        externalMutationProtection: expect.objectContaining({ status: expect.any(String) }),
         scheduler: expect.objectContaining({ status: expect.any(String) }),
         buildMetadata: expect.objectContaining({ packageVersion: "0.1.0" }),
         overallHealth: expect.any(String)

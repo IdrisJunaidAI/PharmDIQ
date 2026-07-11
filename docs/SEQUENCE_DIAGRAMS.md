@@ -360,3 +360,41 @@ sequenceDiagram
     Tests--xGateway: Assert no live AI call
     Tests--xAudit: Assert no durable audit or review queue persistence
 ```
+
+## L. End to End Advisory Workflow Testing
+
+Subfeature 2.9.1 implements deterministic end-to-end workflow tests for the advisory executive intelligence pipeline. Tests use synthetic fixtures, mock providers, and in-memory services only; they do not call live Microsoft Graph, live AI providers, production databases, Outlook, calendars, email, or deployment systems.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Tests as E2E Test Runner
+    participant Fixtures as Synthetic Workflow Fixtures
+    participant SourceRepo as In-memory Source Repository
+    participant Prompt as Prompt Builder
+    participant Gateway as Controlled Mock AI Gateway
+    participant Extractor as Task Candidate Extractor
+    participant Confidence as Confidence and Explainability
+    participant Dedup as Task Deduplication Engine
+    participant Audit as In-memory Audit Service
+    participant Health as Health API and Dashboard
+    participant External as External Systems
+
+    Tests->>Fixtures: Load happy path, duplicate, update, related, review, security, and failure scenarios
+    Tests->>SourceRepo: Store synthetic Outlook-style source evidence in memory
+    SourceRepo-->>Tests: Immutable Source Record snapshot
+    Tests->>Prompt: Build safe prompt package with source and correlation IDs
+    Prompt-->>Tests: Redacted prompt package
+    Tests->>Gateway: Return deterministic mock Task Candidate output
+    Gateway-->>Extractor: Safe mock response with provider and model metadata
+    Extractor-->>Tests: Advisory Task Candidate only
+    Tests->>Confidence: Evaluate confidence, explainability, business rules, and warnings
+    Confidence-->>Tests: Human review flags and in-memory trace metadata
+    Tests->>Dedup: Evaluate advisory deduplication outcome
+    Dedup-->>Tests: New, duplicate, update, related, or review outcome in memory
+    Tests->>Audit: Build, validate, and accept workflow audit events in memory
+    Audit-->>Tests: Audit event IDs and in_memory acceptance
+    Tests->>Health: Verify e2e readiness statuses
+    Health-->>Tests: Safe status values only
+    Tests--xExternal: Assert no Microsoft Graph, Outlook, calendar, email, live AI, Task persistence, review queue, or deployment mutation
+```

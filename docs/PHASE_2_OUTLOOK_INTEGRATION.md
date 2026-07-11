@@ -20,9 +20,12 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 12. Integration testing.
 13. Repository quality dashboard.
 14. End to end workflow testing.
-15. Outlook calendar ingestion.
-16. Integration UI updates.
-17. Documentation cleanup and Phase 2 completion report.
+15. CI/CD pipeline.
+16. Deployment readiness review.
+17. Observability and operations foundation.
+18. Outlook calendar ingestion.
+19. Integration UI updates.
+20. Documentation cleanup and Phase 2 completion report.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -240,6 +243,19 @@ Implemented scope:
 - Architecture documentation status, domain health summary, quality risks, deployment blockers, quality gate requirements, and Phase 2 remaining-work summary.
 
 Subfeature 2.9.0.1 is documentation-only. It does not implement End to End Workflow Testing, runtime behavior, business logic, APIs, AI behavior, database schema changes, Task records, review queues, Source Record mutation, Outlook mutation, calendar mutation, email sending, Microsoft Graph changes, external system changes, production readiness, or deployment.
+
+## Subfeature 2.9.1: End to End Workflow Testing
+
+Implemented scope:
+
+- Mock-first end-to-end workflow test structure under `src/domains/tests/e2e/`.
+- Deterministic e2e fixtures for synthetic Outlook-style source evidence, Task Candidate outputs, task-like records, unsafe markers, and controlled failure scenarios.
+- E2E workflow harness that runs Source Record storage, Prompt Builder, mock AI Gateway response handling, Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, in-memory Audit Logging, human review routing, and traceability.
+- Advisory workflow assertions that verify no Task record creation, no Task record updates, no review queue persistence, no Source Record mutation, and no external system mutation.
+- Scenarios for happy path, possible duplicate, possible update, related candidate, human review required, security-boundary rejection, AI failure, invalid task response, confidence failure, deduplication failure, and audit validation failure.
+- Health dashboard fields for End to End Workflow Testing, Workflow Traceability, Advisory Pipeline Safety, Human Review Routing, and External Mutation Protection.
+
+Subfeature 2.9.1 does not implement product functionality, Task creation, Task updates, review queues, durable audit persistence, Outlook mutation, calendar mutation, email sending, live Microsoft Graph calls, live AI provider calls, production credentials, production database usage, staging readiness, production readiness, or deployment.
 
 ## Security Rules
 

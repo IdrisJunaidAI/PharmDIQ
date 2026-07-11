@@ -46,6 +46,7 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - Advisory Task Deduplication Engine for deterministic candidate, source, conversation, and task-like record comparison.
 - Audit Logging Framework for provider-agnostic event contracts, fluent event building, validation, and in-memory audit acceptance.
 - Integration Testing Framework for mock-first cross-domain verification without live providers, external mutation, or persistence side effects.
+- End to End Workflow Testing harness for mock-first advisory workflow validation, traceability, human review routing, and external mutation protection.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.
@@ -88,8 +89,9 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 11. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
 12. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
 13. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
-14. Priority score ranks task in the executive dashboard.
-15. Daily report generator summarizes active priorities at 8:00 AM local time.
+14. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
+15. Priority score ranks task in the executive dashboard.
+16. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Integration Testing Boundary
 
@@ -99,11 +101,19 @@ The framework verifies domain-to-domain behavior across Source Records, Prompt B
 
 Integration tests are not end-to-end workflow tests. They do not create or update Task records, persist review queues, mutate Source Records, call Microsoft Graph, call live AI providers, modify Outlook, modify calendars, send email, or require production credentials.
 
+## End to End Workflow Testing Boundary
+
+Subfeature 2.9.1 adds deterministic end-to-end workflow tests under `src/domains/tests/e2e/`.
+
+The framework validates the full advisory executive intelligence workflow across synthetic Outlook-style source evidence, in-memory Source Record storage, Prompt Builder, mock AI Gateway response handling, Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, in-memory Audit Logging, human review routing, traceability, Health API output, and Admin Health Dashboard visibility.
+
+End to End Workflow tests do not create or update Task records, persist review queues, mutate Source Records, call Microsoft Graph, call live AI providers, modify Outlook, modify calendars, send email, use production credentials, use production databases, or deploy.
+
 ## Repository Quality Dashboard
 
 Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as an evidence-based operational quality snapshot after Integration Testing. It summarizes validation metrics, test layers, integration status, architecture documentation status, domain health, risks, deployment blockers, quality gates, and remaining Phase 2 work.
 
-The Quality Dashboard is documentation-only and does not modify runtime behavior, APIs, business logic, AI behavior, database schema, external integrations, or deployment readiness.
+The Quality Dashboard is documentation-only and is maintained through Subfeature 2.9.1. It does not modify runtime behavior, APIs, business logic, AI behavior, database schema, external integrations, or deployment readiness.
 
 ## Human Approval Boundary
 

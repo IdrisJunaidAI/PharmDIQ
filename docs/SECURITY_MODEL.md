@@ -176,7 +176,21 @@ Security rules:
 - Verify that integration outputs do not expose synthetic unsafe markers.
 - Verify that errors remain typed or safely normalized and preserve request IDs or correlation IDs where available.
 - Verify that integration paths do not create Task records, update Task records, persist review queues, mutate Source Records, modify Outlook, modify calendars, send email, or call external systems.
-- Keep end-to-end workflow testing separate from integration testing until explicitly approved.
+- Keep integration testing and end-to-end workflow testing mock-first until live providers, persistence, and deployment are separately approved.
+
+## End to End Workflow Testing
+
+Subfeature 2.9.1 adds mock-first End to End Workflow Testing for the advisory executive intelligence pipeline. The tests validate workflow behavior from synthetic source evidence through prompt building, mock AI Gateway response handling, Task Candidate Extraction, Confidence and Explainability, Task Deduplication, Audit Logging, human review routing, traceability, and safe health output.
+
+Security rules:
+
+- Use deterministic synthetic fixtures, mock providers, in-memory repositories, and safe placeholders only.
+- Do not require Microsoft tenant access, live Outlook mailbox access, OpenAI keys, Azure keys, Anthropic keys, Gemini keys, production database access, production credentials, or client secrets.
+- Use synthetic unsafe markers only to prove rejection, redaction, or exclusion behavior.
+- Do not expose synthetic unsafe markers, real secrets, OAuth tokens, API keys, authorization headers, encryption keys, mailbox payloads, raw AI provider payloads, or private credential metadata in e2e outputs.
+- Verify happy path, duplicate, update, related, low-confidence, security-boundary, and controlled failure scenarios remain advisory and safely traceable.
+- Verify workflow IDs, request IDs, correlation IDs, source record IDs, task candidate IDs, and audit event IDs are preserved without exposing sensitive payloads.
+- Verify e2e paths do not create Task records, update Task records, persist review queues, mutate Source Records, modify Outlook, modify calendars, send email, call Microsoft Graph, call live AI providers, or deploy.
 
 ## Compliance-Sensitive Categories
 

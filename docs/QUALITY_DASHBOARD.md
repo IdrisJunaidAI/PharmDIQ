@@ -7,14 +7,14 @@
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
-| Latest completed subfeature | Subfeature 2.9 Integration Testing Framework |
-| Current milestone | Subfeature 2.9.0.1 Repository Quality Dashboard |
-| Current release status | `v0.9.4` documentation-only quality dashboard update awaiting review |
+| Latest completed subfeature | Subfeature 2.9.1 End to End Workflow Testing |
+| Current milestone | Subfeature 2.10 CI/CD Pipeline |
+| Current release status | `v0.9.5` End to End Workflow Testing awaiting review |
 | Current deployment status | No-Go |
-| Current Go / No-Go status | Go for Subfeature 2.9.1 only after user review and explicit approval; No-Go for deployment |
-| Recommended next phase | Subfeature 2.9.1 End to End Workflow Testing after approval |
+| Current Go / No-Go status | Go for Subfeature 2.10 only after user review and explicit approval; No-Go for deployment |
+| Recommended next phase | Subfeature 2.10 CI/CD Pipeline after approval |
 
-This dashboard is an operational quality snapshot after Subfeature 2.9 Integration Testing. It is not a production readiness report and does not approve staging or production deployment.
+This dashboard is an operational quality snapshot after Subfeature 2.9.1 End to End Workflow Testing. It is not a production readiness report and does not approve staging or production deployment.
 
 ## Quality Scorecard
 
@@ -24,6 +24,7 @@ This dashboard is an operational quality snapshot after Subfeature 2.9 Integrati
 | ESLint | Healthy | `pnpm lint` passed | ESLint ran against the repository. |
 | Unit tests | Healthy | `pnpm test` passed | Existing unit-oriented tests remain part of the full Vitest suite. |
 | Integration tests | Complete | `src/domains/tests/integration/` contains 6 integration test files | Mock-first integration tests cover Phase 2 domain boundaries. |
+| End to End Workflow Testing | Complete | `src/domains/tests/e2e/` contains workflow fixtures, harness, assertions, and e2e tests | Mock-first e2e tests cover the full advisory executive intelligence pipeline. |
 | Build | Healthy | `pnpm build` passed | Next.js production build completed. |
 | Prisma | Healthy | `pnpm prisma generate` passed | Prisma Client generation completed; no schema change in this subfeature. |
 | Security scan | Needs Review | Lightweight secret-pattern scan against touched files passed | No dependency or SAST scanner is configured yet. |
@@ -33,9 +34,9 @@ This dashboard is an operational quality snapshot after Subfeature 2.9 Integrati
 | AI provider safety | Healthy | Mock provider tests and integration tests | No real AI provider calls or API keys are required. |
 | Task persistence safety | Healthy | Integration tests assert no Task records are created or updated | Task persistence remains a future controlled subfeature. |
 | Audit logging safety | Healthy | Audit framework tests and deduplication-to-audit integration tests | Audit events remain in memory only. |
-| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, architecture, security, testing, sequence, and phase docs updated | Documentation is current through Subfeature 2.9.0.1. |
+| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, architecture, security, testing, sequence, and phase docs updated | Documentation is current through Subfeature 2.9.1. |
 | ADR coverage | Complete | 7 ADRs plus `docs/ADR/README.md` index | ADR index is the architecture catalog entry point. |
-| Health dashboard | Complete | `/api/health` and `/admin/health` include integration readiness statuses | Health output reports safe statuses only. |
+| Health dashboard | Complete | `/api/health` and `/admin/health` include integration and e2e workflow readiness statuses | Health output reports safe statuses only. |
 | Deployment readiness | Blocked | Deployment readiness section below | Production readiness is No-Go. |
 
 ## Validation Metrics
@@ -47,12 +48,12 @@ Latest validation results for the current repository state:
 | `pnpm prisma generate` | Passed | Prisma Client generated successfully. |
 | `pnpm typecheck` | Passed | TypeScript validation completed with `tsc --noEmit`. |
 | `pnpm lint` | Passed | ESLint completed. |
-| `pnpm test` | Passed | 21 test files passed; 128 tests passed. |
+| `pnpm test` | Passed | 22 test files passed; 138 tests passed. |
 | `pnpm build` | Passed | Next.js production build completed. |
 | `git diff --check` | Passed | No whitespace errors reported. |
 | Lightweight secret-pattern scan | Passed for touched files | No real secret-shaped values found in touched files. |
-| Test file count | 21 | Repository test files under `src/**/*.test.ts`. |
-| Total test count | 128 | Latest Vitest run. |
+| Test file count | 22 | Repository test files under `src/**/*.test.ts`. |
+| Total test count | 138 | Latest Vitest run. |
 | Statement coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Branch coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Performance benchmark | Not Yet Measured | No performance benchmark suite is configured yet. |
@@ -67,7 +68,7 @@ Latest validation results for the current repository state:
 | Security boundary tests | Complete | Uses synthetic unsafe markers to verify redaction, rejection, exclusion, and no secret leakage. |
 | Mock provider tests | Complete | Verifies deterministic mock AI provider behavior and no live AI calls. |
 | Domain integration tests | Complete | Verifies Phase 2 domain boundaries across Source Records, AI, Tasks, Audit, and Health. |
-| End to End Workflow Testing | Not Started | Subfeature 2.9.1 is not implemented yet. |
+| End to End Workflow Testing | Complete | Covers full advisory workflow traceability, human review routing, failure safety, and no external mutation. |
 
 ## Integration Testing Status
 
@@ -88,19 +89,36 @@ Subfeature 2.9 Integration Testing is complete and mock-first.
 
 Integration tests do not use live Outlook, live AI providers, production credentials, live Microsoft tenant access, or production databases.
 
+## End to End Workflow Testing Status
+
+Subfeature 2.9.1 End to End Workflow Testing is complete and mock-first.
+
+| Area | Status | Evidence |
+| --- | --- | --- |
+| Workflow harness | Complete | `executeExecutiveIntelligenceWorkflow` runs the advisory pipeline with in-memory dependencies. |
+| E2E fixtures | Complete | Deterministic synthetic source, candidate, task-like, failure, and unsafe-marker fixtures are available. |
+| Happy path | Complete | Tests verify new advisory candidates remain in memory and do not create Tasks. |
+| Human review routing | Complete | Tests verify duplicate, update, related, low-confidence, weak-evidence, and controlled failure paths. |
+| Traceability | Complete | Workflow ID, request ID, correlation ID, source record ID, task candidate ID, and audit event IDs are preserved. |
+| Audit chain | Complete | Prompt, extraction, confidence, explainability, deduplication, and validation events are accepted in memory only. |
+| External mutation protection | Complete | Tests assert no live AI calls, live Microsoft Graph calls, Outlook mutation, calendar mutation, email sending, Task persistence, or review queue persistence. |
+| Health API and Admin Health Dashboard | Complete | E2E readiness statuses are represented in `/api/health` and `/admin/health`. |
+
+End to end workflow tests do not use live Outlook, live AI providers, production credentials, live Microsoft tenant access, production databases, durable audit storage, or deployment systems.
+
 ## Architecture Documentation Status
 
 | Document | Status | Notes |
 | --- | --- | --- |
 | `README.md` | Complete | Current project summary, validation commands, and documentation index are maintained. |
-| `CHANGELOG.md` | Complete | Official release history through `v0.9.4`. |
-| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.9.0.1. |
+| `CHANGELOG.md` | Complete | Official release history through `v0.9.5`. |
+| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed subfeature journal through Subfeature 2.9.1. |
 | `docs/PROJECT_CONSTITUTION.md` | Complete | Authoritative governance baseline. No change required for this documentation-only dashboard. |
-| `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture and integration testing boundary. |
-| `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, and integration testing security rules. |
-| `docs/SEQUENCE_DIAGRAMS.md` | Complete | Includes Phase 2 workflow and mock-first integration testing sequence diagrams. |
-| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through the Repository Quality Dashboard. |
-| `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers and remaining test expansion. |
+| `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture, integration testing boundary, and e2e workflow testing boundary. |
+| `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, and e2e workflow testing security rules. |
+| `docs/SEQUENCE_DIAGRAMS.md` | Complete | Includes Phase 2 workflow, mock-first integration testing, and e2e workflow testing sequence diagrams. |
+| `docs/PHASE_2_OUTLOOK_INTEGRATION.md` | Complete | Phase 2 subfeature status is current through End to End Workflow Testing. |
+| `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers, e2e workflow testing, and remaining test expansion. |
 | `docs/ADR/README.md` | Complete | Architecture catalog entry point with ADR index and architecture timeline. |
 
 ADR count: 7.
@@ -128,7 +146,7 @@ Current ADRs:
 | Health | Complete safe health snapshot and admin dashboard | Complete for current scope | Complete | Health checks are configuration/status oriented and do not prove production infrastructure readiness. |
 | Reports | Foundation present | Partial | Partial | Production scheduled report workflows are not complete. |
 | Approvals | Foundation present | Partial | Partial | Review queues and production approval workflows require future hardening. |
-| Testing | Complete unit and integration baseline for current Phase 2 scope | Complete for current scope | Complete | End-to-end workflow testing, CI/CD, coverage reports, and performance benchmarks are not implemented. |
+| Testing | Complete unit, integration, and end-to-end workflow baseline for current Phase 2 scope | Complete for current scope | Complete | CI/CD, coverage reports, and performance benchmarks are not implemented. |
 
 ## Current Deployment Readiness
 
@@ -158,14 +176,12 @@ Deployment requires a future formal Deployment Readiness Review.
 - No production database migration approval.
 - No client UAT.
 - No CI/CD pipeline yet.
-- No End to End Workflow Testing yet.
 - No formal staging environment readiness check yet.
 - No measured code coverage percentage yet.
 - No performance benchmark baseline yet.
 
 ## Deployment Blockers
 
-- End to End Workflow Testing not complete.
 - CI/CD pipeline not implemented.
 - Deployment Readiness Review not complete.
 - Observability and Operations Foundation not complete.
@@ -200,7 +216,6 @@ Passing these checks does not automatically approve deployment. Deployment still
 
 ## Phase 2 Remaining Work
 
-- Subfeature 2.9.1 End to End Workflow Testing
 - Subfeature 2.10 CI/CD Pipeline
 - Subfeature 2.11 Deployment Readiness Review
 - Subfeature 2.12 Observability and Operations Foundation
@@ -208,6 +223,6 @@ Passing these checks does not automatically approve deployment. Deployment still
 
 ## Go / No-Go Recommendation
 
-Proceeding to Subfeature 2.9.1 End to End Workflow Testing is a Go after user review and explicit approval.
+Proceeding to Subfeature 2.10 CI/CD Pipeline is a Go after user review and explicit approval.
 
 Deployment is No-Go.

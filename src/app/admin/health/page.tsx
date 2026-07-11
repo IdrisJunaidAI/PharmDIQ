@@ -75,6 +75,11 @@ const componentIcons = {
   integrationFixtures: ServerCog,
   domainIntegrationCoverage: Repeat2,
   securityBoundaryCoverage: LockKeyhole,
+  endToEndWorkflowTesting: ShieldCheck,
+  workflowTraceability: Repeat2,
+  advisoryPipelineSafety: ShieldCheck,
+  humanReviewRouting: ServerCog,
+  externalMutationProtection: LockKeyhole,
   scheduler: TimerReset
 };
 
@@ -170,6 +175,11 @@ export default function AdminHealthPage() {
         <HealthCard title="Integration Fixtures" component={health.integrationFixtures} icon="integrationFixtures" />
         <HealthCard title="Domain Integration Coverage" component={health.domainIntegrationCoverage} icon="domainIntegrationCoverage" />
         <HealthCard title="Security Boundary Coverage" component={health.securityBoundaryCoverage} icon="securityBoundaryCoverage" />
+        <HealthCard title="End to End Workflow Testing" component={health.endToEndWorkflowTesting} icon="endToEndWorkflowTesting" />
+        <HealthCard title="Workflow Traceability" component={health.workflowTraceability} icon="workflowTraceability" />
+        <HealthCard title="Advisory Pipeline Safety" component={health.advisoryPipelineSafety} icon="advisoryPipelineSafety" />
+        <HealthCard title="Human Review Routing" component={health.humanReviewRouting} icon="humanReviewRouting" />
+        <HealthCard title="External Mutation Protection" component={health.externalMutationProtection} icon="externalMutationProtection" />
         <HealthCard title="Scheduler" component={health.scheduler} icon="scheduler" />
       </section>
 

@@ -73,6 +73,11 @@ export interface HealthSnapshot {
   integrationFixtures: HealthComponent;
   domainIntegrationCoverage: HealthComponent;
   securityBoundaryCoverage: HealthComponent;
+  endToEndWorkflowTesting: HealthComponent;
+  workflowTraceability: HealthComponent;
+  advisoryPipelineSafety: HealthComponent;
+  humanReviewRouting: HealthComponent;
+  externalMutationProtection: HealthComponent;
   scheduler: HealthComponent;
   buildMetadata: {
     packageVersion: string;
@@ -177,6 +182,32 @@ export function getIntegrationTestingHealth() {
   };
 }
 
+/** Returns safe health components for mock-first end-to-end workflow validation readiness. */
+export function getEndToEndWorkflowTestingHealth() {
+  return {
+    endToEndWorkflowTesting: component(
+      "healthy",
+      "End to End Workflow Testing validates the advisory executive intelligence workflow with mock-only dependencies."
+    ),
+    workflowTraceability: component(
+      "configured",
+      "Workflow traceability preserves request IDs, correlation IDs, source record IDs, task candidate IDs, and audit event IDs."
+    ),
+    advisoryPipelineSafety: component(
+      "healthy",
+      "Advisory pipeline safety verifies final workflow results remain advisory and do not create Tasks."
+    ),
+    humanReviewRouting: component(
+      "configured",
+      "Human review routing is validated for duplicate, update, related, low-confidence, and high-risk advisory outcomes."
+    ),
+    externalMutationProtection: component(
+      "healthy",
+      "External mutation protection verifies Outlook, Microsoft Graph, calendars, email, live AI providers, and production credentials are not used."
+    )
+  };
+}
+
 export function getHealthSnapshot(
   env: Record<string, string | undefined> = process.env,
   now: Date = new Date()
@@ -199,6 +230,7 @@ export function getHealthSnapshot(
   const deduplicationHealth = getTaskDeduplicationHealth();
   const auditHealth = getAuditFrameworkHealth();
   const integrationTestingHealth = getIntegrationTestingHealth();
+  const e2eWorkflowHealth = getEndToEndWorkflowTestingHealth();
   const scheduler = component("placeholder", "Scheduler status is a placeholder until production cron is configured.");
   const buildMetadata = {
     packageVersion: packageJson.version,
@@ -247,6 +279,11 @@ export function getHealthSnapshot(
     integrationTestingHealth.integrationFixtures,
     integrationTestingHealth.domainIntegrationCoverage,
     integrationTestingHealth.securityBoundaryCoverage,
+    e2eWorkflowHealth.endToEndWorkflowTesting,
+    e2eWorkflowHealth.workflowTraceability,
+    e2eWorkflowHealth.advisoryPipelineSafety,
+    e2eWorkflowHealth.humanReviewRouting,
+    e2eWorkflowHealth.externalMutationProtection,
     scheduler
   ];
   const overallHealth: OverallHealthStatus = statuses.every((item) => item.status === "configured")
@@ -299,6 +336,11 @@ export function getHealthSnapshot(
     integrationFixtures: integrationTestingHealth.integrationFixtures,
     domainIntegrationCoverage: integrationTestingHealth.domainIntegrationCoverage,
     securityBoundaryCoverage: integrationTestingHealth.securityBoundaryCoverage,
+    endToEndWorkflowTesting: e2eWorkflowHealth.endToEndWorkflowTesting,
+    workflowTraceability: e2eWorkflowHealth.workflowTraceability,
+    advisoryPipelineSafety: e2eWorkflowHealth.advisoryPipelineSafety,
+    humanReviewRouting: e2eWorkflowHealth.humanReviewRouting,
+    externalMutationProtection: e2eWorkflowHealth.externalMutationProtection,
     scheduler,
     buildMetadata,
     overallHealth

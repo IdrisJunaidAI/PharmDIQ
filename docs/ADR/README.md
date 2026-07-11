@@ -62,7 +62,11 @@ ADR Index and Architecture Catalog
   ↓
 Integration Testing Framework
   ↓
-Future Repository Quality Dashboard
+Repository Quality Dashboard
+  ↓
+End to End Workflow Testing
+  ↓
+Future CI/CD Pipeline
 ```
 
 ## Domain Ownership Catalog
@@ -104,7 +108,7 @@ Supporting domains:
 - Health observes safe readiness across domains without exposing secrets.
 - Reports consume approved task and operational data after persistence exists.
 - Approvals gate future external actions before anything leaves PharmDIQ.
-- Integration tests verify cross-domain boundaries with mock providers and deterministic fixtures before end-to-end workflow testing.
+- Integration and end-to-end workflow tests verify cross-domain boundaries and advisory pipeline behavior with mock providers and deterministic fixtures before live providers, persistence, staging, or production deployment are considered.
 
 ## Architecture Principles
 

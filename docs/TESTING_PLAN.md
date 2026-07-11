@@ -36,6 +36,7 @@ Current automated tests include:
 - Audit Logging Framework.
 - Health API shape and safe configuration output.
 - Phase 2 Integration Testing Framework.
+- End to End Workflow Testing for the full advisory executive intelligence pipeline.
 
 Run:
 
@@ -58,13 +59,32 @@ The integration suite verifies:
 
 The integration suite uses mock providers, in-memory repositories, deterministic fixtures, and safe placeholders only. It does not require live Microsoft, AI provider, Outlook, database, or production credential access.
 
-Integration testing is not end-to-end workflow testing. End-to-end tests should remain a separate controlled subfeature.
+Integration testing remains separate from end-to-end workflow testing. Subfeature 2.9.1 adds the workflow-level validation layer described below.
 
 ## Repository Quality Dashboard
 
 Subfeature 2.9.0.1 adds `docs/QUALITY_DASHBOARD.md` as the current evidence-based quality snapshot after Integration Testing. It records validation results, test counts, integration status, security boundaries, domain health, documentation status, deployment blockers, and remaining quality gates before staging or production can be considered.
 
-The dashboard is documentation-only and does not replace End to End Workflow Testing, CI/CD validation, security review, client UAT, or a formal Deployment Readiness Review.
+The dashboard is documentation-only and does not replace CI/CD validation, security review, client UAT, or a formal Deployment Readiness Review.
+
+## End to End Workflow Testing
+
+Subfeature 2.9.1 adds deterministic end-to-end workflow tests under `src/domains/tests/e2e/`.
+
+The e2e suite verifies:
+
+- Synthetic Outlook-style source evidence to source-record storage in an in-memory repository.
+- Prompt package construction with source IDs and correlation IDs.
+- Controlled mock AI Gateway response handling with no live provider calls.
+- Task Candidate Extraction, validation, and advisory output.
+- Confidence and Explainability evaluation.
+- Advisory Task Deduplication outcomes for new candidates, possible duplicates, possible updates, related candidates, and human review.
+- In-memory Audit Logging for prompt, extraction, confidence, explainability, deduplication, and validation events.
+- Human review routing for low confidence, weak evidence, inferred or missing fields, duplicate/update/related outcomes, and controlled failure paths.
+- Traceability across workflow ID, request ID, correlation ID, source record ID, task candidate ID, and audit event IDs.
+- Health API and Health Dashboard visibility for e2e workflow readiness.
+
+The e2e suite uses mock providers, synthetic fixtures, in-memory repositories, and safe placeholders only. It does not create Task records, persist review queues, mutate Source Records, modify Outlook, modify calendars, send email, call Microsoft Graph, call live AI providers, require production credentials, require production database access, or deploy.
 
 ## Required Test Expansion
 
@@ -79,7 +99,7 @@ Add coverage for:
 - Audit log creation.
 - RBAC permissions.
 - Cron authorization.
-- End-to-end workflow testing after dashboard approval.
+- CI/CD validation.
 
 ## Manual QA
 

@@ -24,11 +24,43 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Awaiting review of Repository Quality Dashboard.
+- Awaiting review of End to End Workflow Testing.
 
 ### Next Milestone
 
-- v0.9.5: End to End Workflow Testing after approval.
+- v0.10.0: CI/CD Pipeline after approval.
+
+## [0.9.5] - 2026-06-30
+
+### Added
+
+- Mock-first End to End Workflow Testing harness under `src/domains/tests/e2e/`.
+- Full advisory executive intelligence workflow coverage from synthetic source evidence through prompt building, mock AI Gateway response handling, Task Candidate Extraction, Confidence and Explainability, Task Deduplication, Audit Logging, human review routing, and traceability.
+- Health diagnostics and dashboard cards for End to End Workflow Testing, Workflow Traceability, Advisory Pipeline Safety, Human Review Routing, and External Mutation Protection.
+
+### Changed
+
+- Updated README, testing plan, quality dashboard, technical architecture, security model, sequence diagrams, Phase 2 documentation, ADR index, and development log for Subfeature 2.9.1.
+
+### Security
+
+- End to end workflow tests use mock providers, synthetic fixtures, in-memory repositories, and safe placeholders only.
+- Tests verify no Task records, review queues, external mutations, live Outlook calls, live Microsoft Graph calls, live AI calls, production credentials, or unsafe payload exposure.
+
+### Validation
+
+- Passed `pnpm prisma generate`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff --check`, and a lightweight secret-pattern scan against touched files.
+- Latest test run passed with 22 test files and 138 tests.
+
+### Status
+
+- Ready for review.
+- End to End Workflow Testing is validation-only and does not create production readiness.
+- Not deployed.
+
+### Next Milestone
+
+- v0.10.0: CI/CD Pipeline after approval.
 
 ## [0.9.4] - 2026-06-30
 
