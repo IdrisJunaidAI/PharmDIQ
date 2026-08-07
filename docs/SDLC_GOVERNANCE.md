@@ -103,7 +103,7 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Phase 2 is closed pending product owner release approval. Do not tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
+Phase 2 remediation and its migration artifact are validated in the working tree, but the artifact is NOT EXECUTED and no database has been post-migration validated. Release closure remains suspended pending an approved remediation commit/new PR head and fresh independent review. Do not execute the migration, merge, tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
 
 ## Release Version Policy
 

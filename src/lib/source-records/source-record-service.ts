@@ -195,21 +195,23 @@ export class SourceRecordPersistenceService {
       transitionSourceRecordStatus("Pending", "Stored", input.correlationId);
 
       const createInput = toCreateInput(input.userId, input.email, input.correlationId);
-      const duplicate = await this.repository.exists({
-        provider: createInput.provider,
-        sourceType: createInput.sourceType,
-        externalId: createInput.externalId,
-        conversationId: createInput.conversationId,
+      const persistence = await this.repository.createSourceRecordIdempotently({
+        sourceRecord: createInput,
         internetMessageId: createInput.metadata?.internetMessageId as string | undefined
       });
 
-      if (duplicate) {
+      if (!persistence.created) {
+        const duplicate = persistence.sourceRecord;
         transitionSourceRecordStatus("Pending", "Duplicate", input.correlationId);
-        await this.repository.updateMetadata(duplicate.id, {
-          ...duplicate.metadata,
-          duplicateDetection: {
-            lastDuplicateCorrelationId: input.correlationId,
-            lastDuplicateDetectedAt: new Date().toISOString()
+        await this.repository.updateMetadata({
+          userId: input.userId,
+          recordId: duplicate.id,
+          metadata: {
+            ...duplicate.metadata,
+            duplicateDetection: {
+              lastDuplicateCorrelationId: input.correlationId,
+              lastDuplicateDetectedAt: new Date().toISOString()
+            }
           }
         });
 
@@ -220,11 +222,9 @@ export class SourceRecordPersistenceService {
         };
       }
 
-      const sourceRecord = await this.repository.createSourceRecord(createInput);
-
       return {
         status: "Stored",
-        sourceRecord,
+        sourceRecord: persistence.sourceRecord,
         metadata: this.resultMetadata(input.correlationId)
       };
     } catch (error) {

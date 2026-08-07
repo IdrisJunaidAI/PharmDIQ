@@ -58,7 +58,7 @@ export interface CreateSourceRecordInput {
 
 /** Query filters for listing source records. */
 export interface ListSourceRecordsInput {
-  userId?: string;
+  userId: string;
   provider?: string;
   sourceType?: string;
   ingestionStatus?: SourceRecordIngestionStatus;
@@ -67,6 +67,7 @@ export interface ListSourceRecordsInput {
 
 /** Duplicate lookup values used before creating source records. */
 export interface SourceRecordDuplicateLookup {
+  userId: string;
   provider: string;
   sourceType: string;
   externalId?: string;
@@ -74,14 +75,69 @@ export interface SourceRecordDuplicateLookup {
   internetMessageId?: string;
 }
 
+/** Atomic repository result for creating evidence or resolving its existing owner-scoped record. */
+export interface SourceRecordIdempotentCreateResult {
+  created: boolean;
+  sourceRecord: SourceRecord;
+}
+
+export interface CreateSourceRecordIdempotentlyInput {
+  sourceRecord: CreateSourceRecordInput;
+  internetMessageId?: string;
+}
+
 /** Provider-agnostic source record repository contract. Records are never deleted. */
 export interface SourceRecordRepository {
   createSourceRecord(input: CreateSourceRecordInput): Promise<SourceRecord>;
-  getSourceRecord(recordId: string): Promise<SourceRecord | null>;
-  updateMetadata(recordId: string, metadata: Record<string, unknown>): Promise<SourceRecord>;
-  listSourceRecords(input?: ListSourceRecordsInput): Promise<SourceRecord[]>;
-  getByConversation(input: { provider: string; sourceType: string; conversationId: string }): Promise<SourceRecord[]>;
+  createSourceRecordIdempotently(
+    input: CreateSourceRecordIdempotentlyInput
+  ): Promise<SourceRecordIdempotentCreateResult>;
+  getSourceRecord(input: { userId: string; recordId: string }): Promise<SourceRecord | null>;
+  updateMetadata(input: {
+    userId: string;
+    recordId: string;
+    metadata: Record<string, unknown>;
+  }): Promise<SourceRecord>;
+  listSourceRecords(input: ListSourceRecordsInput): Promise<SourceRecord[]>;
+  getByConversation(input: {
+    userId: string;
+    provider: string;
+    sourceType: string;
+    conversationId: string;
+  }): Promise<SourceRecord[]>;
   exists(input: SourceRecordDuplicateLookup): Promise<SourceRecord | null>;
+}
+
+class SourceRecordUniqueConflictError extends Error {
+  constructor() {
+    super("Source record identity already exists for this user.");
+    this.name = "SourceRecordUniqueConflictError";
+  }
+}
+
+function duplicateLookupFromCreate(input: CreateSourceRecordIdempotentlyInput): SourceRecordDuplicateLookup {
+  return {
+    userId: input.sourceRecord.userId,
+    provider: input.sourceRecord.provider,
+    sourceType: input.sourceRecord.sourceType,
+    externalId: input.sourceRecord.externalId,
+    conversationId: input.sourceRecord.conversationId,
+    internetMessageId: input.internetMessageId
+  };
+}
+
+function isSourceRecordIdentityUniqueConstraintError(error: unknown) {
+  if (!error || typeof error !== "object" || !("code" in error) || error.code !== "P2002") return false;
+
+  const meta = "meta" in error && error.meta && typeof error.meta === "object" ? error.meta : undefined;
+  const target = meta && "target" in meta ? meta.target : undefined;
+  const identityFields = ["userId", "provider", "sourceType", "externalId"];
+
+  if (Array.isArray(target)) {
+    return target.length === identityFields.length && identityFields.every((field) => target.includes(field));
+  }
+
+  return typeof target === "string" && identityFields.every((field) => target.includes(field));
 }
 
 const prismaStatusByDomain: Record<SourceRecordIngestionStatus, PrismaSourceRecordIngestionStatus> = {
@@ -145,6 +201,15 @@ export class InMemorySourceRecordRepository implements SourceRecordRepository {
   private readonly records = new Map<string, SourceRecord>();
 
   async createSourceRecord(input: CreateSourceRecordInput) {
+    const identityExists = [...this.records.values()].some(
+      (record) =>
+        record.userId === input.userId &&
+        record.provider === input.provider &&
+        record.sourceType === input.sourceType &&
+        record.externalId === input.externalId
+    );
+    if (identityExists) throw new SourceRecordUniqueConflictError();
+
     const now = new Date();
     const record: SourceRecord = {
       id: randomUUID(),
@@ -170,18 +235,33 @@ export class InMemorySourceRecordRepository implements SourceRecordRepository {
     return this.cloneRecord(record);
   }
 
-  async getSourceRecord(recordId: string) {
-    const record = this.records.get(recordId);
-    return record ? this.cloneRecord(record) : null;
+  async createSourceRecordIdempotently(input: CreateSourceRecordIdempotentlyInput) {
+    const lookup = duplicateLookupFromCreate(input);
+    const existing = await this.exists(lookup);
+    if (existing) return { created: false, sourceRecord: existing };
+
+    try {
+      return { created: true, sourceRecord: await this.createSourceRecord(input.sourceRecord) };
+    } catch (error) {
+      if (!(error instanceof SourceRecordUniqueConflictError)) throw error;
+      const concurrent = await this.exists(lookup);
+      if (!concurrent) throw error;
+      return { created: false, sourceRecord: concurrent };
+    }
   }
 
-  async updateMetadata(recordId: string, metadata: Record<string, unknown>) {
-    const record = this.records.get(recordId);
-    if (!record) throw new Error("Source record not found.");
+  async getSourceRecord(input: { userId: string; recordId: string }) {
+    const record = this.records.get(input.recordId);
+    return record?.userId === input.userId ? this.cloneRecord(record) : null;
+  }
+
+  async updateMetadata(input: { userId: string; recordId: string; metadata: Record<string, unknown> }) {
+    const record = this.records.get(input.recordId);
+    if (!record || record.userId !== input.userId) throw new Error("Source record not found for user.");
 
     const updated: SourceRecord = {
       ...record,
-      metadata: cloneMetadata(metadata),
+      metadata: cloneMetadata(input.metadata),
       updatedAt: new Date()
     };
 
@@ -189,10 +269,10 @@ export class InMemorySourceRecordRepository implements SourceRecordRepository {
     return this.cloneRecord(updated);
   }
 
-  async listSourceRecords(input: ListSourceRecordsInput = {}) {
+  async listSourceRecords(input: ListSourceRecordsInput) {
     const limit = input.limit ?? 100;
     return [...this.records.values()]
-      .filter((record) => !input.userId || record.userId === input.userId)
+      .filter((record) => record.userId === input.userId)
       .filter((record) => !input.provider || record.provider === input.provider)
       .filter((record) => !input.sourceType || record.sourceType === input.sourceType)
       .filter((record) => !input.ingestionStatus || record.ingestionStatus === input.ingestionStatus)
@@ -201,10 +281,11 @@ export class InMemorySourceRecordRepository implements SourceRecordRepository {
       .map((record) => this.cloneRecord(record));
   }
 
-  async getByConversation(input: { provider: string; sourceType: string; conversationId: string }) {
+  async getByConversation(input: { userId: string; provider: string; sourceType: string; conversationId: string }) {
     return [...this.records.values()]
       .filter(
         (record) =>
+          record.userId === input.userId &&
           record.provider === input.provider &&
           record.sourceType === input.sourceType &&
           record.conversationId === input.conversationId
@@ -214,7 +295,9 @@ export class InMemorySourceRecordRepository implements SourceRecordRepository {
 
   async exists(input: SourceRecordDuplicateLookup) {
     const record = [...this.records.values()].find((item) => {
-      if (item.provider !== input.provider || item.sourceType !== input.sourceType) return false;
+      if (item.userId !== input.userId || item.provider !== input.provider || item.sourceType !== input.sourceType) {
+        return false;
+      }
       if (input.externalId && item.externalId === input.externalId) return true;
       if (matchesInternetMessageId(item, input.internetMessageId)) return true;
       return Boolean(
@@ -264,23 +347,44 @@ export class PrismaSourceRecordRepository implements SourceRecordRepository {
     return this.rowToRecord(row);
   }
 
-  async getSourceRecord(recordId: string) {
-    const row = await this.prisma.sourceRecord.findUnique({ where: { id: recordId } });
+  async createSourceRecordIdempotently(input: CreateSourceRecordIdempotentlyInput) {
+    const lookup = duplicateLookupFromCreate(input);
+    const existing = await this.exists(lookup);
+    if (existing) return { created: false, sourceRecord: existing };
+
+    try {
+      return { created: true, sourceRecord: await this.createSourceRecord(input.sourceRecord) };
+    } catch (error) {
+      if (!isSourceRecordIdentityUniqueConstraintError(error)) throw error;
+      const concurrent = await this.exists(lookup);
+      if (!concurrent) throw error;
+      return { created: false, sourceRecord: concurrent };
+    }
+  }
+
+  async getSourceRecord(input: { userId: string; recordId: string }) {
+    const row = await this.prisma.sourceRecord.findFirst({
+      where: { id: input.recordId, userId: input.userId }
+    });
     return row ? this.rowToRecord(row) : null;
   }
 
-  async updateMetadata(recordId: string, metadata: Record<string, unknown>) {
-    const row = await this.prisma.sourceRecord.update({
-      where: { id: recordId },
+  async updateMetadata(input: { userId: string; recordId: string; metadata: Record<string, unknown> }) {
+    const result = await this.prisma.sourceRecord.updateMany({
+      where: { id: input.recordId, userId: input.userId },
       data: {
-        metadata: cloneMetadata(metadata) as Prisma.InputJsonValue
+        metadata: cloneMetadata(input.metadata) as Prisma.InputJsonValue
       }
     });
+    if (result.count !== 1) throw new Error("Source record not found for user.");
+
+    const row = await this.prisma.sourceRecord.findUnique({ where: { id: input.recordId } });
+    if (!row || row.userId !== input.userId) throw new Error("Source record not found for user.");
 
     return this.rowToRecord(row);
   }
 
-  async listSourceRecords(input: ListSourceRecordsInput = {}) {
+  async listSourceRecords(input: ListSourceRecordsInput) {
     const rows = await this.prisma.sourceRecord.findMany({
       where: {
         userId: input.userId,
@@ -295,9 +399,10 @@ export class PrismaSourceRecordRepository implements SourceRecordRepository {
     return rows.map((row) => this.rowToRecord(row));
   }
 
-  async getByConversation(input: { provider: string; sourceType: string; conversationId: string }) {
+  async getByConversation(input: { userId: string; provider: string; sourceType: string; conversationId: string }) {
     const rows = await this.prisma.sourceRecord.findMany({
       where: {
+        userId: input.userId,
         provider: input.provider,
         sourceType: input.sourceType,
         conversationId: input.conversationId
@@ -312,7 +417,8 @@ export class PrismaSourceRecordRepository implements SourceRecordRepository {
     const byExternalId = input.externalId
       ? await this.prisma.sourceRecord.findUnique({
           where: {
-            provider_sourceType_externalId: {
+            userId_provider_sourceType_externalId: {
+              userId: input.userId,
               provider: input.provider,
               sourceType: input.sourceType,
               externalId: input.externalId
@@ -327,6 +433,7 @@ export class PrismaSourceRecordRepository implements SourceRecordRepository {
 
     const rows = await this.prisma.sourceRecord.findMany({
       where: {
+        userId: input.userId,
         provider: input.provider,
         sourceType: input.sourceType,
         conversationId: input.conversationId,

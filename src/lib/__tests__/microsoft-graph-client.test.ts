@@ -179,6 +179,67 @@ describe("MicrosoftGraphClient", () => {
     expect(JSON.stringify(logs)).not.toContain("Authorization");
   });
 
+  it("uses a real asynchronous timer for the default retry sleeper", async () => {
+    const repository = await createRepository();
+    vi.useFakeTimers();
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ error: "throttled" }, { status: 429, headers: { "Retry-After": "1" } }))
+      .mockResolvedValueOnce(jsonResponse({ ok: true })) as unknown as typeof fetch;
+    const client = new MicrosoftGraphClient({
+      credentialRepository: repository,
+      fetchImpl,
+      retry: { maxRetries: 1 }
+    });
+
+    const request = client.request<{ ok: boolean }>({
+      userId: "user-1",
+      providerAccountId: "founder@example.test",
+      method: "GET",
+      path: "me",
+      correlationId: "corr-default-sleep"
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(999);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(request).resolves.toMatchObject({ data: { ok: true }, retry: { attempts: 1, throttled: true } });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps exponential retry delays bounded and exhausts retries deterministically", async () => {
+    const repository = await createRepository();
+    const delays: number[] = [];
+    const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({ error: "temporary" }, { status: 503 })) as unknown as typeof fetch;
+    const client = new MicrosoftGraphClient({
+      credentialRepository: repository,
+      fetchImpl,
+      retry: {
+        maxRetries: 3,
+        baseDelayMs: 1000,
+        maxDelayMs: 1500,
+        sleep: async (ms) => {
+          delays.push(ms);
+        }
+      }
+    });
+
+    await expect(
+      client.request({
+        userId: "user-1",
+        providerAccountId: "founder@example.test",
+        method: "GET",
+        path: "me",
+        correlationId: "corr-bounded-retry"
+      })
+    ).rejects.toMatchObject({ statusCode: 503, retryable: true });
+
+    expect(delays).toEqual([1000, 1500, 1500]);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+  });
+
   it("does not retry unsafe methods unless explicitly configured", async () => {
     const repository = await createRepository();
     const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({ error: "temporary" }, { status: 500 })) as unknown as typeof fetch;

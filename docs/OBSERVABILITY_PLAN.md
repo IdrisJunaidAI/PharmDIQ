@@ -56,7 +56,7 @@ Structured logs use a controlled event shape:
 - warnings
 - errors
 
-The logger redacts metadata and error messages before emitting to an injected sink. No external logging backend is configured.
+The logger redacts secret-shaped event messages, warning details, metadata, and error messages before emitting to an injected sink. No external logging backend is configured.
 
 ## Metrics Strategy
 

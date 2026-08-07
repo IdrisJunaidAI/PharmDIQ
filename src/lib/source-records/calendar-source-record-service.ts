@@ -130,28 +130,33 @@ export class CalendarSourceRecordPersistenceService {
       validateCalendarEvent(input.event, input.correlationId);
       transitionSourceRecordStatus("Pending", "Stored", input.correlationId);
       const createInput = toCreateInput(input.userId, input.event, input.correlationId);
-      const duplicate = await this.repository.exists({
-        provider: createInput.provider,
-        sourceType: createInput.sourceType,
-        externalId: createInput.externalId,
-        conversationId: createInput.conversationId
+      const persistence = await this.repository.createSourceRecordIdempotently({
+        sourceRecord: createInput
       });
 
-      if (duplicate) {
+      if (!persistence.created) {
+        const duplicate = persistence.sourceRecord;
         transitionSourceRecordStatus("Pending", "Duplicate", input.correlationId);
-        await this.repository.updateMetadata(duplicate.id, {
-          ...duplicate.metadata,
-          duplicateDetection: {
-            lastDuplicateCorrelationId: input.correlationId,
-            lastDuplicateDetectedAt: new Date().toISOString(),
-            strategy: "calendar-event-occurrence"
+        await this.repository.updateMetadata({
+          userId: input.userId,
+          recordId: duplicate.id,
+          metadata: {
+            ...duplicate.metadata,
+            duplicateDetection: {
+              lastDuplicateCorrelationId: input.correlationId,
+              lastDuplicateDetectedAt: new Date().toISOString(),
+              strategy: "calendar-event-occurrence"
+            }
           }
         });
         return { status: "Duplicate", duplicateOf: duplicate, metadata: this.resultMetadata(input.correlationId) };
       }
 
-      const sourceRecord = await this.repository.createSourceRecord(createInput);
-      return { status: "Stored", sourceRecord, metadata: this.resultMetadata(input.correlationId) };
+      return {
+        status: "Stored",
+        sourceRecord: persistence.sourceRecord,
+        metadata: this.resultMetadata(input.correlationId)
+      };
     } catch (error) {
       const safeError =
         error instanceof SourceRecordPersistenceError

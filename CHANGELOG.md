@@ -6,6 +6,17 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Independent Review Remediation
+
+- Scoped Source Record reads, listings, conversation lookup, duplicate detection, metadata updates, and Task Candidate repository loading by `userId`.
+- Changed Source Record database identity from `(provider, sourceType, externalId)` to `(userId, provider, sourceType, externalId)`; a reviewed database migration artifact and execution approval remain required.
+- Added the reviewed, non-executed PostgreSQL artifact at `prisma/migration-artifacts/20260807000000_scope_source_record_identity_by_user/migration.sql`, with replacement indexes created before old indexes are dropped inside an explicit transaction.
+- Added migration data-compatibility, locking, transaction, rollback, baseline-history, and execution-gate documentation. No database was contacted or modified.
+- Replaced service-level `exists` then `create` behavior with repository-level idempotent creation that treats only matching owner-scoped uniqueness conflicts as duplicates.
+- Added concurrency and cross-user isolation tests for Outlook email and calendar evidence.
+- Corrected the default Microsoft Graph retry sleeper to use bounded asynchronous timers while preserving injected sleepers for tests.
+- Applied secret-shaped string redaction to structured log messages and warning details.
+
 ### Added
 
 - Mock-first, read-only Outlook calendar event retrieval through bounded Microsoft Graph `calendarView` queries.
@@ -29,16 +40,16 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Validation
 
-- Prisma Client generation, TypeScript, ESLint, 25 test files with 161 passing tests, production build, and `git diff --check` passed.
+- Prisma Client generation, TypeScript, ESLint, 25 test files with 174 passing tests, production build, and `git diff --check` passed for the remediation working tree.
 
 ### Status
 
-- Phase 2 is closed pending product owner release approval.
+- Phase 2 remediation and its migration artifact are validated in the working tree. Release closure remains suspended pending an approved remediation commit/new PR head and fresh independent review; migration execution and post-migration database validation remain separately blocked.
 - Live Microsoft tenant validation, calendar writes, automatic Task creation, deployment, and database migrations remain blocked.
 
 ### Next Milestone
 
-- Product owner release approval. Proposed release: `v0.12.0`; no tag has been created.
+- Complete the remediation gate and obtain fresh independent review. Proposed release `v0.12.0` remains blocked; no tag has been created.
 
 ## [0.11.0] - 2026-07-11
 

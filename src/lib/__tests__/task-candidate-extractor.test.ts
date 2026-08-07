@@ -81,6 +81,7 @@ describe("TaskCandidateExtractor", () => {
     const repository = new InMemorySourceRecordRepository();
     const sourceRecord = await createSourceRecord(repository);
     const result = await extractor(repository).extractFromRepository({
+      userId: sourceRecord.userId,
       sourceRecordIds: [sourceRecord.id],
       correlationId: "corr-candidate"
     });
@@ -112,6 +113,19 @@ describe("TaskCandidateExtractor", () => {
         deduplicationStatus: "not_performed"
       })
     );
+  });
+
+  it("cannot load another user's Source Record by identifier", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const sourceRecord = await createSourceRecord(repository, { userId: "user-a" });
+
+    await expect(
+      extractor(repository).extractFromRepository({
+        userId: "user-b",
+        sourceRecordIds: [sourceRecord.id],
+        correlationId: "corr-cross-user"
+      })
+    ).rejects.toMatchObject({ code: "source_record_not_found", sourceRecordId: sourceRecord.id });
   });
 
   it("detects explicit task language", async () => {
@@ -250,13 +264,14 @@ describe("TaskCandidateExtractor", () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
     const sourceRecord = await createSourceRecord(repository);
-    const before = await repository.getSourceRecord(sourceRecord.id);
+    const before = await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id });
 
     const result = await extractor(repository).extractFromRepository({
+      userId: sourceRecord.userId,
       sourceRecordIds: [sourceRecord.id],
       correlationId: "corr-boundary"
     });
-    const after = await repository.getSourceRecord(sourceRecord.id);
+    const after = await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id });
     const candidate = result.candidates[0] as TaskCandidate & { id?: string; taskId?: string };
 
     expect(candidate.id).toBeUndefined();

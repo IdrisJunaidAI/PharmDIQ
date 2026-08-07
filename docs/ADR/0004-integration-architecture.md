@@ -20,6 +20,10 @@ Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic s
 
 Subfeature 2.13 adds a separate Outlook Calendar Retrieval service above the same Microsoft Graph Client SDK. It uses bounded read-only `calendarView` queries, returns provider-neutral metadata-only event previews, and delegates immutable persistence to a calendar-specific Source Record adapter. Calendar occurrence identity combines calendar ID, provider event/occurrence ID, and occurrence start; series master ID is grouping metadata rather than the unique occurrence key.
 
+Independent-review remediation makes `userId` part of every Source Record ownership and provider-identity boundary. The repository owns idempotent creation, uses `(userId, provider, sourceType, externalId)` as the database uniqueness authority, resolves only matching uniqueness conflicts as duplicates, and requires owner context for reads, conversations, listings, and metadata annotations.
+
+The database transition is captured as a reviewed, non-executed standalone SQL artifact under `prisma/migration-artifacts/`. It is intentionally not presented as deployable Prisma migration history because the repository has not established a baseline. Baseline adoption and database execution require separate approval.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.

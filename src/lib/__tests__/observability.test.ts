@@ -134,6 +134,21 @@ describe("structured logger", () => {
     });
     expect(metadata.rawProviderPayload).toEqual({ unsafe: true });
   });
+
+  it("redacts secret-shaped warning messages and warning details", () => {
+    const event = createSafeLogger().warn({
+      message: "Bearer synthetic-warning-message-token",
+      component: "observability",
+      operation: "warning_redaction",
+      warnings: ["Bearer synthetic-warning-detail-token"],
+      metadata: { warningCode: "synthetic_only" }
+    });
+
+    expect(event.message).toBe(REDACTED);
+    expect(event.warnings).toEqual([REDACTED]);
+    expect(JSON.stringify(event)).not.toContain("synthetic-warning-message-token");
+    expect(JSON.stringify(event)).not.toContain("synthetic-warning-detail-token");
+  });
 });
 
 describe("trace context", () => {

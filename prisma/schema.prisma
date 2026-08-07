@@ -316,9 +316,9 @@ model SourceRecord {
 
   tasks           Task[]
 
-  @@unique([provider, sourceType, externalId])
+  @@unique([userId, provider, sourceType, externalId])
   @@index([userId, provider, sourceType])
-  @@index([provider, sourceType, conversationId])
+  @@index([userId, provider, sourceType, conversationId])
   @@index([ingestionStatus])
   @@index([receivedAt])
 }

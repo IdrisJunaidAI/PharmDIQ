@@ -25,7 +25,7 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 17. Observability and operations foundation.
 18. Outlook calendar ingestion.
 19. Integration UI updates. Complete through the Outlook integration card and admin health dashboard evidence delivered across Subfeatures 2.1-2.13.
-20. Documentation cleanup and Phase 2 completion report. Complete; Phase 2 is closed pending product owner release approval.
+20. Documentation cleanup and Phase 2 completion report. Original closure decision is suspended pending independent-review remediation, migration approval, and fresh review.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -360,7 +360,7 @@ Repository history defines the remaining UI requirement only as "Integration UI 
 
 Integration UI reconciliation is complete with a minimal status-representation correction. This conclusion does not mean that live Microsoft access is configured, live validated, or production ready.
 
-The formal completion record is `docs/PHASE_2_COMPLETION_REPORT.md`. Phase 2 is closed pending product owner release approval. Phase 3, staging work, deployment, and live-provider validation remain separately gated.
+The formal completion record is `docs/PHASE_2_COMPLETION_REPORT.md`. Its original closure decision is suspended. Independent-review remediation adds user-scoped Source Record identity and access, concurrency-safe repository creation, real default Graph retry delays, and structured warning redaction. The corrected Source Record constraint has a reviewed artifact that remains NOT EXECUTED; baseline adoption, database execution, and post-migration validation are separate gates. Phase 3, staging work, deployment, release tagging, and live-provider validation remain separately gated.
 
 ## Security Rules
 

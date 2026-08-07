@@ -235,6 +235,43 @@ describe("Calendar Source Record persistence", () => {
     expect(JSON.stringify(records)).not.toContain("private@example.test");
     expect(JSON.stringify(records)).not.toContain("accessToken");
   });
+
+  it("persists one canonical occurrence under concurrent same-user ingestion", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const service = new CalendarSourceRecordPersistenceService(repository);
+    const event = normalizeOutlookCalendarEvent(graphEvent, "primary", new Date("2026-07-10T13:00:00Z"));
+
+    const results = await Promise.all([
+      service.persistCalendarEvent({ userId: "user-1", event, correlationId: "corr-a" }),
+      service.persistCalendarEvent({ userId: "user-1", event, correlationId: "corr-b" })
+    ]);
+    const records = await repository.listSourceRecords({
+      userId: "user-1",
+      sourceType: OUTLOOK_CALENDAR_SOURCE_TYPE
+    });
+
+    expect(results.map((result) => result.status).sort()).toEqual(["Duplicate", "Stored"]);
+    expect(records).toHaveLength(1);
+    expect(results.find((result) => result.status === "Duplicate")?.duplicateOf?.userId).toBe("user-1");
+  });
+
+  it("isolates identical calendar occurrence identities for different users", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const service = new CalendarSourceRecordPersistenceService(repository);
+    const event = normalizeOutlookCalendarEvent(graphEvent, "primary", new Date("2026-07-10T13:00:00Z"));
+
+    const [userA, userB] = await Promise.all([
+      service.persistCalendarEvent({ userId: "user-a", event, correlationId: "corr-a" }),
+      service.persistCalendarEvent({ userId: "user-b", event, correlationId: "corr-b" })
+    ]);
+
+    expect(userA.status).toBe("Stored");
+    expect(userB.status).toBe("Stored");
+    expect(userA.sourceRecord?.externalId).toBe(userB.sourceRecord?.externalId);
+    expect(userA.sourceRecord?.id).not.toBe(userB.sourceRecord?.id);
+    await expect(repository.listSourceRecords({ userId: "user-a" })).resolves.toHaveLength(1);
+    await expect(repository.listSourceRecords({ userId: "user-b" })).resolves.toHaveLength(1);
+  });
 });
 
 describe("Calendar health and API", () => {

@@ -28,6 +28,8 @@ Current automated tests include:
 - Microsoft Graph client safety, retry, pagination, and typed errors.
 - Outlook email preview retrieval in mock mode.
 - Source Record persistence and duplicate handling.
+- Cross-user Source Record read, conversation, duplicate, metadata ownership, email identity, and calendar occurrence isolation.
+- Concurrent email and calendar idempotency, owner-scoped uniqueness-conflict translation, and different-user identity collisions.
 - AI Gateway mock provider and provider registry behavior.
 - Prompt Builder sanitization, versioning, and validation.
 - AI Task Candidate Extraction.
@@ -40,6 +42,8 @@ Current automated tests include:
 - CI validation through GitHub Actions.
 - Deployment Readiness Review validation through documentation, risk, environment, rollback, and staging readiness review.
 - Observability foundation validation for structured logging, redaction, trace context, metrics catalog, health output, and no side effects.
+- Default and injected Graph retry delays, bounded retry exhaustion, `Retry-After`, and structured warning redaction.
+- Schema-to-schema migration SQL review for exact Source Record index names and operations, without datasource access or migration execution.
 
 Run:
 

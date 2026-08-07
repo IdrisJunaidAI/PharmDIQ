@@ -6,7 +6,7 @@ Phase 2 establishes safe Microsoft Graph foundations for read-only Outlook email
 
 ## 2. Completion Decision
 
-Phase 2 implementation, Integration UI representation, documentation, and non-live validation requirements are complete. The visible UI already satisfied the documented requirement; the completion review corrected one stale Phase 2.1-only Microsoft status API description without changing provider behavior or page design. Phase 2 is closed pending product owner release approval.
+The original Phase 2 closure decision is suspended for release purposes. Independent review of PR #1 at `dd5fe4db67989a858d7c9bb652507aec27c00bed` identified tenant-isolation, concurrent-idempotency, Graph retry, and structured-warning redaction defects. The corrections and owner-scoped migration artifact are implemented and validated in the working tree. The artifact has been reviewed but not executed, and no database has been post-migration validated. Phase 2 remains blocked pending an approved remediation commit/new PR head and fresh independent review; database execution remains a separate gate.
 
 This decision means **implemented and mock validated**. It does not mean live validated, deployed, or production ready.
 
@@ -55,7 +55,7 @@ The repository implements bounded Microsoft Graph `calendarView` retrieval with 
 
 ## 7. Source Record Behavior
 
-Email and calendar evidence can be normalized into immutable Source Records. Duplicate handling is deterministic and idempotent. Calendar occurrence identity combines calendar ID, provider event or occurrence ID, and occurrence start; series-master identity is grouping metadata. The existing generic Source Record schema supported Phase 2 without a schema change or migration.
+Email and calendar evidence can be normalized into immutable Source Records. Independent-review remediation scopes reads, listings, conversations, duplicate identity, metadata updates, and extraction loads by `userId`. Repository-level idempotent creation uses the owner-scoped database uniqueness constraint as the concurrency authority. Calendar occurrence identity combines calendar ID, provider event or occurrence ID, and occurrence start; series-master identity is grouping metadata. The corrected constraint requires a reviewed database migration before database-backed use.
 
 ## 8. AI Gateway and Advisory Foundations
 
@@ -82,7 +82,7 @@ The Phase 2 completion gate passed:
 - `pnpm prisma generate`
 - `pnpm typecheck`
 - `pnpm lint`
-- `pnpm test`: 25 test files and 161 tests passed
+- `pnpm test`: 25 test files and 174 tests passed in the remediation working tree
 - `pnpm build`
 - `git diff --check`
 - Focused secret-pattern scan of tracked changes
@@ -198,9 +198,9 @@ Staging is an engineering and release-readiness gate, not a numbered product pha
 
 ## 26. Go / No-Go Recommendation
 
-**Phase 2 closure is approved; product owner release approval remains pending.**
+**Phase 2 release closure is suspended; the validated remediation and non-executed migration artifact require an approved commit/new PR head and fresh independent review.**
 
-After closure, the proposed next action is to separately authorize the engineering and release-readiness gate needed for staging planning. Phase 3 Teams remains the next product phase, but neither workstream is authorized by this report. Deployment, live-provider validation, release tagging, and Phase 3 implementation remain blocked pending explicit approval.
+The immediate next action is to complete the remediation gate, create a separately approved remediation commit and PR head, and obtain fresh independent review. Engineering readiness work, deployment, live-provider validation, release tagging, and Phase 3 implementation remain blocked.
 
 ## Readiness Classification
 

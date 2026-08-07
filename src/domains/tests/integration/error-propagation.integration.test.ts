@@ -138,7 +138,9 @@ describe("Error propagation integration", () => {
 
     const repository = new InMemorySourceRecordRepository();
     const sourceRecord = await repository.createSourceRecord(createSourceRecordInputFixture());
-    const before = sourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const before = sourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
     const extractor = new TaskCandidateExtractor({
       repository,
       aiGateway: invalidJsonGateway(),
@@ -185,7 +187,9 @@ describe("Error propagation integration", () => {
       },
       integrationTestNow
     );
-    const after = sourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const after = sourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
 
     expect(capturedErrors.map((error) => (error instanceof Error ? error.name : "UnknownError"))).toEqual(
       expect.arrayContaining([

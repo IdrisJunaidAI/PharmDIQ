@@ -8,13 +8,13 @@
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
 | Latest completed subfeature | Subfeature 2.13 Outlook Calendar Ingestion; Integration UI reconciliation completed from existing evidence |
-| Current milestone | Product owner release approval |
-| Current release status | Unreleased Phase 2 completion; proposed release `v0.12.0` |
+| Current milestone | Independent-review remediation gate |
+| Current release status | Remediation and migration artifact validated; commit and fresh review pending; proposed `v0.12.0` blocked |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Evaluate and authorize the Engineering and Release-Readiness Gate separately before deciding when to begin Phase 3 Teams |
+| Recommended next action | Approve the remediation commit/new PR head, then obtain fresh independent review; keep database execution separately blocked |
 
-This dashboard is the operational quality snapshot at the Phase 2 completion gate. It does not approve staging or production deployment.
+This dashboard is the operational quality snapshot at the Phase 2 independent-review remediation gate. It does not approve release, staging, or production deployment.
 
 ## Quality Scorecard
 
@@ -66,12 +66,12 @@ Latest validation results for the current repository state:
 | `pnpm prisma generate` | Passed | Prisma Client generated successfully. |
 | `pnpm typecheck` | Passed | TypeScript validation completed with `tsc --noEmit`. |
 | `pnpm lint` | Passed | ESLint completed. |
-| `pnpm test` | Passed | 25 test files passed; 161 tests passed. |
+| `pnpm test` | Passed | 25 test files passed; 174 tests passed in the remediation working tree. |
 | `pnpm build` | Passed | Next.js production build completed. |
 | `git diff --check` | Passed | No whitespace errors reported. |
 | Lightweight secret-pattern scan | Passed for touched files | No real secret-shaped values found in touched files. |
 | Test file count | 25 | Repository test files under `src/**/*.test.ts`. |
-| Total test count | 161 | Latest Vitest run across 25 files. |
+| Total test count | 174 | Latest Vitest run across 25 files. |
 | Statement coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Branch coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Performance benchmark | Not Yet Measured | No performance benchmark suite is configured yet. |
@@ -295,11 +295,14 @@ Passing these checks does not automatically approve deployment. Deployment still
 
 ## Phase 2 Remaining Work
 
-- Product owner release approval if `v0.12.0` is approved.
+- Approve a future Prisma baseline and controlled database execution plan for the owner-scoped Source Record constraint.
+- Preserve the reviewed artifact as NOT EXECUTED until a baseline and controlled database execution plan are approved.
+- Approve the remediation commit and push after validation.
+- Obtain a fresh independent review against the resulting PR head.
 
 ## Go / No-Go Recommendation
 
-Phase 2 is closed pending product owner release approval. Integration UI reconciliation, documentation cleanup, and the formal completion report are complete.
+Phase 2 implementation, remediation, and migration artifact validation are complete in the working tree. Release closure remains suspended pending an approved commit/new PR head and fresh independent review. Migration execution and database validation remain separate blocked gates.
 
 Future engineering readiness planning is Conditional Go only after separate approval.
 

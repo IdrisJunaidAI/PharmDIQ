@@ -1,8 +1,11 @@
 import { readFileSync } from "fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { NormalizedOutlookEmail, OutlookEmailRetrievalResult } from "@/lib/integrations/outlook-email-retrieval";
 import { OUTLOOK_EMAIL_SOURCE_TYPE, OUTLOOK_MESSAGE_SELECT_FIELDS } from "@/lib/integrations/outlook-email-retrieval";
-import { InMemorySourceRecordRepository } from "@/lib/source-records/source-record-repository";
+import {
+  InMemorySourceRecordRepository,
+  PrismaSourceRecordRepository
+} from "@/lib/source-records/source-record-repository";
 import {
   canTransitionSourceRecordStatus,
   SourceRecordPersistenceError,
@@ -55,9 +58,10 @@ describe("SourceRecordRepository", () => {
       ingestionStatus: "Stored"
     });
 
-    const loaded = await repository.getSourceRecord(record.id);
+    const loaded = await repository.getSourceRecord({ userId: "user-1", recordId: record.id });
     const listed = await repository.listSourceRecords({ userId: "user-1" });
     const conversation = await repository.getByConversation({
+      userId: "user-1",
       provider: "MICROSOFT_GRAPH",
       sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
       conversationId: "conversation-1"
@@ -85,9 +89,13 @@ describe("SourceRecordRepository", () => {
       ingestionStatus: "Stored"
     });
 
-    const updated = await repository.updateMetadata(record.id, {
-      ...record.metadata,
-      duplicateDetection: { lastDuplicateCorrelationId: "corr-duplicate" }
+    const updated = await repository.updateMetadata({
+      userId: "user-1",
+      recordId: record.id,
+      metadata: {
+        ...record.metadata,
+        duplicateDetection: { lastDuplicateCorrelationId: "corr-duplicate" }
+      }
     });
 
     expect(updated.title).toBe("Original title");
@@ -115,6 +123,7 @@ describe("SourceRecordRepository", () => {
 
     await expect(
       repository.exists({
+        userId: "user-1",
         provider: "MICROSOFT_GRAPH",
         sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
         externalId: "message-1"
@@ -123,6 +132,7 @@ describe("SourceRecordRepository", () => {
 
     await expect(
       repository.exists({
+        userId: "user-1",
         provider: "MICROSOFT_GRAPH",
         sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
         externalId: "different-message-id",
@@ -130,6 +140,140 @@ describe("SourceRecordRepository", () => {
         internetMessageId: "<message-1@example.test>"
       })
     ).resolves.toMatchObject({ externalId: "message-1" });
+  });
+
+  it("isolates duplicate, conversation, and metadata ownership by user", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const userA = await repository.createSourceRecord({
+      userId: "user-a",
+      provider: "MICROSOFT_GRAPH",
+      sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+      externalId: "shared-provider-id",
+      conversationId: "shared-conversation",
+      title: "User A evidence",
+      ingestionStatus: "Stored"
+    });
+    const userB = await repository.createSourceRecord({
+      userId: "user-b",
+      provider: "MICROSOFT_GRAPH",
+      sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+      externalId: "shared-provider-id",
+      conversationId: "shared-conversation",
+      title: "User B evidence",
+      ingestionStatus: "Stored"
+    });
+
+    await expect(
+      repository.exists({
+        userId: "user-a",
+        provider: "MICROSOFT_GRAPH",
+        sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+        externalId: "shared-provider-id"
+      })
+    ).resolves.toMatchObject({ id: userA.id, userId: "user-a" });
+    await expect(
+      repository.getByConversation({
+        userId: "user-b",
+        provider: "MICROSOFT_GRAPH",
+        sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+        conversationId: "shared-conversation"
+      })
+    ).resolves.toEqual([expect.objectContaining({ id: userB.id, userId: "user-b" })]);
+    await expect(
+      repository.updateMetadata({ userId: "user-a", recordId: userB.id, metadata: { unsafe: true } })
+    ).rejects.toThrow("Source record not found for user.");
+    await expect(repository.getSourceRecord({ userId: "user-a", recordId: userB.id })).resolves.toBeNull();
+    await expect(repository.getSourceRecord({ userId: "user-b", recordId: userB.id })).resolves.toMatchObject({
+      metadata: {}
+    });
+  });
+
+  it("translates a Prisma uniqueness race into an owner-scoped duplicate result", async () => {
+    const row = {
+      id: "source-1",
+      userId: "user-1",
+      provider: "MICROSOFT_GRAPH",
+      sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+      externalId: "message-1",
+      conversationId: null,
+      title: "Existing evidence",
+      sender: {},
+      participants: [],
+      receivedAt: null,
+      bodyPreview: null,
+      importance: null,
+      webLink: null,
+      metadata: {},
+      ingestionStatus: "STORED",
+      createdAt: new Date("2026-08-01T00:00:00.000Z"),
+      updatedAt: new Date("2026-08-01T00:00:00.000Z")
+    };
+    const prisma = {
+      sourceRecord: {
+        findUnique: vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(row),
+        create: vi.fn().mockRejectedValue({
+          code: "P2002",
+          meta: { target: ["userId", "provider", "sourceType", "externalId"] }
+        })
+      }
+    };
+    const repository = new PrismaSourceRecordRepository(prisma as never);
+
+    await expect(
+      repository.createSourceRecordIdempotently({
+        sourceRecord: {
+          userId: "user-1",
+          provider: "MICROSOFT_GRAPH",
+          sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+          externalId: "message-1",
+          title: "Concurrent evidence"
+        }
+      })
+    ).resolves.toEqual({ created: false, sourceRecord: expect.objectContaining({ id: "source-1", userId: "user-1" }) });
+  });
+
+  it("does not translate unrelated Prisma failures into duplicates", async () => {
+    const prisma = {
+      sourceRecord: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        create: vi.fn().mockRejectedValue(new Error("synthetic database unavailable"))
+      }
+    };
+    const repository = new PrismaSourceRecordRepository(prisma as never);
+
+    await expect(
+      repository.createSourceRecordIdempotently({
+        sourceRecord: {
+          userId: "user-1",
+          provider: "MICROSOFT_GRAPH",
+          sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+          externalId: "message-1",
+          title: "Evidence"
+        }
+      })
+    ).rejects.toThrow("synthetic database unavailable");
+  });
+
+  it("does not translate an unrelated Prisma unique constraint into a duplicate", async () => {
+    const prisma = {
+      sourceRecord: {
+        findUnique: vi.fn().mockResolvedValue(null),
+        create: vi.fn().mockRejectedValue({ code: "P2002", meta: { target: ["id"] } })
+      }
+    };
+    const repository = new PrismaSourceRecordRepository(prisma as never);
+
+    await expect(
+      repository.createSourceRecordIdempotently({
+        sourceRecord: {
+          userId: "user-1",
+          provider: "MICROSOFT_GRAPH",
+          sourceType: OUTLOOK_EMAIL_SOURCE_TYPE,
+          externalId: "message-1",
+          title: "Evidence"
+        }
+      })
+    ).rejects.toMatchObject({ code: "P2002", meta: { target: ["id"] } });
   });
 });
 
@@ -182,11 +326,42 @@ describe("SourceRecordPersistenceService", () => {
     expect(duplicate.status).toBe("Duplicate");
     expect(duplicate.duplicateOf?.externalId).toBe("message-1");
     expect(records).toHaveLength(1);
-    expect((await repository.getSourceRecord(records[0].id))?.metadata).toEqual(
+    expect((await repository.getSourceRecord({ userId: "user-1", recordId: records[0].id }))?.metadata).toEqual(
       expect.objectContaining({
         duplicateDetection: expect.objectContaining({ lastDuplicateCorrelationId: "corr-second" })
       })
     );
+  });
+
+  it("persists one canonical email record under concurrent same-user ingestion", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const service = new SourceRecordPersistenceService(repository);
+
+    const results = await Promise.all([
+      service.persistOutlookEmail({ userId: "user-1", email: normalizedEmail(), correlationId: "corr-a" }),
+      service.persistOutlookEmail({ userId: "user-1", email: normalizedEmail(), correlationId: "corr-b" })
+    ]);
+    const records = await repository.listSourceRecords({ userId: "user-1" });
+
+    expect(results.map((result) => result.status).sort()).toEqual(["Duplicate", "Stored"]);
+    expect(records).toHaveLength(1);
+    expect(results.find((result) => result.status === "Duplicate")?.duplicateOf?.id).toBe(records[0].id);
+  });
+
+  it("keeps identical provider identities separate when different users ingest concurrently", async () => {
+    const repository = new InMemorySourceRecordRepository();
+    const service = new SourceRecordPersistenceService(repository);
+
+    const [userA, userB] = await Promise.all([
+      service.persistOutlookEmail({ userId: "user-a", email: normalizedEmail(), correlationId: "corr-a" }),
+      service.persistOutlookEmail({ userId: "user-b", email: normalizedEmail(), correlationId: "corr-b" })
+    ]);
+
+    expect(userA.status).toBe("Stored");
+    expect(userB.status).toBe("Stored");
+    expect(userA.sourceRecord?.id).not.toBe(userB.sourceRecord?.id);
+    await expect(repository.listSourceRecords({ userId: "user-a" })).resolves.toHaveLength(1);
+    await expect(repository.listSourceRecords({ userId: "user-b" })).resolves.toHaveLength(1);
   });
 
   it("returns typed skipped errors for invalid normalized records", async () => {
@@ -287,8 +462,29 @@ describe("SourceRecord Prisma schema", () => {
     expect(sourceRecordBlock).toContain("provider");
     expect(sourceRecordBlock).toContain("sourceType");
     expect(sourceRecordBlock).toContain("externalId");
-    expect(sourceRecordBlock).toContain("@@unique([provider, sourceType, externalId])");
+    expect(sourceRecordBlock).toContain("@@unique([userId, provider, sourceType, externalId])");
+    expect(sourceRecordBlock).toContain("@@index([userId, provider, sourceType, conversationId])");
     expect(sourceRecordBlock).not.toContain("encryptedAccessToken");
     expect(sourceRecordBlock).not.toContain("encryptedRefreshToken");
+  });
+
+  it("keeps the tenant-isolation migration artifact scoped, transactional, and non-destructive", () => {
+    const sql = readFileSync(
+      "prisma/migration-artifacts/20260807000000_scope_source_record_identity_by_user/migration.sql",
+      "utf8"
+    );
+    const createUnique = sql.indexOf(
+      'CREATE UNIQUE INDEX "SourceRecord_userId_provider_sourceType_externalId_key"'
+    );
+    const dropGlobalUnique = sql.indexOf('DROP INDEX "SourceRecord_provider_sourceType_externalId_key"');
+
+    expect(sql).toContain("ARTIFACT ONLY: NOT EXECUTED");
+    expect(sql).toContain("BEGIN;");
+    expect(sql).toContain("COMMIT;");
+    expect(sql).toContain('CREATE INDEX "SourceRecord_userId_provider_sourceType_conversationId_idx"');
+    expect(sql).toContain('DROP INDEX "SourceRecord_provider_sourceType_conversationId_idx"');
+    expect(createUnique).toBeGreaterThan(-1);
+    expect(dropGlobalUnique).toBeGreaterThan(createUnique);
+    expect(sql).not.toMatch(/DROP TABLE|TRUNCATE|DELETE FROM|ALTER TABLE/i);
   });
 });

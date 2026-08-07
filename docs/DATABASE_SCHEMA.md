@@ -104,10 +104,12 @@ The `SourceRecord` model includes:
 The unique constraint is:
 
 ```text
-provider, sourceType, externalId
+userId, provider, sourceType, externalId
 ```
 
-Source records are immutable communication history. The repository does not expose delete behavior, and application code may update only metadata when duplicate detection or operational annotations require it.
+Source records are immutable communication history. Provider identity and all duplicate, conversation, read, listing, and metadata-update operations are owner-scoped by `userId`. The repository does not expose delete behavior, and application code may update only metadata when duplicate detection or operational annotations require it.
+
+The reviewed migration artifact is `prisma/migration-artifacts/20260807000000_scope_source_record_identity_by_user/migration.sql`. It has not been executed, and no database has been validated after migration. See `docs/SOURCE_RECORD_TENANT_ISOLATION_MIGRATION.md` for generation, compatibility, locking, transaction, rollback, baseline-history, and execution-gate details.
 
 Source records must never store access tokens, refresh tokens, authorization headers, encryption keys, encrypted credential payloads, or raw mailbox bodies.
 

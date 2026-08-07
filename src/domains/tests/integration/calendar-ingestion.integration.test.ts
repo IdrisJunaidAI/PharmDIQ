@@ -48,7 +48,9 @@ describe("Outlook calendar ingestion integration boundary", () => {
     expect(retrieval.source).toBe(OUTLOOK_CALENDAR_SOURCE_TYPE);
     expect(first).toEqual(expect.objectContaining({ stored: 1, duplicates: 0 }));
     expect(second).toEqual(expect.objectContaining({ stored: 0, duplicates: 1 }));
-    expect(await repository.listSourceRecords({ sourceType: OUTLOOK_CALENDAR_SOURCE_TYPE })).toHaveLength(1);
+    expect(
+      await repository.listSourceRecords({ userId: "user-integration", sourceType: OUTLOOK_CALENDAR_SOURCE_TYPE })
+    ).toHaveLength(1);
     expect(externalMutation).not.toHaveBeenCalled();
     expect(JSON.stringify({ retrieval, first, second, logs: sink.mock.calls })).not.toContain("sensitive@example.test");
     expect(JSON.stringify(sink.mock.calls)).not.toContain("rawProviderPayload");

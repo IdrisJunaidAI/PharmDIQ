@@ -1,4 +1,8 @@
-import { redactError, redactOperationalMetadata } from "@/domains/observability/redaction";
+import {
+  redactError,
+  redactOperationalMetadata,
+  redactStringValue
+} from "@/domains/observability/redaction";
 import type { LogSink, StructuredLogEvent, StructuredLogInput } from "@/domains/observability/log-types";
 
 const noopSink: LogSink = () => undefined;
@@ -7,7 +11,7 @@ export function createStructuredLogEvent(input: StructuredLogInput): StructuredL
   const event: StructuredLogEvent = {
     timestamp: (input.timestamp ?? new Date()).toISOString(),
     level: input.level,
-    message: input.message,
+    message: redactStringValue(input.message),
     component: input.component,
     operation: input.operation
   };
@@ -21,7 +25,7 @@ export function createStructuredLogEvent(input: StructuredLogInput): StructuredL
   if (input.status) event.status = input.status;
   if (typeof input.durationMs === "number") event.durationMs = input.durationMs;
   if (input.metadata) event.metadata = redactOperationalMetadata(input.metadata);
-  if (input.warnings?.length) event.warnings = input.warnings.map((warning) => String(warning));
+  if (input.warnings?.length) event.warnings = input.warnings.map((warning) => redactStringValue(String(warning)));
   if (input.errors?.length) event.errors = input.errors.map(redactError);
 
   return event;

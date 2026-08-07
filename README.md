@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1 is implemented. Phase 2 Microsoft Graph Outlook integration is closed pending product owner release approval:
+Phase 1 is implemented. Phase 2 Microsoft Graph Outlook implementation and independent-review remediation are complete in the working tree. The owner-scoped migration artifact is created and reviewed but not executed; release closure remains suspended pending an approved remediation commit, fresh independent review, and separately governed database execution/readiness decisions:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -17,11 +17,13 @@ Phase 1 is implemented. Phase 2 Microsoft Graph Outlook integration is closed pe
 - Lightweight domain boundaries under `src/domains/` for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Provider-agnostic AI Gateway with deterministic mock provider, live-provider placeholders, prompt builder framework, in-memory Task Candidate Extraction, Confidence and Explainability Engine, advisory Task Deduplication Engine, Audit Logging Framework, mock-first Integration Testing Framework, End to End Workflow Testing harness, safe typed errors, and health diagnostics.
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
+- User-scoped Source Record reads, conversation lookup, duplicate identity, metadata ownership, and atomic idempotent creation for email and calendar evidence.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
 - Mock-first, read-only Outlook calendarView retrieval with an explicit 31-day maximum window, bounded pagination, normalized event previews, recurring-occurrence identity, calendar-specific immutable Source Record persistence, safe API validation, health visibility, and accurate integration UI status.
 - Deployment Readiness Review, risk register, environment variable inventory, rollback plan draft, and staging readiness checklist.
 - Observability domain with structured logging, redaction, metrics catalog, trace context helpers, operations runbook, incident response plan, and safe health statuses.
+- Bounded asynchronous Microsoft Graph retry delays and redaction of structured log messages, warnings, metadata, and errors.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 
 ## Technology Stack
@@ -248,7 +250,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Closed pending product owner release approval.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Remediation required before release.
 2. Phase 3: Teams meeting ingestion and action item extraction.
 3. Phase 4: Zoom meeting and transcript ingestion.
 4. Phase 5: SMS and call log ingestion.

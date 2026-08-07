@@ -79,6 +79,10 @@ Security rules:
 - Never expose raw mailbox payloads through frontend components, API responses, logs, errors, tests, or documentation.
 - Never delete source records through application repository behavior.
 - Update only metadata when duplicate detection or operational annotations require it.
+- Require `userId` for Source Record reads, listings, conversation lookup, duplicate lookup, metadata updates, and repository-backed AI extraction.
+- Enforce provider identity uniqueness as `(userId, provider, sourceType, externalId)` so another user's evidence can never become `duplicateOf` or a metadata update target.
+- Resolve concurrent same-owner provider identity conflicts through repository-level idempotent creation; do not translate unrelated database failures into duplicates.
+- Keep the reviewed tenant-isolation migration artifact non-executed until database ownership, drift, backup, locking, rollback, and execution approval gates are complete.
 - Keep AI task extraction and task deduplication disabled until later approved subfeatures.
 
 Calendar evidence uses the same immutable repository through a calendar-specific adapter; it is not forced through the email-specific persistence service.

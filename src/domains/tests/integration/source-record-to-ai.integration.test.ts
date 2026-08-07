@@ -25,7 +25,9 @@ describe("Source Record to AI integration", () => {
     vi.stubGlobal("fetch", fetchSpy);
     const repository = new InMemorySourceRecordRepository();
     const sourceRecord = await repository.createSourceRecord(createSourceRecordInputFixture());
-    const before = sourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const before = sourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
     const { gateway, requests } = createRecordingMockGateway();
     const extractor = new TaskCandidateExtractor({
       repository,
@@ -36,13 +38,16 @@ describe("Source Record to AI integration", () => {
     });
 
     const result = await extractor.extractFromRepository({
+      userId: sourceRecord.userId,
       sourceRecordIds: [sourceRecord.id],
       correlationId: integrationTestIds.correlationId
     });
     const promptPackage = result.promptPackages[0];
     const candidate = result.candidates[0];
     const gatewayRequest = requests[0];
-    const after = sourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const after = sourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
 
     expect(result.candidates).toHaveLength(1);
     expect(result.metadata).toEqual(

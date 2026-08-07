@@ -34,11 +34,12 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 
 - Authentication placeholder.
 - Integration connector layer.
-- Microsoft Graph transport client with credential repository lookup, safe relative paths, retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
+- Microsoft Graph transport client with credential repository lookup, safe relative paths, bounded asynchronous retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
 - Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews.
 - Outlook calendar retrieval service that validates explicit 31-day maximum windows, reads bounded `/me/calendarView` pages, and normalizes metadata-only `outlook_calendar` event previews.
 - Calendar Source Record adapter that persists immutable occurrence evidence using calendar ID, provider event ID, and occurrence start without attendee data or Task creation.
-- Source record persistence service that stores immutable normalized provider records and performs duplicate detection before insert.
+- Source record repository that enforces user-scoped reads and identity, owner-checked metadata annotations, and concurrency-safe idempotent creation backed by `(userId, provider, sourceType, externalId)` uniqueness.
+- Reviewed Source Record tenant-isolation SQL artifact under `prisma/migration-artifacts/`; it is not Prisma migration history, has not been executed, and requires a separately approved baseline and database execution strategy.
 - AI Gateway facade with `generateStructuredOutput`, `generateSummary`, and `classifyContent` methods.
 - Prompt Builder Framework for safe, versioned, reusable prompt packages.
 - AI Task Candidate Extraction Engine that reads immutable source records and returns in-memory advisory candidates.

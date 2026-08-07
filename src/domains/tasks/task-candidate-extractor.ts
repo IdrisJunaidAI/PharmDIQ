@@ -494,13 +494,15 @@ export class TaskCandidateExtractor {
   }
 
   async extractFromRepository(input: {
-    userId?: string;
+    userId: string;
     sourceRecordIds?: string[];
     limit?: number;
     correlationId: string;
   }): Promise<TaskCandidateExtractionResult> {
     const sourceRecords = input.sourceRecordIds?.length
-      ? await Promise.all(input.sourceRecordIds.map((id) => this.loadSourceRecord(id, input.correlationId)))
+      ? await Promise.all(
+          input.sourceRecordIds.map((id) => this.loadSourceRecord(input.userId, id, input.correlationId))
+        )
       : await this.repository.listSourceRecords({
           userId: input.userId,
           ingestionStatus: "Stored",
@@ -510,8 +512,8 @@ export class TaskCandidateExtractor {
     return this.extractFromSourceRecords(sourceRecords, input.correlationId);
   }
 
-  private async loadSourceRecord(sourceRecordId: string, correlationId: string) {
-    const sourceRecord = await this.repository.getSourceRecord(sourceRecordId);
+  private async loadSourceRecord(userId: string, sourceRecordId: string, correlationId: string) {
+    const sourceRecord = await this.repository.getSourceRecord({ userId, recordId: sourceRecordId });
     if (!sourceRecord) {
       throw new TaskCandidateExtractionError({
         code: "source_record_not_found",

@@ -185,8 +185,8 @@ export interface MicrosoftGraphClientOptions {
   now?: () => Date;
 }
 
-function safeSleep() {
-  return Promise.resolve();
+function safeSleep(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
 function assertServerRuntime(correlationId: string) {

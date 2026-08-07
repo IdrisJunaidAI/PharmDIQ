@@ -407,7 +407,9 @@ export async function executeExecutiveIntelligenceWorkflow(
   const gatewayRequests: AIGatewayRequest[] = [];
   const repository = new InMemorySourceRecordRepository();
   const sourceRecord = await repository.createSourceRecord(scenario.sourceRecordInput);
-  const sourceRecordBefore = safeSourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+  const sourceRecordBefore = safeSourceRecordSnapshot(
+    await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+  );
   const gateway = createControlledMockGateway({
     candidate: scenario.candidate,
     forceFailure: scenario.forceGatewayFailure,
@@ -488,7 +490,9 @@ export async function executeExecutiveIntelligenceWorkflow(
       deduplicationOutcome,
       forceAuditValidationFailure: scenario.forceAuditValidationFailure
     });
-    const sourceRecordAfter = safeSourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const sourceRecordAfter = safeSourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
     const existingRecordsAfter = JSON.stringify(existingRecords);
     const humanReviewReasons = [...new Set([...confidence.reviewReason, ...deduplicationOutcome.humanReviewReason])];
     const humanReviewRequired = confidence.requiresHumanReview || deduplicationOutcome.humanReviewRequired;
@@ -528,7 +532,9 @@ export async function executeExecutiveIntelligenceWorkflow(
       existingRecordsAfter
     };
   } catch (error) {
-    const sourceRecordAfter = safeSourceRecordSnapshot(await repository.getSourceRecord(sourceRecord.id));
+    const sourceRecordAfter = safeSourceRecordSnapshot(
+      await repository.getSourceRecord({ userId: sourceRecord.userId, recordId: sourceRecord.id })
+    );
     const audit = validationFailureAudit({
       workflowId,
       requestId,

@@ -43,6 +43,7 @@ Tradeoffs:
 ## Security Rules
 
 - Do not log OAuth tokens, API keys, authorization headers, database URLs, encryption keys, mailbox bodies, raw provider payloads, or prompt text.
+- Apply the approved string redaction boundary to structured event messages and warning details as well as metadata and errors.
 - Do not configure production monitoring vendors in this subfeature.
 - Do not use production secrets.
 - Do not call live Microsoft Graph, Outlook, AI providers, or external systems.

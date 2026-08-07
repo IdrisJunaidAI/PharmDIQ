@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Closed pending product owner release approval. No engineering readiness workstream, release, or product phase may begin without explicit approval.
+Phase 2 - Microsoft Graph Outlook Integration. Remediation required before release after independent review. No commit, merge, tag, release, engineering readiness workstream, deployment, or product phase may begin without the applicable explicit approval.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,22 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Phase 2 Independent Review Remediation Gate
+
+**Date:** 2026-08-07
+
+**Reviewed Head:** `dd5fe4db67989a858d7c9bb652507aec27c00bed`
+
+**Objective:** Correct the four independent-review findings without live provider calls, external mutation, migration execution, deployment, staging, Phase 3 work, commit, or push.
+
+**Corrections:** Source Record ownership is required for reads, listings, conversations, duplicates, metadata updates, and repository-backed extraction. Database identity is corrected to `(userId, provider, sourceType, externalId)`. Repository-level idempotent creation resolves matching uniqueness races without hiding unrelated database failures. The Graph default sleeper now performs asynchronous bounded delays. Structured log messages and warnings use the approved string redaction boundary.
+
+**Tests Added:** Cross-user email/calendar identity isolation, conversation and metadata ownership, cross-user extraction denial, same-user concurrent idempotency, different-user concurrent identity, Prisma uniqueness-race translation, real default retry timing, bounded retry exhaustion, and warning message/detail redaction.
+
+**Migration Status:** Prisma 6.19.3 read-only schema-to-schema `migrate diff` produced the exact index transition without `DATABASE_URL` or a shadow database. The safety-reordered, transactional artifact is stored at `prisma/migration-artifacts/20260807000000_scope_source_record_identity_by_user/migration.sql`. It is reviewed but not executed; the repository still has no baselined Prisma migration history, and no database has been post-migration validated.
+
+**Release State:** Remediation and artifact validation are complete in the working tree. An approved remediation commit/new PR head and fresh independent review remain required. Database migration execution remains separately blocked.
 
 ### Phase 2 Integration UI Reconciliation and Completion Gate
 
