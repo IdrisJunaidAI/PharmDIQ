@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. PHASE 2 REMEDIATION COMMITTED PENDING FRESH INDEPENDENT REVIEW. No merge, tag, release, engineering readiness workstream, deployment, or product phase may begin without the applicable explicit approval.
+Phase 2 - Microsoft Graph Outlook Integration. PRODUCT OWNER GOVERNANCE EXCEPTION AUTHORIZED FOR PHASE 2 MERGE. The exception is not independent approval and applies only to this merge gate. No tag, release, engineering readiness workstream, deployment, or product phase may begin without the applicable explicit approval.
 
 ## Journal Maintenance Rule
 
@@ -42,7 +42,9 @@ After every future completed subfeature, update this document before stopping fo
 
 **Remediation Commit:** `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. The branch was pushed and synchronized with origin, and CI against this technical-remediation checkpoint passed.
 
-**Release State:** PR #1 remains unmerged. Fresh independent review of the current PR head is required before merge or release consideration. The migration artifact remains not executed, no database has been post-migration validated, and database migration execution remains separately blocked.
+**Product Owner Exception:** No eligible independent GitHub reviewer was available to submit a formal `APPROVED` review against the final PR head. After reviewing the preserved independent technical review, all four remediations, migration artifact, validation evidence, and governance reconciliation, the Product Owner authorized a one-time normal Phase 2 merge after final green CI and clean mergeability. This is not independent approval, applies only to PR #1, and leaves independent review as the preferred policy for future releases.
+
+**Release State:** The migration artifact remains not executed, no database has been post-migration validated, and migration execution, `v0.12.0`, release creation, deployment, staging, and Phase 3 remain separately blocked.
 
 ### Phase 2 Integration UI Reconciliation and Completion Gate
 

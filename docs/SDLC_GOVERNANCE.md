@@ -103,7 +103,9 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Phase 2 remediation and its reviewed migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`, and CI against that remediation commit passed. The artifact is NOT EXECUTED, no database has been post-migration validated, and PR #1 remains unmerged. Release closure remains suspended pending fresh independent review of the current PR head. Do not execute the migration, merge, tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
+Independent review remains the preferred repository policy. For PR #1 only, the Product Owner documented a one-time Phase 2 merge exception because independent technical review had already identified four material findings, all four findings were remediated and validated, and no eligible independent GitHub reviewer was available to submit a formal `APPROVED` review against the final head. The exception is not independent approval, does not erase the preserved review evidence, and does not modify governance requirements for future releases.
+
+The Product Owner authorized a normal merge commit only after the exception record is committed, CI passes on the resulting PR head, and the PR remains clean and mergeable. The reviewed migration artifact remains NOT EXECUTED, no database has been post-migration validated, and the exception does not authorize tagging, release creation, deployment, staging, an engineering readiness workstream, or Phase 3.
 
 ## Release Version Policy
 

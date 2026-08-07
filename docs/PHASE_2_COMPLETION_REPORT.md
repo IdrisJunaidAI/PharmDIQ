@@ -6,9 +6,19 @@ Phase 2 establishes safe Microsoft Graph foundations for read-only Outlook email
 
 ## 2. Completion Decision
 
-The original Phase 2 closure decision is suspended for release purposes. Independent review of PR #1 at `dd5fe4db67989a858d7c9bb652507aec27c00bed` identified tenant-isolation, concurrent-idempotency, Graph retry, and structured-warning redaction defects. The corrections and reviewed owner-scoped migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`, and CI against that remediation commit passed. The artifact has not been executed, no database has been post-migration validated, and PR #1 remains unmerged. Phase 2 remains blocked pending fresh independent review of the current PR head; database execution remains a separate gate.
+The original Phase 2 closure decision was suspended for release purposes. Independent review of PR #1 at `dd5fe4db67989a858d7c9bb652507aec27c00bed` identified tenant-isolation, concurrent-idempotency, Graph retry, and structured-warning redaction defects. The corrections and reviewed owner-scoped migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`; governance state was reconciled in `42becd3f4f7b739e0e4cc696dee1d1a4c8e23f65`; and CI against both checkpoints passed. The artifact has not been executed and no database has been post-migration validated.
 
 This decision means **implemented and mock validated**. It does not mean live validated, deployed, or production ready.
+
+### Product Owner Governance Exception
+
+No eligible independent GitHub reviewer was available to submit a formal `APPROVED` review against the final PR head. The Product Owner therefore authorized a one-time exception for the Phase 2 merge gate after reviewing the preserved independent technical review, the four resulting remediation requirements, their implementation, the migration artifact, the reconciled governance record, and the final validation evidence.
+
+> Independent technical review was performed and resulted in remediation requirements. Those findings were resolved and validated. A formal independent GitHub APPROVED review could not be obtained because no eligible independent reviewer was available. The Product Owner reviewed the final readiness evidence and authorized a documented governance exception for the Phase 2 merge.
+
+The exception is limited to PR #1 and this Phase 2 release gate. It is not an independent approval, does not erase or supersede the prior review record, and does not permanently remove independent review from repository governance. Independent approval remains the preferred policy for future releases.
+
+The authorization relies on 25 test files with 174 passing tests, passing typecheck, lint, build, Prisma generation, whitespace and secret checks, green CI, clean mergeability, read-only provider boundaries, successful tenant-isolation and concurrent-idempotency remediation, corrected Graph retry timing, warning redaction, and the reviewed but non-executed tenant-isolation migration artifact. It authorizes only a normal merge commit after the final PR head is green, clean, and mergeable; it does not authorize migration execution, tagging, release creation, deployment, staging, or Phase 3.
 
 ### Integration UI Reconciliation Finding
 
@@ -198,9 +208,9 @@ Staging is an engineering and release-readiness gate, not a numbered product pha
 
 ## 26. Go / No-Go Recommendation
 
-**Phase 2 release closure is suspended; remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0` and its non-executed migration artifact require fresh independent review of the current PR head.**
+**The Product Owner authorized a one-time governance exception for a normal Phase 2 merge commit after the final PR head passes CI and remains clean and mergeable.**
 
-The immediate next action is to obtain fresh independent review of the current PR head, including the remediation implementation and subsequent governance-state correction. Engineering readiness work, deployment, live-provider validation, release tagging, and Phase 3 implementation remain blocked.
+This exception is not independent approval and applies only to this release gate. Migration execution, deployment, live-provider validation, release tagging, staging, and Phase 3 implementation remain blocked.
 
 ## Readiness Classification
 

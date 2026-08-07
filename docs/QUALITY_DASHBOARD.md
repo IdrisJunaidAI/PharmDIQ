@@ -8,11 +8,11 @@
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
 | Latest completed subfeature | Subfeature 2.13 Outlook Calendar Ingestion; Integration UI reconciliation completed from existing evidence |
-| Current milestone | Independent-review remediation gate |
-| Current release status | PHASE 2 REMEDIATION COMMITTED PENDING FRESH INDEPENDENT REVIEW; proposed `v0.12.0` blocked |
+| Current milestone | Product Owner governance-exception merge gate |
+| Current release status | One-time Phase 2 merge exception documented; proposed `v0.12.0` blocked |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Obtain fresh independent review of the current PR head; keep database execution separately blocked |
+| Recommended next action | Complete the authorized normal merge after final green CI and clean mergeability; keep database execution separately blocked |
 
 This dashboard is the operational quality snapshot at the Phase 2 independent-review remediation gate. It does not approve release, staging, or production deployment.
 
@@ -298,11 +298,11 @@ Passing these checks does not automatically approve deployment. Deployment still
 - Approve a future Prisma baseline and controlled database execution plan for the owner-scoped Source Record constraint.
 - Preserve the reviewed artifact as NOT EXECUTED until a baseline and controlled database execution plan are approved.
 - Preserve remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0` as the validated technical-remediation checkpoint.
-- Obtain a fresh independent review against the resulting PR head.
+- Preserve independent approval as the preferred policy for future releases; the documented Product Owner exception applies only to this Phase 2 merge gate.
 
 ## Go / No-Go Recommendation
 
-Phase 2 implementation, remediation, and migration artifact validation were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. PR #1 remains unmerged, and release closure remains suspended pending fresh independent review of the current PR head. Migration execution and database validation remain separate blocked gates.
+Phase 2 implementation, remediation, and migration artifact validation were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. The Product Owner documented a one-time exception authorizing a normal Phase 2 merge after final green CI and clean mergeability because no eligible independent GitHub approver was available. This is not independent approval and does not change future policy. Migration execution and database validation remain separate blocked gates.
 
 Future engineering readiness planning is Conditional Go only after separate approval.
 

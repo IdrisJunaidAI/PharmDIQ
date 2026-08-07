@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-PharmDIQ completed the Phase 2 implementation foundation, and remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0` corrects the four independent-review findings. CI against that remediation commit passed. The owner-scoped migration artifact is created and reviewed but not executed, no database has been post-migration validated, and PR #1 remains unmerged. Fresh independent review of the current PR head remains required; database baseline, execution, and post-migration validation remain separate blocked gates. Calendar live-tenant behavior remains unvalidated.
+PharmDIQ completed the Phase 2 implementation foundation, and remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0` corrects the four independent-review findings. CI against that remediation commit passed. The owner-scoped migration artifact is created and reviewed but not executed, and no database has been post-migration validated. With no eligible independent GitHub approver available, the Product Owner documented a one-time exception authorizing a normal Phase 2 merge after final green CI and clean mergeability. This is not independent approval and does not change future review policy; database baseline, execution, and post-migration validation remain separate blocked gates. Calendar live-tenant behavior remains unvalidated.
 
 This report does not approve deployment.
 
@@ -22,11 +22,11 @@ No deployment occurred during this review.
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Latest completed subfeature | Subfeature 2.13 Outlook Calendar Ingestion; completion gate reconciled |
-| Current release status | PHASE 2 REMEDIATION COMMITTED PENDING FRESH INDEPENDENT REVIEW; proposed `v0.12.0` blocked |
+| Current release status | One-time Product Owner Phase 2 merge exception documented; proposed `v0.12.0` blocked |
 | CI/CD status | GitHub Actions CI validation configured; deployment not configured |
 | Deployment status | No-Go |
 | Production status | No-Go |
-| Recommended next action | Complete remediation validation and fresh independent review before any release decision |
+| Recommended next action | Complete the authorized normal merge gate after final green CI and clean mergeability |
 
 ## Validation Status
 

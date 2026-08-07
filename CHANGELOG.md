@@ -44,12 +44,12 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Phase 2 remediation and its reviewed migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. PR #1 remains unmerged, and release closure remains suspended pending fresh independent review of the current PR head; migration execution and post-migration database validation remain separately blocked.
+- Phase 2 remediation and its reviewed migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. With no eligible independent GitHub approver available, the Product Owner documented a one-time exception authorizing a normal merge after final green CI and clean mergeability. The exception is not independent approval; migration execution and post-migration database validation remain separately blocked.
 - Live Microsoft tenant validation, calendar writes, automatic Task creation, deployment, and database migrations remain blocked.
 
 ### Next Milestone
 
-- Obtain fresh independent review of the current PR head. Proposed release `v0.12.0` remains blocked; no tag has been created.
+- Complete the separately authorized normal merge gate. Proposed release `v0.12.0` remains a distinct blocked gate; no tag has been created.
 
 ## [0.11.0] - 2026-07-11
 

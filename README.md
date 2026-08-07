@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1 is implemented. Phase 2 Microsoft Graph Outlook implementation and the corrections arising from independent review were committed in remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. The owner-scoped migration artifact is created and reviewed but not executed, no database has been post-migration validated, and PR #1 remains unmerged. Release closure remains suspended pending fresh independent review of the current PR head and separately governed database execution/readiness decisions:
+Phase 1 is implemented. Phase 2 Microsoft Graph Outlook implementation and the corrections arising from independent review were committed in remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. The owner-scoped migration artifact is created and reviewed but not executed, and no database has been post-migration validated. Because no eligible independent GitHub approver was available, the Product Owner documented a one-time exception authorizing a normal Phase 2 merge after final green CI and clean mergeability. This is not independent approval and does not change future review policy; migration execution, release tagging, deployment, staging, and Phase 3 remain separately blocked:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.

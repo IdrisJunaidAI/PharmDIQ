@@ -25,7 +25,7 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 17. Observability and operations foundation.
 18. Outlook calendar ingestion.
 19. Integration UI updates. Complete through the Outlook integration card and admin health dashboard evidence delivered across Subfeatures 2.1-2.13.
-20. Documentation cleanup and Phase 2 completion report. Original closure decision is suspended pending independent-review remediation, migration approval, and fresh review.
+20. Documentation cleanup and Phase 2 completion report. Independent review findings were remediated, the migration artifact was reviewed but not executed, and the Product Owner documented a one-time Phase 2 merge exception because no eligible independent GitHub approver was available. The exception is not independent approval and does not change future review policy.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
