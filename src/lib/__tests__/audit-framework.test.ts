@@ -255,4 +255,3 @@ describe("Audit Logging Framework", () => {
     expect(serialized).not.toContain("credential-marker-value");
   });
 });
-

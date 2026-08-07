@@ -65,4 +65,3 @@ export function createAuditEvent(input: CreateAuditEventInput, now: () => Date =
     errors: [...(input.errors ?? [])]
   };
 }
-

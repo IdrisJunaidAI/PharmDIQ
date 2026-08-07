@@ -111,4 +111,3 @@ export function auditCategoryForEventType(eventType: AuditEventType): AuditEvent
       return "TaskIntelligence";
   }
 }
-

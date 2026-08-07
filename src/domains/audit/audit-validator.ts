@@ -158,4 +158,3 @@ export function validateAuditEvent(event: AuditEvent): AuditEvent {
 
   return event;
 }
-
