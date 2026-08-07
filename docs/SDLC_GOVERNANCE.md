@@ -103,7 +103,7 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Phase 2 remediation and its migration artifact are validated in the working tree, but the artifact is NOT EXECUTED and no database has been post-migration validated. Release closure remains suspended pending an approved remediation commit/new PR head and fresh independent review. Do not execute the migration, merge, tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
+Phase 2 remediation and its reviewed migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`, and CI against that remediation commit passed. The artifact is NOT EXECUTED, no database has been post-migration validated, and PR #1 remains unmerged. Release closure remains suspended pending fresh independent review of the current PR head. Do not execute the migration, merge, tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
 
 ## Release Version Policy
 

@@ -6,7 +6,7 @@ Phase 2 establishes safe Microsoft Graph foundations for read-only Outlook email
 
 ## 2. Completion Decision
 
-The original Phase 2 closure decision is suspended for release purposes. Independent review of PR #1 at `dd5fe4db67989a858d7c9bb652507aec27c00bed` identified tenant-isolation, concurrent-idempotency, Graph retry, and structured-warning redaction defects. The corrections and owner-scoped migration artifact are implemented and validated in the working tree. The artifact has been reviewed but not executed, and no database has been post-migration validated. Phase 2 remains blocked pending an approved remediation commit/new PR head and fresh independent review; database execution remains a separate gate.
+The original Phase 2 closure decision is suspended for release purposes. Independent review of PR #1 at `dd5fe4db67989a858d7c9bb652507aec27c00bed` identified tenant-isolation, concurrent-idempotency, Graph retry, and structured-warning redaction defects. The corrections and reviewed owner-scoped migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`, and CI against that remediation commit passed. The artifact has not been executed, no database has been post-migration validated, and PR #1 remains unmerged. Phase 2 remains blocked pending fresh independent review of the current PR head; database execution remains a separate gate.
 
 This decision means **implemented and mock validated**. It does not mean live validated, deployed, or production ready.
 
@@ -82,7 +82,7 @@ The Phase 2 completion gate passed:
 - `pnpm prisma generate`
 - `pnpm typecheck`
 - `pnpm lint`
-- `pnpm test`: 25 test files and 174 tests passed in the remediation working tree
+- `pnpm test`: 25 test files and 174 tests passed for remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0`
 - `pnpm build`
 - `git diff --check`
 - Focused secret-pattern scan of tracked changes
@@ -198,9 +198,9 @@ Staging is an engineering and release-readiness gate, not a numbered product pha
 
 ## 26. Go / No-Go Recommendation
 
-**Phase 2 release closure is suspended; the validated remediation and non-executed migration artifact require an approved commit/new PR head and fresh independent review.**
+**Phase 2 release closure is suspended; remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0` and its non-executed migration artifact require fresh independent review of the current PR head.**
 
-The immediate next action is to complete the remediation gate, create a separately approved remediation commit and PR head, and obtain fresh independent review. Engineering readiness work, deployment, live-provider validation, release tagging, and Phase 3 implementation remain blocked.
+The immediate next action is to obtain fresh independent review of the current PR head, including the remediation implementation and subsequent governance-state correction. Engineering readiness work, deployment, live-provider validation, release tagging, and Phase 3 implementation remain blocked.
 
 ## Readiness Classification
 

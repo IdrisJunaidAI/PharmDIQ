@@ -40,16 +40,16 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Validation
 
-- Prisma Client generation, TypeScript, ESLint, 25 test files with 174 passing tests, production build, and `git diff --check` passed for the remediation working tree.
+- Prisma Client generation, TypeScript, ESLint, 25 test files with 174 passing tests, production build, and `git diff --check` passed for remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0`; CI against that commit also passed.
 
 ### Status
 
-- Phase 2 remediation and its migration artifact are validated in the working tree. Release closure remains suspended pending an approved remediation commit/new PR head and fresh independent review; migration execution and post-migration database validation remain separately blocked.
+- Phase 2 remediation and its reviewed migration artifact were committed in `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. PR #1 remains unmerged, and release closure remains suspended pending fresh independent review of the current PR head; migration execution and post-migration database validation remain separately blocked.
 - Live Microsoft tenant validation, calendar writes, automatic Task creation, deployment, and database migrations remain blocked.
 
 ### Next Milestone
 
-- Complete the remediation gate and obtain fresh independent review. Proposed release `v0.12.0` remains blocked; no tag has been created.
+- Obtain fresh independent review of the current PR head. Proposed release `v0.12.0` remains blocked; no tag has been created.
 
 ## [0.11.0] - 2026-07-11
 
