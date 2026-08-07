@@ -231,10 +231,10 @@ export const integrations: IntegrationDescriptor[] = [
     id: "outlook",
     provider: "Microsoft Outlook",
     status: "Not Connected",
-    purpose: "Email, calendar, approvals, unanswered messages, deadlines, and meeting preparation.",
+    purpose: "Read-only email previews and bounded calendar event previews. Calendar ingestion is mock validated; no event writes and no automatic task creation are enabled.",
     requiredSecrets: ["MICROSOFT_CLIENT_ID", "MICROSOFT_CLIENT_SECRET", "MICROSOFT_TENANT_ID"],
     leastPrivilegeScopes: ["Mail.Read", "Calendars.Read", "offline_access"],
-    nextStep: "Create the Azure app registration and configure OAuth redirect URIs."
+    nextStep: "Mock-first email and calendar retrieval are available. Live tenant validation, production readiness, and all write access remain blocked."
   },
   {
     id: "teams",

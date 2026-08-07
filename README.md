@@ -2,11 +2,11 @@
 
 PharmDIQ is an executive task intelligence platform for pharmaceutical, healthcare, and biotech founders who coordinate multiple companies, teams, vendors, investors, and compliance-sensitive priorities.
 
-This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, GitHub Actions CI validation, Deployment Readiness Review documentation, Observability and Operations Foundation, Microsoft Graph client infrastructure, Outlook email preview retrieval, integration stubs, and a Phase 1 executive dashboard.
+This repository starts PharmDIQ as a production-oriented Next.js application with a PostgreSQL data model, auditable task schema, immutable source record persistence, human approval workflow, domain-oriented architecture boundaries, provider-agnostic AI Gateway, Prompt Builder, AI Task Candidate Extraction, Confidence and Explainability, advisory Task Deduplication, Audit Logging Framework foundations, mock-first Integration Testing and End to End Workflow Testing, GitHub Actions CI validation, Deployment Readiness Review documentation, Observability and Operations Foundation, Microsoft Graph client infrastructure, Outlook email preview retrieval, bounded Outlook calendar event retrieval, integration stubs, and a Phase 1 executive dashboard.
 
 ## Current Phase
 
-Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding through controlled subfeatures:
+Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding through controlled subfeatures. Subfeature 2.13 Outlook Calendar Ingestion is implemented and awaiting review:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -19,6 +19,7 @@ Phase 1 is implemented, with Phase 2 Microsoft Graph infrastructure proceeding t
 - Provider-agnostic source record repository and persistence service for normalized Outlook email previews.
 - Service-layer scaffolding for task extraction, deduplication, priority scoring, report generation, and approval guardrails.
 - Microsoft OAuth foundation, enterprise credential management, credential lifecycle state machine, Microsoft Graph Client SDK, and mock-first Outlook email preview retrieval for future Microsoft 365 workflows.
+- Mock-first, read-only Outlook calendarView retrieval with an explicit 31-day maximum window, bounded pagination, normalized event previews, recurring-occurrence identity, calendar-specific immutable Source Record persistence, safe API validation, health visibility, and accurate integration UI status.
 - Deployment Readiness Review, risk register, environment variable inventory, rollback plan draft, and staging readiness checklist.
 - Observability domain with structured logging, redaction, metrics catalog, trace context helpers, operations runbook, incident response plan, and safe health statuses.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
@@ -155,6 +156,10 @@ Run the app locally and open `http://localhost:3000/admin/health` for safe inter
 
 `GET /api/integrations/microsoft/outlook/emails` returns safe normalized Outlook email previews. It supports `limit` and `pageSize` query parameters, defaults to mock mode for local development, and does not persist source records, retrieve full email bodies, modify mailbox state, or perform AI task extraction.
 
+## Outlook Calendar Preview API
+
+`GET /api/integrations/microsoft/outlook/calendar/events` returns safe normalized Outlook calendar event previews. It requires explicit timezone-qualified `start` and `end` timestamps, limits each window to 31 days, bounds pagination, defaults to mock mode, and supports explicit `persist=true` through the calendar-specific Source Record adapter. It never returns attendee lists or event bodies, modifies events, calls live providers in mock mode, or creates Tasks.
+
 ## Source Record Persistence
 
 Normalized Outlook email previews can be persisted through the source-record domain as immutable `SourceRecord` rows. Duplicate detection runs before insert, duplicate records are not created, and metadata-only updates are used for duplicate annotations. AI task extraction and advisory task deduplication run only through controlled task-domain subfeatures; Task record persistence remains blocked until separately approved.
@@ -242,7 +247,7 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 
 Each phase ends with a formal completion report and stops until explicit approval is given to proceed.
 
-1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.12 Observability and Operations Foundation.
+1. Phase 2: Microsoft Outlook email and calendar ingestion. Current completed subfeature: 2.13 Outlook Calendar Ingestion; Integration UI reconciliation and the completion report remain gated.
 2. Phase 3: Staging Environment planning after explicit approval.
 3. Phase 4: Teams meeting ingestion and action item extraction.
 4. Phase 5: Zoom meeting and transcript ingestion.

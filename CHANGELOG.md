@@ -8,27 +8,33 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Added
 
-- No unreleased features documented yet.
+- Mock-first, read-only Outlook calendar event retrieval through bounded Microsoft Graph `calendarView` queries.
+- Provider-neutral normalized calendar event previews without attendees, bodies, attachments, or raw provider payloads.
+- Calendar-specific immutable Source Record persistence with recurring-occurrence identity and idempotent duplicate detection.
+- Safe calendar API route, health readiness components, operational metric definitions, and mock-first unit and integration coverage.
 
 ### Changed
 
-- No unreleased changes documented yet.
+- Updated the Microsoft Outlook integration UI description to distinguish mock validation, read-only access, live validation, and automatic Task creation boundaries.
+- Extended integration and source-record domain exports for calendar ingestion.
 
 ### Security
 
-- No unreleased security changes documented yet.
+- Retained `Calendars.Read` as the only calendar scope and continued to reject `Calendars.ReadWrite`.
+- Calendar retrieval is GET-only, server-side, bounded to 31 days, secret-safe, and non-mutating.
 
 ### Validation
 
-- No unreleased validation results documented yet.
+- Prisma Client generation, TypeScript, ESLint, 25 test files with 161 passing tests, production build, and `git diff --check` passed.
 
 ### Status
 
-- Awaiting review of Observability and Operations Foundation.
+- Subfeature 2.13 Outlook Calendar Ingestion is implemented, validated, and awaiting review.
+- Live Microsoft tenant validation, calendar writes, automatic Task creation, deployment, and database migrations remain blocked.
 
 ### Next Milestone
 
-- v0.10.3: Phase 3 Staging Environment planning after approval.
+- Integration UI reconciliation and Phase 2 documentation cleanup after approval. Release version remains pending version-policy reconciliation.
 
 ## [0.10.2] - 2026-07-11
 

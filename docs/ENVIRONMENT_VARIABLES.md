@@ -17,6 +17,7 @@ No real secrets are stored in this document.
 | `MICROSOFT_SCOPES` | Microsoft OAuth scopes. | Conditional | No | Yes for live Graph | Yes for live Graph | No | Yes | Read-only scopes in `.env.example` | Write scopes remain blocked. |
 | `MICROSOFT_GRAPH_PROVIDER_ACCOUNT_ID` | Provider account identifier for future live Outlook retrieval. | Conditional | No | Yes for live Outlook | Yes for live Outlook | May be personal data | Yes | Placeholder in `.env.example` | Use test mailbox for staging. |
 | `OUTLOOK_EMAIL_RETRIEVAL_MODE` | Chooses `mock` or future `live` Outlook retrieval mode. | Yes | No | Yes | Yes | No | Yes | `mock` in `.env.example` | Live mode requires explicit approval. |
+| `OUTLOOK_CALENDAR_RETRIEVAL_MODE` | Chooses `mock` or future `live` Outlook calendar retrieval mode. | Yes | No | Yes | Yes | No | Yes | `mock` in `.env.example` | Live mode and tenant validation require explicit approval. |
 | `ZOOM_CLIENT_ID` | Future Zoom OAuth client ID. | No | No | Conditional | Conditional | No | Yes | Placeholder in `.env.example` | Zoom integration is not part of current phase. |
 | `ZOOM_CLIENT_SECRET` | Future Zoom OAuth client secret. | No | No | Conditional | Conditional | Yes | Yes | Placeholder in `.env.example` | Store only in secret manager when used. |
 | `TWILIO_ACCOUNT_SID` | Future Twilio account SID. | No | No | Conditional | Conditional | Usually no | Yes | Placeholder in `.env.example` | SMS/call log integration is not part of current phase. |

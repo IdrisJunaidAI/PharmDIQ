@@ -14,7 +14,7 @@ feature/phase-2-microsoft-graph
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.12 Observability and Operations Foundation is complete and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
+Phase 2 - Microsoft Graph Outlook Integration. Subfeature 2.13 Outlook Calendar Ingestion is implemented, validated, and awaiting user review. No follow-on subfeature may begin until the user explicitly approves continuation.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,49 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Subfeature 2.13 Outlook Calendar Ingestion
+
+**Date:** 2026-08-06
+
+**Branch:** feature/phase-2-microsoft-graph
+
+**Phase:** Phase 2 - Microsoft Graph Outlook Integration / Calendar Ingestion
+
+**Objective:** Add bounded, mock-first, read-only Outlook calendar ingestion using existing Microsoft Graph, credential, Source Record, observability, health, security, and governance foundations without live provider calls, calendar mutation, Task creation, schema changes, migrations, or deployment.
+
+**Implementation Summary:**
+
+- Added normalized calendar event previews and 31-day bounded `calendarView` retrieval.
+- Added recurring occurrence identity using calendar ID, event/occurrence ID, and start timestamp.
+- Added calendar-specific immutable Source Record persistence and duplicate detection.
+- Added safe API, health dashboard, integration UI status, structured logging, operational metrics, and tests.
+- Preserved `Calendars.Read`; no write scopes or write methods were added.
+
+**Validation Results:**
+
+- `pnpm prisma generate` passed.
+- `pnpm typecheck` passed.
+- `pnpm lint` passed with no warnings.
+- `pnpm test` passed with 25 test files and 161 tests.
+- `pnpm build` passed and included the calendar events API route.
+- `git diff --check` passed.
+- Focused calendar secret-pattern scan passed; no credential-shaped material was added to implementation files.
+- Calendar security boundary and documentation consistency reviews passed.
+- No schema change or database migration was required or performed.
+
+**Git Commit Hash:** Pending
+
+**Git Commit Message:** Pending approval
+
+**Known Limitations:**
+
+- Live Microsoft tenant behavior is not validated or authorized.
+- Ambiguous provider-local timestamps without an explicit offset are preserved with their provider timezone but are not converted to a UTC instant.
+- Persistence through the API is explicit with `persist=true`; automatic Task creation remains blocked.
+- Calendar subscriptions, webhooks, event writes, attendee ingestion, and recurrence expansion outside `calendarView` are not implemented.
+
+**Next Planned Subfeature:** Integration UI reconciliation and Phase 2 documentation cleanup may proceed only after review and explicit approval.
 
 ### Subfeature 2.12 Observability and Operations Foundation
 

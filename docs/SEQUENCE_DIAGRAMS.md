@@ -365,6 +365,34 @@ sequenceDiagram
 
 Subfeature 2.9.1 implements deterministic end-to-end workflow tests for the advisory executive intelligence pipeline. Tests use synthetic fixtures, mock providers, and in-memory services only; they do not call live Microsoft Graph, live AI providers, production databases, Outlook, calendars, email, or deployment systems.
 
+## Outlook Calendar Ingestion
+
+```mermaid
+sequenceDiagram
+    participant Caller
+    participant API as Calendar Events API
+    participant Calendar as Calendar Retrieval Service
+    participant Graph as Microsoft Graph Client
+    participant Source as Calendar Source Record Adapter
+
+    Caller->>API: GET with explicit start/end and bounded limits
+    API->>Calendar: Retrieve read-only calendarView
+    alt mock mode
+        Calendar-->>API: Normalized synthetic event previews
+    else separately approved live mode
+        Calendar->>Graph: GET me/calendarView with Calendars.Read
+        Graph-->>Calendar: Bounded provider pages
+        Calendar-->>API: Normalized event previews only
+    end
+    opt persist=true
+        API->>Source: Persist immutable occurrences
+        Source-->>API: Stored/duplicate/skipped results
+    end
+    API-->>Caller: Safe previews, persistence status, readiness metadata
+```
+
+This flow never writes calendar events, returns attendee lists or bodies, creates Tasks, calls AI providers, or treats mock validation as live tenant readiness.
+
 ```mermaid
 sequenceDiagram
     autonumber

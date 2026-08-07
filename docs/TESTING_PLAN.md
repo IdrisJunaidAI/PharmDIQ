@@ -154,6 +154,10 @@ The e2e suite uses mock providers, synthetic fixtures, in-memory repositories, a
 
 ## Required Test Expansion
 
+Subfeature 2.13 adds mock-first calendar coverage for normalized previews, explicit and oversized windows, pagination bounds, empty calendars, all-day events, timezone preservation, missing optional fields, organizer-address exclusion, recurring occurrence identity, immutable persistence, duplicate detection, idempotency, credential errors, throttling propagation, scope readiness, API validation, health output, integration UI language, structured logs, secret exclusion, and external-mutation protection.
+
+No calendar test calls a live provider, applies a migration, modifies a calendar event, or creates a Task.
+
 Add coverage for:
 
 - Manual task validation.

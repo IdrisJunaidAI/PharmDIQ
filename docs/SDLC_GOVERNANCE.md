@@ -103,4 +103,4 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Subfeature 2.12 Observability and Operations Foundation is complete. Do not begin Phase 3 Staging Environment planning until the user explicitly authorizes it.
+Subfeature 2.13 Outlook Calendar Ingestion is implemented, validated, and awaiting user review. Do not begin Integration UI reconciliation, the Phase 2 completion report, or Phase 3 planning until the user explicitly authorizes the next gate.

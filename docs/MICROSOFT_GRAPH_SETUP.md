@@ -45,6 +45,7 @@ Do not request these scopes in Phase 2.1:
 - OAuth callback: `GET /api/auth/microsoft/callback`
 - Safe integration status: `GET /api/integrations/microsoft/status`
 - Safe Outlook email previews: `GET /api/integrations/microsoft/outlook/emails`
+- Safe bounded Outlook calendar previews: `GET /api/integrations/microsoft/outlook/calendar/events?start=<ISO>&end=<ISO>`
 
 The login route validates Microsoft environment variables, creates a server-side OAuth state cookie, and redirects to Microsoft. The callback route validates provider errors, authorization code presence, and OAuth state.
 
@@ -53,6 +54,8 @@ The login route validates Microsoft environment variables, creates a server-side
 Subfeature 2.1 does not persist Microsoft access tokens or refresh tokens. If the callback token exchange succeeds, PharmDIQ creates only a token-handling placeholder and redirects to the integration page.
 
 Encrypted token persistence is required before live Outlook email or calendar retrieval can run against real Microsoft data. Local development should keep `OUTLOOK_EMAIL_RETRIEVAL_MODE=mock`.
+
+Local calendar retrieval must keep `OUTLOOK_CALENDAR_RETRIEVAL_MODE=mock`. Calendar requests require explicit timezone-qualified `start` and `end` values and cannot exceed 31 days. `persist=true` is explicit; retrieval never creates Tasks or changes Outlook events.
 
 ## Ingestion Plan
 

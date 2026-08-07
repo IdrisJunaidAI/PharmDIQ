@@ -48,6 +48,11 @@ const componentIcons = {
   outlookEmailRetrieval: Activity,
   retrievalMode: Repeat2,
   liveMailboxAccess: ShieldCheck,
+  outlookCalendarRetrieval: Activity,
+  calendarRetrievalMode: Repeat2,
+  calendarReadScope: ShieldCheck,
+  liveCalendarAccess: KeyRound,
+  calendarLiveValidation: ShieldCheck,
   sourceRecordRepository: Database,
   sourceRecordPersistence: ServerCog,
   duplicateDetection: Repeat2,
@@ -155,6 +160,11 @@ export default function AdminHealthPage() {
         <HealthCard title="Outlook Email Retrieval" component={health.outlookEmailRetrieval} icon="outlookEmailRetrieval" />
         <HealthCard title="Retrieval Mode" component={health.retrievalMode} icon="retrievalMode" />
         <HealthCard title="Live Mailbox Access" component={health.liveMailboxAccess} icon="liveMailboxAccess" />
+        <HealthCard title="Outlook Calendar Retrieval" component={health.outlookCalendarRetrieval} icon="outlookCalendarRetrieval" />
+        <HealthCard title="Calendar Retrieval Mode" component={health.calendarRetrievalMode} icon="calendarRetrievalMode" />
+        <HealthCard title="Calendar Read Scope" component={health.calendarReadScope} icon="calendarReadScope" />
+        <HealthCard title="Live Calendar Access" component={health.liveCalendarAccess} icon="liveCalendarAccess" />
+        <HealthCard title="Calendar Live Validation" component={health.calendarLiveValidation} icon="calendarLiveValidation" />
         <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
         <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
         <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />

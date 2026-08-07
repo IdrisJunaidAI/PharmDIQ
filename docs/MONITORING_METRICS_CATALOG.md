@@ -22,6 +22,8 @@ This catalog defines safe operational metrics for future monitoring. No metrics 
 | `average_workflow_duration_ms` | Average advisory workflow duration. | Workflow instrumentation | Per workflow | Operations | Performance | Not Started | Future metrics backend | Internal |
 | `external_mutation_protection_status` | Status proving no external provider mutation. | E2E assertions | Per test run | Security | External provider readiness | Available | Quality Dashboard and future metrics backend | Internal |
 | `live_provider_readiness_status` | Readiness of live Microsoft Graph, Outlook, and AI provider boundaries. | Readiness docs and health | Per readiness review | Operations | External provider readiness | Documented | Future operations dashboard | Internal |
+| `outlook_calendar_event_retrieval_count` | Count of normalized read-only calendar previews. | Outlook Calendar Retrieval | Per bounded request | Integrations | External provider readiness | Documented | Future metrics backend | Internal |
+| `outlook_calendar_duplicate_count` | Count of duplicate calendar occurrences. | Calendar Source Record Persistence | Per persistence batch | Source Records | External provider readiness | Documented | Future metrics backend | Internal |
 
 ## Sensitivity Rules
 
@@ -36,3 +38,4 @@ Metrics must not include:
 - Raw provider payloads.
 - Prompt text.
 - Patient or client-identifying content.
+- Calendar subjects, attendee data, organizer addresses, locations, or event bodies.

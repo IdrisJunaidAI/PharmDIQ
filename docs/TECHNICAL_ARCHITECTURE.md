@@ -9,7 +9,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Domain layer: Lightweight `src/domains/` boundaries for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Data layer: Prisma ORM with PostgreSQL.
 - AI layer: Provider-agnostic AI Gateway and Prompt Builder Framework with deterministic mock provider, live-provider placeholders, safe typed errors, prompt sanitization, prompt versioning, and structured output validation.
-- Integration layer: Microsoft Graph Client SDK, Outlook email retrieval service, plus Zoom and Twilio scaffolds.
+- Integration layer: Microsoft Graph Client SDK, Outlook email retrieval, bounded Outlook calendar retrieval, plus Zoom and Twilio scaffolds.
 
 ## Architecture Governance
 
@@ -36,6 +36,8 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - Integration connector layer.
 - Microsoft Graph transport client with credential repository lookup, safe relative paths, retry and throttling policy, pagination helper, typed safe errors, and token refresh placeholder boundary.
 - Outlook email retrieval service that normalizes selected `/me/messages` metadata into safe `outlook_email` previews.
+- Outlook calendar retrieval service that validates explicit 31-day maximum windows, reads bounded `/me/calendarView` pages, and normalizes metadata-only `outlook_calendar` event previews.
+- Calendar Source Record adapter that persists immutable occurrence evidence using calendar ID, provider event ID, and occurrence start without attendee data or Task creation.
 - Source record persistence service that stores immutable normalized provider records and performs duplicate detection before insert.
 - AI Gateway facade with `generateStructuredOutput`, `generateSummary`, and `classifyContent` methods.
 - Prompt Builder Framework for safe, versioned, reusable prompt packages.
@@ -84,21 +86,23 @@ Existing implementation modules remain in `src/lib/` and are re-exported through
 2. Normalized Outlook previews are checked for duplicates by provider, source type, external ID, conversation context, and internet message ID.
 3. New source records are persisted as immutable communication history.
 4. Duplicate source records are not inserted; existing metadata may be annotated.
-5. AI Gateway requests can be routed through deterministic mock mode for structured output, summaries, and classification without calling external providers.
-6. Prompt Builder prepares safe, versioned prompt packages from approved source record summaries without calling providers.
-7. AI Task Candidate Extraction reads immutable source records, calls the AI Gateway abstraction, and returns in-memory advisory candidates.
-8. Task Candidates are validated for required fields, allowed values, confidence range, date safety, and source-record linkage.
-9. Confidence and Explainability evaluation assigns confidence bands, applies business rules, flags human review needs, and prepares in-memory AI Decision Traces.
-10. Advisory Task Deduplication compares candidates against task-like records, source relationships, and other candidates in the same batch.
-11. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
-12. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
-13. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
-14. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
-15. GitHub Actions CI validates pull requests and branch pushes with Prisma generation, TypeScript, ESLint, tests, production build, and whitespace checks.
-16. Deployment Readiness Review evaluates local, CI, staging, production, live-provider, database, secret, monitoring, rollback, and UAT readiness without deploying.
-17. Observability foundation standardizes safe structured logs, redaction, trace context, metrics catalog, and health statuses without connecting a backend.
-18. Priority score ranks task in the executive dashboard.
-19. Daily report generator summarizes active priorities at 8:00 AM local time.
+5. Outlook calendar retrieval requires an explicit timezone-qualified range, uses GET-only calendarView access, and returns normalized event previews in mock mode by default.
+6. Calendar occurrences can be persisted through a calendar-specific adapter; occurrence identity is independent of email message identity and recurring events group by series master ID when available.
+7. AI Gateway requests can be routed through deterministic mock mode for structured output, summaries, and classification without calling external providers.
+8. Prompt Builder prepares safe, versioned prompt packages from approved source record summaries without calling providers.
+9. AI Task Candidate Extraction reads immutable source records, calls the AI Gateway abstraction, and returns in-memory advisory candidates.
+10. Task Candidates are validated for required fields, allowed values, confidence range, date safety, and source-record linkage.
+11. Confidence and Explainability evaluation assigns confidence bands, applies business rules, flags human review needs, and prepares in-memory AI Decision Traces.
+12. Advisory Task Deduplication compares candidates against task-like records, source relationships, and other candidates in the same batch.
+13. Deduplication returns in-memory recommendations only; Task creation, Task updates, candidate merges, and outcome persistence remain future controlled subfeatures.
+14. Audit Logging Framework records validated in-memory events for candidate extraction, confidence, explainability, deduplication, human review, prompts, AI Gateway, validation, and health checks.
+15. Integration tests verify Source Record, AI, Task Intelligence, Deduplication, Audit, Health, security boundary, and error propagation behavior with mock fixtures only.
+16. End to End Workflow tests validate the full advisory executive intelligence pipeline with synthetic fixtures, mock providers, in-memory repositories, audit traceability, human review routing, and no external mutation.
+17. GitHub Actions CI validates pull requests and branch pushes with Prisma generation, TypeScript, ESLint, tests, production build, and whitespace checks.
+18. Deployment Readiness Review evaluates local, CI, staging, production, live-provider, database, secret, monitoring, rollback, and UAT readiness without deploying.
+19. Observability foundation standardizes safe structured logs, redaction, trace context, metrics catalog, and health statuses without connecting a backend.
+20. Priority score ranks task in the executive dashboard.
+21. Daily report generator summarizes active priorities at 8:00 AM local time.
 
 ## Integration Testing Boundary
 

@@ -330,6 +330,24 @@ Current decisions:
 - Staging deployment readiness: No-Go.
 - Production deployment readiness: No-Go.
 
+## Subfeature 2.13: Outlook Calendar Ingestion
+
+Implemented scope:
+
+- Mock-first, read-only Outlook calendar event retrieval through the existing Microsoft Graph Client SDK.
+- Explicit timezone-qualified `start` and `end` parameters with a maximum 31-day calendar window.
+- Bounded item and page sizes and safe `calendarView` pagination.
+- Provider-neutral normalized calendar previews containing event/occurrence identity, subject, start/end, time zones, all-day status, organizer display name, bounded location and web link, event type, series master ID, and last-modified timestamp.
+- No attendee lists, organizer address, bodies, HTML, attachments, raw provider payloads, or credential material in the application contract.
+- Recurring occurrence identity based on calendar ID, provider occurrence/event ID, and occurrence start.
+- Calendar-specific immutable Source Record persistence using `outlook_calendar`, idempotent duplicate detection, and series-master grouping.
+- Safe `GET /api/integrations/microsoft/outlook/calendar/events` route with optional explicit persistence.
+- Health, integration UI, structured logging, metrics catalog, unit-test, and integration-test coverage.
+
+Subfeature 2.13 does not call live Microsoft Graph in mock mode, use live tenant data, request `Calendars.ReadWrite`, create or update calendar events, create subscriptions or webhooks, return attendee data, create Tasks, call AI providers, run migrations, deploy, or mutate external systems.
+
+The generic Source Record schema supports calendar evidence without a schema change or migration.
+
 ## Security Rules
 
 - Do not send emails.

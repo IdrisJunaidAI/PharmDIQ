@@ -7,12 +7,12 @@
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-2-microsoft-graph` |
 | Current phase | Phase 2 - Microsoft Graph Outlook Integration |
-| Latest completed subfeature | Subfeature 2.12 Observability and Operations Foundation |
-| Current milestone | Phase 3 Staging Environment planning |
-| Current release status | `v0.10.2` Observability and Operations Foundation awaiting review |
+| Latest completed subfeature | Subfeature 2.13 Outlook Calendar Ingestion validated and awaiting review |
+| Current milestone | Integration UI reconciliation and Phase 2 completion governance |
+| Current release status | Unreleased calendar ingestion work; release version pending reconciliation |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next phase | Phase 3 Staging Environment planning after approval |
+| Recommended next phase | Complete Phase 2 Integration UI and completion-report gates after approval |
 
 This dashboard is an operational quality snapshot after Subfeature 2.12 Observability and Operations Foundation. It does not approve staging or production deployment.
 
@@ -65,12 +65,12 @@ Latest validation results for the current repository state:
 | `pnpm prisma generate` | Passed | Prisma Client generated successfully. |
 | `pnpm typecheck` | Passed | TypeScript validation completed with `tsc --noEmit`. |
 | `pnpm lint` | Passed | ESLint completed. |
-| `pnpm test` | Passed | 23 test files passed; 146 tests passed. |
+| `pnpm test` | Passed | 25 test files passed; 161 tests passed. |
 | `pnpm build` | Passed | Next.js production build completed. |
 | `git diff --check` | Passed | No whitespace errors reported. |
 | Lightweight secret-pattern scan | Passed for touched files | No real secret-shaped values found in touched files. |
 | Test file count | 23 | Repository test files under `src/**/*.test.ts`. |
-| Total test count | 146 | Latest Vitest run. |
+| Total test count | 161 | Latest Vitest run across 25 files. |
 | Statement coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Branch coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Performance benchmark | Not Yet Measured | No performance benchmark suite is configured yet. |
@@ -209,7 +209,7 @@ Current ADRs:
 | Domain | Implementation | Tests | Documentation | Known Limitations |
 | --- | --- | --- | --- | --- |
 | Credentials | Complete foundation | Complete for current scope | Complete | Live refresh and production credential operations remain placeholder or future controlled work. |
-| Integrations | Complete Microsoft Graph foundation and mock-first Outlook retrieval | Complete for current scope | Complete | Live client tenant usage remains blocked; calendar ingestion is not implemented. |
+| Integrations | Complete Microsoft Graph foundation, mock-first Outlook email retrieval, and bounded mock-first calendar ingestion | Complete for current scope | Complete | Live client tenant usage remains blocked; calendar writes and live validation are not implemented. |
 | Source Records | Complete persistence foundation | Complete for current scope | Complete | Source Record mutation is limited to metadata annotations; production migration approval is still required before production use. |
 | AI | Complete mock-first gateway, prompt builder, and advisory extraction foundation | Complete for current scope | Complete | Live AI providers are placeholders; no real AI provider calls are approved. |
 | Tasks | Complete advisory candidate, confidence, explainability, and deduplication foundations | Complete for current scope | Complete | Task persistence, review queues, and end-to-end workflow creation are not implemented. |
@@ -293,11 +293,13 @@ Passing these checks does not automatically approve deployment. Deployment still
 
 ## Phase 2 Remaining Work
 
-- Phase 3 Staging Environment
+- Integration UI reconciliation.
+- Documentation cleanup and formal Phase 2 completion report.
+- User review and approval of Subfeature 2.13.
 
 ## Go / No-Go Recommendation
 
-Proceeding to Phase 3 Staging Environment planning is a Conditional Go after user review and explicit approval.
+Proceeding to Integration UI reconciliation and the Phase 2 completion-report gate is a Conditional Go after Subfeature 2.13 review and explicit approval. Phase 3 remains blocked until Phase 2 closes.
 
 Future staging planning is Conditional Go.
 

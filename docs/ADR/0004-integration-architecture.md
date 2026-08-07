@@ -18,6 +18,8 @@ The lightweight domain structure exposes integration code through `src/domains/i
 
 Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic source record persistence. Integration services remain responsible for provider retrieval and normalization, while the source-record domain owns immutable storage, metadata-only updates, and duplicate detection before insert.
 
+Subfeature 2.13 adds a separate Outlook Calendar Retrieval service above the same Microsoft Graph Client SDK. It uses bounded read-only `calendarView` queries, returns provider-neutral metadata-only event previews, and delegates immutable persistence to a calendar-specific Source Record adapter. Calendar occurrence identity combines calendar ID, provider event/occurrence ID, and occurrence start; series master ID is grouping metadata rather than the unique occurrence key.
+
 ## Alternatives Considered
 
 - Build each connector as a full independent module with its own token storage. Rejected because it increases security drift.
@@ -34,6 +36,7 @@ Subfeature 2.5 connects normalized Outlook email previews to provider-agnostic s
 - Email preview retrieval is separated from future source persistence and extraction workflows.
 - Provider connectors have a domain import boundary while existing implementation imports remain stable.
 - Source record persistence is separated from future AI task extraction and task deduplication.
+- Email and calendar normalizers remain separate because message and recurring-occurrence identity have different semantics.
 - Confidence and Explainability remain in the task domain and do not mutate provider integrations or source records.
 - Advisory Task Deduplication remains in the task domain and does not mutate provider integrations, Outlook, calendars, or source records.
 

@@ -153,6 +153,30 @@ export const operationalMetricsCatalog: OperationalMetricDefinition[] = [
     currentStatus: "available",
     futureBackend: "Quality Dashboard and future metrics backend",
     sensitivity: "internal"
+  },
+  {
+    name: "outlook_calendar_event_retrieval_count",
+    description: "Count of normalized read-only Outlook calendar event previews without attendee or body content.",
+    category: "external_provider_readiness",
+    source: "Outlook Calendar Retrieval Service",
+    frequency: "Per bounded retrieval",
+    owner: "Integrations Domain",
+    stage: "documented",
+    currentStatus: "documented",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "outlook_calendar_duplicate_count",
+    description: "Count of duplicate calendar occurrences detected by immutable Source Record persistence.",
+    category: "external_provider_readiness",
+    source: "Calendar Source Record Persistence Service",
+    frequency: "Per persistence batch",
+    owner: "Source Records Domain",
+    stage: "documented",
+    currentStatus: "documented",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
   }
 ];
 

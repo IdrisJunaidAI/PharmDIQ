@@ -11,6 +11,7 @@ import { validateMicrosoftTokenEncryptionKey } from "@/lib/credentials/encryptio
 import { getMicrosoftGraphClientHealth } from "@/lib/integrations/microsoft-graph-client";
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email-retrieval";
+import { getOutlookCalendarRetrievalHealth } from "@/lib/integrations/outlook-calendar-retrieval";
 import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
 
 export type ConfigurationStatus =
@@ -47,6 +48,11 @@ export interface HealthSnapshot {
   outlookEmailRetrieval: HealthComponent;
   retrievalMode: HealthComponent;
   liveMailboxAccess: HealthComponent;
+  outlookCalendarRetrieval: HealthComponent;
+  calendarRetrievalMode: HealthComponent;
+  calendarReadScope: HealthComponent;
+  liveCalendarAccess: HealthComponent;
+  calendarLiveValidation: HealthComponent;
   sourceRecordRepository: HealthComponent;
   sourceRecordPersistence: HealthComponent;
   duplicateDetection: HealthComponent;
@@ -265,6 +271,7 @@ export function getHealthSnapshot(
   const tokenRepository = summarizeTokenRepository(env);
   const graphClientHealth = getMicrosoftGraphClientHealth();
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
+  const outlookCalendarHealth = getOutlookCalendarRetrievalHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
@@ -295,6 +302,11 @@ export function getHealthSnapshot(
     outlookEmailHealth.outlookEmailRetrieval,
     outlookEmailHealth.retrievalMode,
     outlookEmailHealth.liveMailboxAccess,
+    outlookCalendarHealth.outlookCalendarRetrieval,
+    outlookCalendarHealth.calendarRetrievalMode,
+    outlookCalendarHealth.calendarReadScope,
+    outlookCalendarHealth.liveCalendarAccess,
+    outlookCalendarHealth.calendarLiveValidation,
     sourceRecordHealth.sourceRecordRepository,
     sourceRecordHealth.sourceRecordPersistence,
     sourceRecordHealth.duplicateDetection,
@@ -359,6 +371,11 @@ export function getHealthSnapshot(
     outlookEmailRetrieval: outlookEmailHealth.outlookEmailRetrieval,
     retrievalMode: outlookEmailHealth.retrievalMode,
     liveMailboxAccess: outlookEmailHealth.liveMailboxAccess,
+    outlookCalendarRetrieval: outlookCalendarHealth.outlookCalendarRetrieval,
+    calendarRetrievalMode: outlookCalendarHealth.calendarRetrievalMode,
+    calendarReadScope: outlookCalendarHealth.calendarReadScope,
+    liveCalendarAccess: outlookCalendarHealth.liveCalendarAccess,
+    calendarLiveValidation: outlookCalendarHealth.calendarLiveValidation,
     sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
     sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
     duplicateDetection: sourceRecordHealth.duplicateDetection,

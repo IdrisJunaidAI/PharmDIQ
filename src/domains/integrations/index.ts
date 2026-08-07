@@ -4,5 +4,6 @@ export * from "@/lib/integrations/microsoft-graph-client";
 export * from "@/lib/integrations/microsoft-status";
 export * from "@/lib/integrations/microsoft-token-store";
 export * from "@/lib/integrations/outlook-email-retrieval";
+export * from "@/lib/integrations/outlook-calendar-retrieval";
 export * from "@/lib/integrations/twilio";
 export * from "@/lib/integrations/zoom";

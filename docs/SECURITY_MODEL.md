@@ -81,6 +81,22 @@ Security rules:
 - Update only metadata when duplicate detection or operational annotations require it.
 - Keep AI task extraction and task deduplication disabled until later approved subfeatures.
 
+Calendar evidence uses the same immutable repository through a calendar-specific adapter; it is not forced through the email-specific persistence service.
+
+## Outlook Calendar Ingestion
+
+Subfeature 2.13 adds bounded, read-only Outlook calendar event retrieval and calendar-specific Source Record persistence.
+
+- Require `Calendars.Read`; reject configurations containing `Calendars.ReadWrite`.
+- Use mock mode by default and do not call Microsoft Graph during automated tests.
+- Require explicit timezone-qualified start and end values and cap each request at 31 days.
+- Use only GET-based `calendarView` pagination through the existing safe Microsoft Graph transport.
+- Do not create, update, delete, accept, decline, cancel, share, subscribe to, or otherwise mutate calendar events.
+- Do not return or persist attendee lists, organizer addresses, event bodies, HTML, attachments, raw Graph payloads, credentials, or authorization headers.
+- Use occurrence identity for immutable duplicate detection; do not treat recurring instances as email messages.
+- Do not create Tasks or call AI providers from calendar ingestion.
+- Report mock validation separately from live tenant readiness.
+
 ## AI Gateway
 
 Subfeatures 2.6.1, 2.6.2, 2.6.3, and 2.6.4 add a provider-agnostic AI Gateway foundation, Prompt Builder Framework, in-memory AI Task Candidate Extraction Engine, and Confidence and Explainability Engine. The gateway exposes structured output, summary, and classification methods while keeping live AI providers disabled until later approval. The Prompt Builder prepares reusable prompt packages. The extractor produces advisory Task Candidates only. Confidence and explainability services evaluate candidates, apply business rules, flag human review needs, and prepare in-memory AI Decision Traces.
