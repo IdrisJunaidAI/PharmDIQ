@@ -100,7 +100,24 @@ describe("Microsoft OAuth configuration", () => {
     const status = getMicrosoftIntegrationStatus(validEnv);
 
     expect(status.configured).toBe(true);
-    expect(status.status).toBe("Ready to Connect");
+    expect(status.phase).toBe("Phase 2 Microsoft Outlook Integration");
+    expect(status.status).toBe("Mock Ready; Live Validation Pending");
     expect(status.tokenPersistence).toContain("stores no Microsoft tokens");
+    expect(status.ingestion.outlookEmail).toEqual({ implemented: true, validation: "mock", access: "read-only" });
+    expect(status.ingestion.outlookCalendar).toEqual({ implemented: true, validation: "mock", access: "read-only" });
+    expect(status.providerValidation).toBe("not_live_validated");
+    expect(status.productionReadiness).toBe("not_ready");
+    expect(status.automaticTaskCreation).toBe(false);
+    expect(status.writeAccess).toBe(false);
+    expect(status.blockedCapabilities).toContain("Calendars.ReadWrite");
+    expect(status.blockedCapabilities).toContain("Automatic Task creation");
+
+    const unsafeStatus = getMicrosoftIntegrationStatus({
+      ...validEnv,
+      MICROSOFT_SCOPES: `${validEnv.MICROSOFT_SCOPES} Calendars.ReadWrite`
+    });
+    expect(unsafeStatus.configured).toBe(false);
+    expect(unsafeStatus.status).toBe("Mock Ready; Configuration Required");
+    expect(unsafeStatus.forbiddenScopes).toContain("Calendars.ReadWrite");
   });
 });

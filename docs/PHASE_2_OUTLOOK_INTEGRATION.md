@@ -24,8 +24,8 @@ Development is broken into controlled subfeatures. Each subfeature stops at an S
 16. Deployment readiness review.
 17. Observability and operations foundation.
 18. Outlook calendar ingestion.
-19. Integration UI updates.
-20. Documentation cleanup and Phase 2 completion report.
+19. Integration UI updates. Complete through the Outlook integration card and admin health dashboard evidence delivered across Subfeatures 2.1-2.13.
+20. Documentation cleanup and Phase 2 completion report. Complete; Phase 2 is closed pending product owner release approval.
 
 ## Subfeature 2.1: Microsoft OAuth Setup
 
@@ -347,6 +347,20 @@ Implemented scope:
 Subfeature 2.13 does not call live Microsoft Graph in mock mode, use live tenant data, request `Calendars.ReadWrite`, create or update calendar events, create subscriptions or webhooks, return attendee data, create Tasks, call AI providers, run migrations, deploy, or mutate external systems.
 
 The generic Source Record schema supports calendar evidence without a schema change or migration.
+
+## Integration UI Reconciliation and Completion Gate
+
+Repository history defines the remaining UI requirement only as "Integration UI updates" and contains no unmet acceptance criterion beyond accurate integration-state representation. The existing visible UI satisfied the requirement. Reconciliation found one narrow stale status-API description, which was updated without changing provider behavior or page design:
+
+- `/integrations` identifies Microsoft Outlook as not connected, names the required credential variables, shows only `Mail.Read`, `Calendars.Read`, and `offline_access`, and states that email and calendar retrieval are read-only and mock validated.
+- `/admin/health` reports Microsoft OAuth configuration, credential storage, token repository, Outlook email retrieval mode, live mailbox availability, Outlook calendar retrieval mode, `Calendars.Read` availability, live calendar availability, and live calendar validation independently.
+- The UI states that live tenant validation and production readiness remain blocked, no write access is enabled, and no automatic Task creation occurs.
+- `/api/integrations/microsoft/status` now describes the overall Phase 2 state instead of only Subfeature 2.1 and explicitly reports mock-only email/calendar validation, no live validation, no production readiness, no write access, and no automatic Task creation.
+- Unit and integration tests verify these representation and security boundaries.
+
+Integration UI reconciliation is complete with a minimal status-representation correction. This conclusion does not mean that live Microsoft access is configured, live validated, or production ready.
+
+The formal completion record is `docs/PHASE_2_COMPLETION_REPORT.md`. Phase 2 is closed pending product owner release approval. Phase 3, staging work, deployment, and live-provider validation remain separately gated.
 
 ## Security Rules
 

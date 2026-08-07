@@ -5,14 +5,35 @@ export function getMicrosoftIntegrationStatus(env: Record<string, string | undef
 
   return {
     provider: "Microsoft Outlook",
-    phase: "2.1 Microsoft OAuth Setup",
+    phase: "Phase 2 Microsoft Outlook Integration",
     configured: validation.ok,
-    status: validation.ok ? "Ready to Connect" : "Configuration Required",
+    status: validation.ok ? "Mock Ready; Live Validation Pending" : "Mock Ready; Configuration Required",
     missingEnv: validation.missingEnv,
     missingScopes: validation.missingScopes,
     forbiddenScopes: validation.forbiddenScopes,
-    tokenPersistence: "Encrypted token persistence is pending; Subfeature 2.1 stores no Microsoft tokens.",
-    allowedCapabilities: ["OAuth sign-in", "Mail.Read consent", "Calendars.Read consent"],
-    blockedCapabilities: ["Mail.Send", "Mail.ReadWrite", "Calendars.ReadWrite"]
+    tokenPersistence:
+      "Encrypted credential storage is implemented; the OAuth callback remains a no-persistence placeholder and stores no Microsoft tokens.",
+    ingestion: {
+      outlookEmail: { implemented: true, validation: "mock", access: "read-only" },
+      outlookCalendar: { implemented: true, validation: "mock", access: "read-only" }
+    },
+    providerValidation: "not_live_validated",
+    productionReadiness: "not_ready",
+    automaticTaskCreation: false,
+    writeAccess: false,
+    allowedCapabilities: [
+      "OAuth sign-in",
+      "Mail.Read consent",
+      "Calendars.Read consent",
+      "Mock Outlook email previews",
+      "Mock Outlook calendar previews"
+    ],
+    blockedCapabilities: [
+      "Mail.Send",
+      "Mail.ReadWrite",
+      "Calendars.ReadWrite",
+      "Automatic Task creation",
+      "Production use"
+    ]
   };
 }

@@ -103,4 +103,16 @@ The current decisions are:
 
 ## Current Standing Instruction
 
-Subfeature 2.13 Outlook Calendar Ingestion is implemented, validated, and awaiting user review. Do not begin Integration UI reconciliation, the Phase 2 completion report, or Phase 3 planning until the user explicitly authorizes the next gate.
+Phase 2 is closed pending product owner release approval. Do not tag, release, deploy, begin an engineering readiness workstream, or begin Phase 3 until the user explicitly authorizes the applicable next gate.
+
+## Release Version Policy
+
+- Annotated or lightweight Git tags are the canonical identifiers for released repository checkpoints.
+- `CHANGELOG.md` must use the corresponding tag version for released entries and must distinguish unreleased recommendations from completed releases.
+- `package.json` currently retains the historical application-manifest version `0.1.0`; it is not the authoritative release identifier in the current repository state.
+- At the next explicitly authorized release checkpoint, the package version should be reconciled with the release tag as one reviewed change. It must not be changed during documentation reconciliation alone.
+- The latest existing release is `v0.11.0`. The recommended next release for completed Phase 2, including Outlook calendar ingestion, is `v0.12.0`; no tag or package-version change is authorized by this completion gate.
+
+## Canonical Roadmap Governance
+
+`docs/PRODUCT_REQUIREMENTS.md` is authoritative for product phase numbering: Phase 3 is Teams, followed by Zoom, SMS and calls, AI intelligence, scheduled reporting, approval delivery, production hardening, and multi-company administration. Staging is an engineering or release-readiness gate and does not renumber product phases.

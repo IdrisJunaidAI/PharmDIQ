@@ -17,6 +17,10 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 - Updated the Microsoft Outlook integration UI description to distinguish mock validation, read-only access, live validation, and automatic Task creation boundaries.
 - Extended integration and source-record domain exports for calendar ingestion.
+- Reconciled the Integration UI requirement as complete from existing application and health UI evidence, and updated the safe Microsoft status response from a stale Subfeature 2.1 description to the current Phase 2 mock/live and production boundaries.
+- Restored the Product Requirements sequence as the canonical product roadmap and classified staging as an engineering readiness gate.
+- Documented Git tags as the canonical release identifiers and `v0.12.0` as the proposed Phase 2 release.
+- Added the formal Phase 2 completion report and synchronized closure governance documents.
 
 ### Security
 
@@ -29,14 +33,14 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Status
 
-- Subfeature 2.13 Outlook Calendar Ingestion is implemented, validated, and awaiting review.
+- Phase 2 is closed pending product owner release approval.
 - Live Microsoft tenant validation, calendar writes, automatic Task creation, deployment, and database migrations remain blocked.
 
 ### Next Milestone
 
-- Integration UI reconciliation and Phase 2 documentation cleanup after approval. Release version remains pending version-policy reconciliation.
+- Product owner release approval. Proposed release: `v0.12.0`; no tag has been created.
 
-## [0.10.2] - 2026-07-11
+## [0.11.0] - 2026-07-11
 
 ### Added
 
@@ -74,7 +78,7 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Next Milestone
 
-- v0.10.3: Phase 3 Staging Environment planning after approval.
+- Phase 2 Outlook calendar ingestion and completion gates after approval.
 
 ## [0.10.1] - 2026-07-11
 
@@ -113,7 +117,7 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ### Next Milestone
 
-- v0.10.2: Observability and Operations Foundation after approval.
+- v0.11.0: Observability and Operations Foundation after approval.
 
 ## [0.10.0] - 2026-07-11
 

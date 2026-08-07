@@ -34,6 +34,8 @@ The primary user is a founder or executive leader coordinating multiple regulate
 
 ## Later Phases
 
+This sequence is the canonical product roadmap. Staging and release-readiness work are engineering gates that support the product phases; they do not receive product phase numbers.
+
 - Phase 2: Outlook email and calendar ingestion through Microsoft Graph.
 - Phase 3: Teams meeting ingestion and action item extraction.
 - Phase 4: Zoom meeting and transcript ingestion.
