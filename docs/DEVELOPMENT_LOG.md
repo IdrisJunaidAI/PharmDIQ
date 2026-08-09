@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 Zoom scope lock is the current planning checkpoint; Phase 4.1 has not started.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 and Phase 4.1 Zoom contracts/fixtures are complete; Phase 4.2 remains unstarted.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 4.0 - Zoom scope lock and architecture foundation. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.1 has not started. Live provider access, migration execution, deployment, staging, and Phase 4 implementation remain separately gated.
+Phase 4.1 - Zoom contracts and synthetic mock fixture foundation. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.2 remains unstarted. Live provider access, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -26,6 +26,14 @@ After every future completed subfeature, update this document before stopping fo
 
 ## Completed Subfeatures
 
+### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
+
+**Date:** 2026-08-09
+
+**Objective:** Establish provider-neutral Zoom meeting, recording, and transcript contracts with bounded validation, deterministic identities, provider-input boundaries, and synthetic fixtures without retrieval, persistence, OAuth, or external calls.
+
+**Validation:** 33 test files and 256 tests passed; typecheck, lint, build, Prisma generation, whitespace, and secret/fixture safety checks passed. No schema or migration change, live provider call, deployment, or staging activity occurred.
+
 ### Phase 4.0 Zoom Scope Lock and Architecture Foundation
 
 **Date:** 2026-08-09
@@ -36,7 +44,7 @@ After every future completed subfeature, update this document before stopping fo
 
 **Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Future Phase 4.3 work must validate scheme, approved Zoom host family, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits. No downloader exists in Phase 4.0.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.1 has not started. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.1 is complete and Phase 4.2 remains unstarted. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

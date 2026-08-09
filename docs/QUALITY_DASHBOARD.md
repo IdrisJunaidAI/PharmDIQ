@@ -6,15 +6,15 @@
 | --- | --- |
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-4-zoom` |
-| Current phase | Phase 4.0 - Zoom scope lock and architecture foundation |
-| Latest completed subfeature | Phase 4.0 scope lock; Phase 4.1 not started |
-| Current milestone | Phase 4.0 scope-lock approval |
-| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.0 pending approval |
+| Current phase | Phase 4.1 - Zoom contracts and synthetic mock fixture foundation |
+| Latest completed subfeature | Phase 4.1 contracts and fixtures |
+| Current milestone | Phase 4.2 bounded Zoom meeting discovery |
+| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.1 committed on `feature/phase-4-zoom` |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Approve and begin Phase 4.1 mock-first Zoom contracts; keep live consent, migration execution, deployment, and staging separately blocked |
+| Recommended next action | Begin Phase 4.2 mock-first Zoom meeting discovery; keep live consent, migration execution, deployment, and staging separately blocked |
 
-This dashboard is the operational quality snapshot for the Phase 4.0 planning gate. It does not approve implementation, live provider access, staging, or production deployment.
+This dashboard is the operational quality snapshot for the Phase 4.1 implementation checkpoint. It does not approve live provider access, staging, or production deployment.
 
 ## Quality Scorecard
 
