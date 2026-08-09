@@ -1,6 +1,6 @@
 # Phase 3 Teams Scope Lock
 
-Status: Phase 3.3 mock-first transcript retrieval and normalization complete. No live Teams retrieval, schema change, migration, deployment, staging activity, or AI-provider call has occurred.
+Status: Phase 3.4 mock-first Teams Source Record persistence and atomic idempotency complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or AI-provider call has occurred.
 
 ## Baseline and authority
 
@@ -13,6 +13,10 @@ The contract and fixture foundation is implemented in `src/lib/integrations/team
 ## Phase 3.3 implementation status
 
 Mock-first transcript metadata and content retrieval is implemented in `src/lib/integrations/teams-transcript-retrieval.ts` with focused tests. It uses only delegated `/me/onlineMeetings/{meetingId}/transcripts` and `/content` paths, enforces transcript count, pagination, byte, segment, and preview limits, supports attributed VTT and unattributed Graph transcript text, and normalizes policy-disabled, unavailable, expired, ineligible, throttled, and attribution-forbidden outcomes safely. The existing Graph transport now supports bounded text responses and explicit `Accept` negotiation without changing OAuth configuration. `OnlineMeetingTranscript.Read.All` remains a separately reviewed future delegated permission; no consent request or live provider call occurred.
+
+## Phase 3.4 implementation status
+
+Teams meeting and transcript persistence is implemented through the existing owner-scoped `SourceRecordRepository` in `src/lib/source-records/teams-source-record-service.ts`. Meeting identity remains `MICROSOFT_GRAPH / teams_meeting / onlineMeetingId`; transcript identity remains `MICROSOFT_GRAPH / teams_transcript / onlineMeetingId:transcriptId`. Atomic duplicate handling reuses the corrected uniqueness/P2002 boundary, duplicate metadata is the only permitted duplicate annotation, and nested evidence is cloned to preserve immutability. The pending tenant-isolation migration remains **NOT EXECUTED**; no live database persistence validation, AI workflow, Task Candidate, Task creation, or external mutation was added.
 
 ## 1. Phase 3 MVP definition
 
