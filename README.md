@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1 is implemented. Phase 2 Microsoft Graph Outlook implementation and the corrections arising from independent review were committed in remediation commit `7da094be8ad584597a4e0af5d93e16f1d744e9b0`. The owner-scoped migration artifact is created and reviewed but not executed, and no database has been post-migration validated. Because no eligible independent GitHub approver was available, the Product Owner documented a one-time exception authorizing a normal Phase 2 merge after final green CI and clean mergeability. This is not independent approval and does not change future review policy; migration execution, release tagging, deployment, staging, and Phase 3 remain separately blocked:
+Phase 1 and the Phase 2 Microsoft Graph Outlook foundation are released in `v0.12.0`. Phase 3 Teams mock-first implementation (scope lock through end-to-end verification) is complete on `feature/phase-3-microsoft-teams` pending PR CI and merge review. No live Teams or AI provider call, migration execution, deployment, or staging validation has occurred; transcript availability remains subject to Graph access controls and Teams tenant transcript policy:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -24,7 +24,9 @@ Phase 1 is implemented. Phase 2 Microsoft Graph Outlook implementation and the c
 - Deployment Readiness Review, risk register, environment variable inventory, rollback plan draft, and staging readiness checklist.
 - Observability domain with structured logging, redaction, metrics catalog, trace context helpers, operations runbook, incident response plan, and safe health statuses.
 - Bounded asynchronous Microsoft Graph retry delays and redaction of structured log messages, warnings, metadata, and errors.
+- Mock-first Microsoft Teams meeting/transcript intelligence path with owner-scoped immutable evidence, advisory action candidates, health/audit/observability status, and end-to-end negative-path verification; no automatic Task creation or external mutation.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
+- Phase 3 scope lock and completion evidence in `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` and `docs/PHASE_3_COMPLETION_REPORT.md`.
 
 ## Technology Stack
 

@@ -13,6 +13,7 @@ import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
 import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email-retrieval";
 import { getOutlookCalendarRetrievalHealth } from "@/lib/integrations/outlook-calendar-retrieval";
 import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
+import { getTeamsHealth } from "@/lib/integrations/teams-health";
 
 export type ConfigurationStatus =
   | "configured"
@@ -21,7 +22,15 @@ export type ConfigurationStatus =
   | "mock"
   | "mocked"
   | "healthy"
-  | "unavailable";
+  | "unavailable"
+  | "mock_ready"
+  | "scope_required"
+  | "tenant_policy_required"
+  | "credential_unavailable"
+  | "provider_unvalidated"
+  | "migration_dependency"
+  | "production_blocked"
+  | "ready_for_mock_validation";
 export type OverallHealthStatus = "healthy" | "degraded";
 
 export interface HealthComponent {
@@ -53,6 +62,21 @@ export interface HealthSnapshot {
   calendarReadScope: HealthComponent;
   liveCalendarAccess: HealthComponent;
   calendarLiveValidation: HealthComponent;
+  teamsIntegration: HealthComponent;
+  teamsContracts: HealthComponent;
+  teamsMeetingDiscovery: HealthComponent;
+  teamsTranscriptRetrieval: HealthComponent;
+  teamsSourceRecordPersistence: HealthComponent;
+  teamsAdvisoryExtraction: HealthComponent;
+  teamsMockValidation: HealthComponent;
+  teamsCalendarsReadPermission: HealthComponent;
+  teamsOnlineMeetingsReadPermission: HealthComponent;
+  teamsTranscriptPermission: HealthComponent;
+  teamsTranscriptTenantPolicy: HealthComponent;
+  teamsCredentialReadiness: HealthComponent;
+  teamsProviderValidation: HealthComponent;
+  teamsMigrationDependency: HealthComponent;
+  teamsProductionReadiness: HealthComponent;
   sourceRecordRepository: HealthComponent;
   sourceRecordPersistence: HealthComponent;
   duplicateDetection: HealthComponent;
@@ -272,6 +296,7 @@ export function getHealthSnapshot(
   const graphClientHealth = getMicrosoftGraphClientHealth();
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
   const outlookCalendarHealth = getOutlookCalendarRetrievalHealth(env);
+  const teamsHealth = getTeamsHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
@@ -307,6 +332,21 @@ export function getHealthSnapshot(
     outlookCalendarHealth.calendarReadScope,
     outlookCalendarHealth.liveCalendarAccess,
     outlookCalendarHealth.calendarLiveValidation,
+    teamsHealth.teamsIntegration,
+    teamsHealth.teamsContracts,
+    teamsHealth.teamsMeetingDiscovery,
+    teamsHealth.teamsTranscriptRetrieval,
+    teamsHealth.teamsSourceRecordPersistence,
+    teamsHealth.teamsAdvisoryExtraction,
+    teamsHealth.teamsMockValidation,
+    teamsHealth.teamsCalendarsReadPermission,
+    teamsHealth.teamsOnlineMeetingsReadPermission,
+    teamsHealth.teamsTranscriptPermission,
+    teamsHealth.teamsTranscriptTenantPolicy,
+    teamsHealth.teamsCredentialReadiness,
+    teamsHealth.teamsProviderValidation,
+    teamsHealth.teamsMigrationDependency,
+    teamsHealth.teamsProductionReadiness,
     sourceRecordHealth.sourceRecordRepository,
     sourceRecordHealth.sourceRecordPersistence,
     sourceRecordHealth.duplicateDetection,
@@ -376,6 +416,21 @@ export function getHealthSnapshot(
     calendarReadScope: outlookCalendarHealth.calendarReadScope,
     liveCalendarAccess: outlookCalendarHealth.liveCalendarAccess,
     calendarLiveValidation: outlookCalendarHealth.calendarLiveValidation,
+    teamsIntegration: teamsHealth.teamsIntegration,
+    teamsContracts: teamsHealth.teamsContracts,
+    teamsMeetingDiscovery: teamsHealth.teamsMeetingDiscovery,
+    teamsTranscriptRetrieval: teamsHealth.teamsTranscriptRetrieval,
+    teamsSourceRecordPersistence: teamsHealth.teamsSourceRecordPersistence,
+    teamsAdvisoryExtraction: teamsHealth.teamsAdvisoryExtraction,
+    teamsMockValidation: teamsHealth.teamsMockValidation,
+    teamsCalendarsReadPermission: teamsHealth.teamsCalendarsReadPermission,
+    teamsOnlineMeetingsReadPermission: teamsHealth.teamsOnlineMeetingsReadPermission,
+    teamsTranscriptPermission: teamsHealth.teamsTranscriptPermission,
+    teamsTranscriptTenantPolicy: teamsHealth.teamsTranscriptTenantPolicy,
+    teamsCredentialReadiness: teamsHealth.teamsCredentialReadiness,
+    teamsProviderValidation: teamsHealth.teamsProviderValidation,
+    teamsMigrationDependency: teamsHealth.teamsMigrationDependency,
+    teamsProductionReadiness: teamsHealth.teamsProductionReadiness,
     sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
     sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
     duplicateDetection: sourceRecordHealth.duplicateDetection,

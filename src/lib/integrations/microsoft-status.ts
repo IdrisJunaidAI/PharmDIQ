@@ -1,4 +1,5 @@
 import { validateMicrosoftOAuthEnv } from "@/lib/integrations/microsoft-graph";
+import { getTeamsIntegrationStatus } from "@/lib/integrations/teams-health";
 
 export function getMicrosoftIntegrationStatus(env: Record<string, string | undefined> = process.env) {
   const validation = validateMicrosoftOAuthEnv(env);
@@ -15,7 +16,8 @@ export function getMicrosoftIntegrationStatus(env: Record<string, string | undef
       "Encrypted credential storage is implemented; the OAuth callback remains a no-persistence placeholder and stores no Microsoft tokens.",
     ingestion: {
       outlookEmail: { implemented: true, validation: "mock", access: "read-only" },
-      outlookCalendar: { implemented: true, validation: "mock", access: "read-only" }
+      outlookCalendar: { implemented: true, validation: "mock", access: "read-only" },
+      teams: getTeamsIntegrationStatus(env)
     },
     providerValidation: "not_live_validated",
     productionReadiness: "not_ready",

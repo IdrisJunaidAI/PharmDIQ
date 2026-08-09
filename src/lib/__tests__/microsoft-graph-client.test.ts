@@ -77,6 +77,48 @@ describe("MicrosoftGraphClient", () => {
     expect(calls[0].correlation).toBe("corr-request");
   });
 
+  it("supports bounded read-only transcript content negotiation", async () => {
+    const repository = await createRepository();
+    const accepts: Array<string | null> = [];
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      accepts.push(new Headers(init?.headers).get("Accept"));
+      return new Response("00:00:00.000 --> 00:00:01.000\n\nSynthetic transcript.\n", {
+        status: 200,
+        headers: { "Content-Type": "text/vtt" }
+      });
+    }) as typeof fetch;
+    const client = new MicrosoftGraphClient({ credentialRepository: repository, fetchImpl });
+
+    const response = await client.request<string>({
+      userId: "user-1",
+      providerAccountId: "founder@example.test",
+      method: "GET",
+      path: "me/onlineMeetings/meeting-1/transcripts/transcript-1/content",
+      accept: "text/vtt",
+      responseType: "text",
+      maxResponseBytes: 1024,
+      correlationId: "corr-transcript-content"
+    });
+
+    expect(accepts).toEqual(["text/vtt"]);
+    expect(response.data).toContain("Synthetic transcript");
+    expect(response.contentType).toBe("text/vtt");
+    expect(response.contentBytes).toBeGreaterThan(0);
+
+    await expect(
+      client.request({
+        userId: "user-1",
+        providerAccountId: "founder@example.test",
+        method: "GET",
+        path: "me/onlineMeetings/meeting-1/transcripts/transcript-1/content",
+        accept: "text/vtt",
+        responseType: "text",
+        maxResponseBytes: 3,
+        correlationId: "corr-transcript-too-large"
+      })
+    ).rejects.toMatchObject({ name: "MicrosoftGraphResponseTooLargeError", statusCode: 413 });
+  });
+
   it("rejects full external URLs and unsafe paths", async () => {
     const repository = await createRepository();
     const client = new MicrosoftGraphClient({ credentialRepository: repository });

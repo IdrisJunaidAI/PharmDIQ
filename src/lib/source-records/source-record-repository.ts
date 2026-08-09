@@ -164,8 +164,16 @@ function toDomainStatus(status: PrismaSourceRecordIngestionStatus) {
   return domainStatusByPrisma[status];
 }
 
+function cloneJsonValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(cloneJsonValue);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, nested]) => [key, cloneJsonValue(nested)]));
+  }
+  return value;
+}
+
 function cloneMetadata(metadata: Record<string, unknown> | undefined) {
-  return { ...(metadata ?? {}) };
+  return cloneJsonValue(metadata ?? {}) as Record<string, unknown>;
 }
 
 function cloneParticipant(participant: SourceRecordParticipant | undefined): SourceRecordParticipant {

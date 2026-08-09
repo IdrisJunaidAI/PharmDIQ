@@ -6,6 +6,12 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 3 Microsoft Teams (mock-first)
+
+- Completed the approved Teams scope from 3.0 through 3.7: bounded meeting discovery, transcript metadata/content normalization, immutable owner-scoped Source Records, advisory action-item extraction, health/audit/observability/UI status, and end-to-end negative-path verification.
+- Reused the provider-neutral Microsoft Graph, Source Record, AI Gateway, audit, redaction, metrics, and health boundaries; no Teams write permission, live provider call, automatic Task creation, migration execution, deployment, or staging validation was added.
+- Completion evidence is recorded in `docs/PHASE_3_COMPLETION_REPORT.md`; PR CI and merge review remain the next gate.
+
 ### Independent Review Remediation
 
 - Scoped Source Record reads, listings, conversation lookup, duplicate detection, metadata updates, and Task Candidate repository loading by `userId`.

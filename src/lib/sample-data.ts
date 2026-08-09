@@ -240,10 +240,19 @@ export const integrations: IntegrationDescriptor[] = [
     id: "teams",
     provider: "Microsoft Teams",
     status: "Not Connected",
-    purpose: "Meeting transcripts, agenda items, decisions, owners, and unresolved follow-ups.",
+    purpose: "Read-only meeting metadata and bounded transcript evidence for advisory action-item candidates.",
     requiredSecrets: ["MICROSOFT_CLIENT_ID", "MICROSOFT_CLIENT_SECRET", "MICROSOFT_TENANT_ID"],
-    leastPrivilegeScopes: ["OnlineMeetings.Read", "Chat.Read", "Calendars.Read"],
-    nextStep: "Request tenant consent for meeting and transcript scopes."
+    leastPrivilegeScopes: ["Calendars.Read", "OnlineMeetings.Read (future live)", "OnlineMeetingTranscript.Read.All (future live)"],
+    nextStep: "Mock validation is available. Live consent, transcript tenant policy, provider validation, migration, staging, and production remain blocked.",
+    capabilities: [
+      { name: "Meeting discovery", status: "mock_ready", detail: "Bounded read-only meeting discovery is implemented and mock validated." },
+      { name: "Transcript retrieval", status: "tenant_policy_required", detail: "Mock normalized transcript retrieval is ready; live availability depends on Graph access and Teams tenant policy." },
+      { name: "Source Record persistence", status: "migration_dependency", detail: "Owner-scoped immutable persistence is mock validated; the reviewed migration remains NOT EXECUTED." },
+      { name: "Advisory action extraction", status: "mock_ready", detail: "In-memory candidates require human review; no Task is created." }
+    ],
+    permissionNote: "Calendars.Read is supported. OnlineMeetings.Read and OnlineMeetingTranscript.Read.All are documented for future live use only. No write permission is requested.",
+    liveValidationNote: "Live Graph access and transcript availability are unvalidated; permission alone does not guarantee transcript access.",
+    writeAccess: false
   },
   {
     id: "zoom",
