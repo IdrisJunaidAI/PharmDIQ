@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.4 Zoom foundations are complete; Phase 4.5 remains unstarted.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.5 Zoom foundations are complete; Phase 4.6 remains unstarted.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 4.4 - Zoom Source Record persistence and atomic idempotency. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.5 is next. Live provider access, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 4.5 - Advisory Zoom action-item extraction. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.6 is next. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -54,6 +54,16 @@ After every future completed subfeature, update this document before stopping fo
 
 **Validation:** 36 test files and 313 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, owner-isolation, identity, atomic-idempotency, P2002, immutability, transcript-privacy, and no-mutation reviews passed. No live Zoom call, live database contact, migration execution, deployment, or staging activity occurred.
 
+### Phase 4.5 Advisory Zoom Action-Item Extraction
+
+**Date:** 2026-08-09
+
+**Objective:** Produce bounded, explainable, owner-scoped advisory action-item candidates from normalized Zoom transcript Source Records through the existing mock AI Gateway.
+
+**Coverage:** Explicit action language, multiple actions, ambiguity, explicit/missing assignees and due dates, attributed/unattributed and unavailable/expired/empty transcripts, bounded sanitized prompts, segment/timing provenance, confidence and explainability evaluation, owner isolation, in-memory deduplication, safe audit/metrics, AI failure/output validation, and the no-Task/no-persistence boundary.
+
+**Validation:** 37 test files and 325 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, owner-isolation, prompt-safety, grounding, confidence, explainability, deduplication, audit, and no-mutation reviews passed. No live AI or Zoom call, durable Task Candidate or Task persistence, database contact, migration execution, deployment, or staging activity occurred.
+
 ### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
 
 **Date:** 2026-08-09
@@ -72,7 +82,7 @@ After every future completed subfeature, update this document before stopping fo
 
 **Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Phase 4.3 validates scheme, approved Zoom host, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits in mock mode only. No live downloader exists.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.4 is complete and Phase 4.5 is next. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live database, deployment, or staging activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.5 is complete and Phase 4.6 is next. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live AI, live database, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

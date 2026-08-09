@@ -131,6 +131,7 @@ function meetingCreateInput(userId: string, meeting: ZoomMeetingContract, correl
       provider: ZOOM_PROVIDER,
       sourceType: ZOOM_MEETING_SOURCE_TYPE,
       identity,
+      meeting,
       meetingId: meeting.meetingId,
       meetingUuid: meeting.meetingUuid,
       title: meeting.title,

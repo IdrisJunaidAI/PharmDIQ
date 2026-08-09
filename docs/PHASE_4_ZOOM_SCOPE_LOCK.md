@@ -1,6 +1,6 @@
 # Phase 4 Zoom Scope Lock
 
-Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, and Phase 4.4 owner-scoped Source Record persistence. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred; Phase 4.5 remains unstarted.
+Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, Phase 4.4 owner-scoped Source Record persistence, and Phase 4.5 advisory action extraction. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred; Phase 4.6 remains unstarted.
 
 ## 1. Authority and verified repository facts
 
@@ -137,11 +137,15 @@ Phase 4.2 bounded mock-first meeting discovery and metadata normalization are im
 
 ## Phase 4.3 implementation status
 
-Phase 4.3 safe mock-first recording and transcript retrieval is implemented. The boundary verifies the official read-only recording-files and meeting-transcript endpoints, filters recording metadata to transcript artifacts, represents available/restricted/not-ready/expired states, validates untrusted download URLs and every redirect, blocks cross-host authorization forwarding, enforces timeout/byte/content-type/segment/preview bounds, redacts normalized evidence, maps provider failures safely, and retries only bounded retryable errors. The transport is deterministic and mock-only; it performs no network request, persistence, AI invocation, Task creation, OAuth expansion, or external mutation. Phase 4.4 is the next subfeature.
+Phase 4.3 safe mock-first recording and transcript retrieval is implemented. The boundary verifies the official read-only recording-files and meeting-transcript endpoints, filters recording metadata to transcript artifacts, represents available/restricted/not-ready/expired states, validates untrusted download URLs and every redirect, blocks cross-host authorization forwarding, enforces timeout/byte/content-type/segment/preview bounds, redacts normalized evidence, maps provider failures safely, and retries only bounded retryable errors. The transport is deterministic and mock-only; it performs no network request, persistence, AI invocation, Task creation, OAuth expansion, or external mutation. Phase 4.4 followed this subfeature.
 
 ## Phase 4.4 implementation status
 
-Phase 4.4 mock-first Zoom Source Record persistence is implemented through the existing owner-scoped repository. Meeting records use the Phase 4.1 meeting ID plus optional occurrence UUID identity; transcript records use transcript ID, recording ID, or creation timestamp fallback combined with meeting identity. Persistence uses the existing database uniqueness boundary and P2002 handling, with equivalent in-memory concurrency behavior, duplicate annotation only, deep-cloned immutable evidence, owner-scoped related lookups, and no cross-user duplicate links. Recording metadata is supporting metadata only; media, raw provider payloads, download references, OAuth material, unrestricted transcript content, AI, Tasks, and external mutation remain disabled. Phase 4.5 is the next subfeature.
+Phase 4.4 mock-first Zoom Source Record persistence is implemented through the existing owner-scoped repository. Meeting records use the Phase 4.1 meeting ID plus optional occurrence UUID identity; transcript records use transcript ID, recording ID, or creation timestamp fallback combined with meeting identity. Persistence uses the existing database uniqueness boundary and P2002 handling, with equivalent in-memory concurrency behavior, duplicate annotation only, deep-cloned immutable evidence, owner-scoped related lookups, and no cross-user duplicate links. Recording metadata is supporting metadata only; media, raw provider payloads, download references, OAuth material, unrestricted transcript content, AI, Tasks, and external mutation remain disabled. Phase 4.5 followed this subfeature.
+
+## Phase 4.5 implementation status
+
+Phase 4.5 mock-first Zoom advisory action extraction is implemented through the existing provider-neutral AI Gateway, mock provider, prompt sanitizer, Task Candidate contract, confidence/explainability engines, advisory deduplication engine, audit framework, structured logger, and metrics recorder. Transcript Source Records are primary evidence; meeting records provide context only when owner-scoped and occurrence-matched. Prompts contain bounded normalized segments and safe identifiers only. Candidates preserve segment/timing provenance, explicit assignee/due-date evidence, confidence, explainability, and human-review requirements; they remain in memory and no Task Candidate or Task is persisted. Phase 4.6 is the next subfeature.
 
 ### 4.1 Zoom contracts, scope lock, and mock fixture foundation
 
@@ -221,4 +225,4 @@ Live OAuth, Zoom account-policy validation, arbitrary-download URL approval, mig
 
 ## Validation and release boundary
 
-This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds mock-first meeting discovery and metadata normalization; Phase 4.3 adds mock recording/transcript retrieval and bounded normalization; Phase 4.4 adds explicit mock-first Source Record persistence. No phase adds live consent, live provider calls, live database validation, Prisma changes, migrations, AI, external mutation, deployment, or staging.
+This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds mock-first meeting discovery and metadata normalization; Phase 4.3 adds mock recording/transcript retrieval and bounded normalization; Phase 4.4 adds explicit mock-first Source Record persistence; Phase 4.5 adds mock-first advisory extraction only. No phase adds live consent, live provider calls, live database validation, Prisma changes, migrations, durable Task Candidates, Tasks, external mutation, deployment, or staging.
