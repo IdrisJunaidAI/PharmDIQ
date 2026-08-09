@@ -1,10 +1,14 @@
 # Phase 3 Teams Scope Lock
 
-Status: planning and architecture only. No Teams functionality, schema change, migration, deployment, staging activity, Microsoft Graph call, or AI-provider call is authorized by this document.
+Status: Phase 3.0 scope lock and Phase 3.1 contract foundation. The implementation contains no Teams retrieval, schema change, migration, deployment, staging activity, Microsoft Graph call, or AI-provider call.
 
 ## Baseline and authority
 
 The immutable baseline is `main` at `v0.12.0` (`70875a87bafbef6cb1bcf83c4960f3794a862c06`). Product phase numbering follows `docs/PRODUCT_REQUIREMENTS.md`; architecture and security follow `docs/TECHNICAL_ARCHITECTURE.md`, `docs/SECURITY_MODEL.md`, and ADRs 0001-0008. Phase 2 remains mock validated, with live-provider validation, staging, migration execution, and production deployment separately gated.
+
+## Phase 3.1 implementation status
+
+The contract and fixture foundation is implemented in `src/lib/integrations/teams-contracts.ts`, `src/lib/integrations/teams-mock-fixtures.ts`, the `src/domains/integrations/` export boundary, and `src/lib/__tests__/teams-contracts.test.ts`. It provides provider-neutral meeting/transcript contracts, minimum Graph normalization inputs, exact Source Record identity builders, bounded deterministic synthetic fixtures, and validation tests. It does not retrieve or persist Teams data, request new OAuth scopes, invoke AI, create Tasks, change Prisma, or mutate external systems.
 
 ## 1. Phase 3 MVP definition
 
