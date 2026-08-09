@@ -32,6 +32,10 @@ const titleSchema = z.string().trim().min(1).max(TEAMS_MAX_TITLE_LENGTH);
 const displayNameSchema = z.string().trim().min(1).max(TEAMS_MAX_DISPLAY_NAME_LENGTH);
 const timeZoneSchema = z.string().trim().min(1).max(TEAMS_MAX_TIME_ZONE_LENGTH);
 const isoTimestampSchema = z.string().datetime({ offset: true });
+const localDateTimeSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/, "Date-time must be an ISO local date-time.");
+const dateTimeValueSchema = z.union([isoTimestampSchema, localDateTimeSchema]);
 
 export type TeamsMeetingType = "scheduled" | "recurring" | "occurrence" | "unknown";
 export type TeamsTranscriptAvailability = "available" | "unavailable" | "unknown";
@@ -104,6 +108,10 @@ export interface TeamsGraphMeetingNormalizationInput {
   subject?: string | null;
   startDateTime?: string | null;
   endDateTime?: string | null;
+  startInstant?: string | null;
+  endInstant?: string | null;
+  startTimeZone?: string | null;
+  endTimeZone?: string | null;
   organizerDisplayName?: string | null;
   joinWebUrl?: string | null;
   creationDateTime?: string | null;
@@ -113,6 +121,7 @@ export interface TeamsGraphMeetingNormalizationInput {
     calendarEventId?: string | null;
     seriesMasterId?: string | null;
     occurrenceStartDateTime?: string | null;
+    occurrenceStartInstant?: string | null;
     occurrenceStartTimeZone?: string | null;
   } | null;
   transcriptAvailability?: TeamsTranscriptAvailability | null;
@@ -137,7 +146,7 @@ export interface TeamsGraphTranscriptContentInput {
 }
 
 const teamsDateTimeSchema = z.object({
-  dateTime: isoTimestampSchema,
+  dateTime: dateTimeValueSchema,
   timeZone: timeZoneSchema,
   instant: isoTimestampSchema
 });
@@ -237,13 +246,33 @@ function parseContract<T>(schema: z.ZodType<T>, value: unknown, label: string): 
 }
 
 function toIsoTimestamp(value: string, label: string) {
+  if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
+    throw new TeamsContractValidationError(`${label} timestamp must include an explicit timezone offset.`, []);
+  }
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) throw new TeamsContractValidationError(`${label} timestamp is invalid.`, []);
   return parsed.toISOString();
 }
 
-function normalizeDateTime(dateTime: string, timeZone = dateTime.endsWith("Z") ? "UTC" : "offset"): TeamsDateTime {
-  const iso = toIsoTimestamp(dateTime, "Teams date-time");
+function normalizeDateTime(
+  dateTime: string,
+  timeZone = dateTime.endsWith("Z") ? "UTC" : "offset",
+  instantOverride?: string
+): TeamsDateTime {
+  const hasExplicitOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(dateTime);
+  const iso = instantOverride
+    ? toIsoTimestamp(instantOverride, "Teams date-time instant")
+    : hasExplicitOffset
+      ? toIsoTimestamp(dateTime, "Teams date-time")
+      : timeZone.toUpperCase() === "UTC"
+        ? toIsoTimestamp(`${dateTime}Z`, "Teams UTC date-time")
+        : undefined;
+  if (!iso) {
+    throw new TeamsContractValidationError(
+      "Teams local date-time requires an explicit timezone or provider instant.",
+      []
+    );
+  }
   return { dateTime, timeZone, instant: iso };
 }
 
@@ -308,7 +337,11 @@ export function normalizeTeamsMeeting(input: TeamsGraphMeetingNormalizationInput
         seriesMasterId: safeOptionalString(occurrenceInput.seriesMasterId),
         occurrenceStart:
           occurrenceInput.occurrenceStartDateTime
-            ? normalizeDateTime(occurrenceInput.occurrenceStartDateTime, occurrenceInput.occurrenceStartTimeZone ?? "offset")
+            ? normalizeDateTime(
+                occurrenceInput.occurrenceStartDateTime,
+                occurrenceInput.occurrenceStartTimeZone ?? "offset",
+                occurrenceInput.occurrenceStartInstant ?? undefined
+              )
             : undefined
       }
     : undefined;
@@ -316,8 +349,16 @@ export function normalizeTeamsMeeting(input: TeamsGraphMeetingNormalizationInput
   return parseTeamsMeetingContract({
     meetingId,
     title: safeOptionalString(input.subject) ?? "(No subject)",
-    start: normalizeDateTime(startDateTime),
-    end: normalizeDateTime(endDateTime),
+    start: normalizeDateTime(
+      startDateTime,
+      input.startTimeZone ?? (startDateTime.endsWith("Z") ? "UTC" : "offset"),
+      input.startInstant ?? undefined
+    ),
+    end: normalizeDateTime(
+      endDateTime,
+      input.endTimeZone ?? (endDateTime.endsWith("Z") ? "UTC" : "offset"),
+      input.endInstant ?? undefined
+    ),
     organizerDisplayName: safeOptionalString(input.organizerDisplayName),
     joinReference: safeOptionalString(input.joinWebUrl),
     createdAt: input.creationDateTime ? toIsoTimestamp(input.creationDateTime, "Teams meeting creation") : undefined,

@@ -50,6 +50,8 @@ The MVP uses delegated `/me` paths only. The `/users/{userId}` application paths
 
 References: [get onlineMeeting](https://learn.microsoft.com/en-us/graph/api/onlinemeeting-get?view=graph-rest-1.0), [list transcripts](https://learn.microsoft.com/en-us/graph/api/onlinemeeting-list-transcripts?view=graph-rest-1.0), and [get callTranscript content](https://learn.microsoft.com/en-us/graph/api/calltranscript-get?view=graph-rest-1.0).
 
+Permission verification: current Microsoft Graph documentation confirms that the delegated `/me/onlineMeetings/{meetingId}` and filtered `/me/onlineMeetings` paths use least-privileged `OnlineMeetings.Read`; application-wide access is not required for this MVP path, and write operations require broader `OnlineMeetings.ReadWrite`. This verification does not add the scope to runtime OAuth configuration.
+
 Deferred chat endpoints would be `GET /me/chats` and `GET /me/chats/{chat-id}/messages`, requiring `Chat.Read`; they are not part of this MVP. Recording and attendance endpoints require `OnlineMeetingArtifact.Read.All` and are also excluded.
 
 ## 5. Permission map
