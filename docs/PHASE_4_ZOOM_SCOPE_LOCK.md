@@ -1,6 +1,6 @@
 # Phase 4 Zoom Scope Lock
 
-Status: Phase 4.0 planning and architecture foundation only. No Zoom API call, OAuth consent, database change, migration execution, deployment, staging activity, or Phase 4.1 implementation has occurred.
+Status: Phase 4.0 scope lock plus Phase 4.1 contract and synthetic-fixture foundation. No Zoom API call, OAuth consent, database change, migration execution, deployment, or staging activity has occurred; Phase 4.2 remains unstarted.
 
 ## 1. Authority and verified repository facts
 
@@ -127,6 +127,10 @@ The legacy `docs/ZOOM_SETUP.md` suggestion to store raw transcript payloads sepa
 
 ## 12. Complete Phase 4 subfeature sequence
 
+## Phase 4.1 implementation status
+
+Phase 4.1 contracts, deterministic synthetic fixtures, provider-input boundaries, Zoom-specific meeting/UUID identity decisions, bounded constants, and the untrusted download-reference security representation are implemented without retrieval, persistence, OAuth changes, AI, Tasks, or external calls. Meeting identity preserves the distinction between a stable Zoom meeting ID and an occurrence-specific meeting UUID; transcript identity uses a provider transcript/recording identifier or creation timestamp and never a download URL. Phase 4.2 remains the next unstarted subfeature.
+
 ### 4.1 Zoom contracts, scope lock, and mock fixture foundation
 
 - **Objective:** Define provider-neutral Zoom meeting/recording/transcript contracts and deterministic evidence.
@@ -205,4 +209,4 @@ Live OAuth, Zoom account-policy validation, arbitrary-download URL approval, mig
 
 ## Validation and release boundary
 
-This scope lock was derived from repository inspection and current official Zoom documentation. It does not implement Phase 4.1, modify application code or Prisma, add OAuth permissions, call Zoom or AI providers, execute migrations, deploy, or begin staging.
+This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds only provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; it does not add retrieval, modify Prisma, add OAuth permissions, call Zoom or AI providers, execute migrations, deploy, or begin staging.
