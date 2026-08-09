@@ -6,15 +6,15 @@
 | --- | --- |
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-4-zoom` |
-| Current phase | Phase 4.3 - Zoom recording and transcript retrieval/normalization |
-| Latest completed subfeature | Phase 4.3 safe recording/transcript retrieval |
-| Current milestone | Phase 4.4 Zoom Source Record persistence and atomic idempotency |
-| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.3 committed on `feature/phase-4-zoom` |
+| Current phase | Phase 4.4 - Zoom Source Record persistence and atomic idempotency |
+| Latest completed subfeature | Phase 4.4 owner-scoped Source Record persistence |
+| Current milestone | Phase 4.5 advisory Zoom action-item extraction |
+| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.4 committed on `feature/phase-4-zoom` |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Begin Phase 4.4 owner-scoped Zoom Source Record persistence; keep live consent, migration execution, deployment, and staging separately blocked |
+| Recommended next action | Begin Phase 4.5 advisory Zoom action-item extraction; keep live consent, live database validation, migration execution, deployment, and staging separately blocked |
 
-This dashboard is the operational quality snapshot for the Phase 4.3 implementation checkpoint. It does not approve live provider access, staging, or production deployment.
+This dashboard is the operational quality snapshot for the Phase 4.4 implementation checkpoint. It does not approve live provider access, live database validation, staging, or production deployment.
 
 ## Quality Scorecard
 

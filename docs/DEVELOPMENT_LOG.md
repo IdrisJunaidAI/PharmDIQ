@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.3 Zoom foundations are complete; Phase 4.4 remains unstarted.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.4 Zoom foundations are complete; Phase 4.5 remains unstarted.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 4.3 - Zoom recording and transcript retrieval/normalization. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.4 is next. Live provider access, migration execution, deployment, and staging remain separately gated.
+Phase 4.4 - Zoom Source Record persistence and atomic idempotency. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.5 is next. Live provider access, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -44,6 +44,16 @@ After every future completed subfeature, update this document before stopping fo
 
 **Validation:** 35 test files and 293 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, SSRF, credential-forwarding, and mock no-network reviews passed. No live Zoom or AI provider call, OAuth expansion, schema change, migration execution, deployment, or staging activity occurred.
 
+### Phase 4.4 Zoom Source Record Persistence and Atomic Idempotency
+
+**Date:** 2026-08-09
+
+**Objective:** Persist normalized Zoom meeting and bounded transcript evidence through the existing immutable, owner-scoped Source Record architecture without schema changes or live database access.
+
+**Coverage:** Scheduled and occurrence meeting identities; transcript ID, recording ID, and creation-time fallback identities; same-user duplicate and concurrent idempotency; cross-owner isolation; owner-scoped related lookups; immutable deep-cloned meeting/transcript evidence; unavailable, restricted, empty, attributed, and unattributed transcript states; P2002 boundary handling; and exclusion of raw payloads, download references, credentials, media, AI, and Tasks.
+
+**Validation:** 36 test files and 313 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, owner-isolation, identity, atomic-idempotency, P2002, immutability, transcript-privacy, and no-mutation reviews passed. No live Zoom call, live database contact, migration execution, deployment, or staging activity occurred.
+
 ### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
 
 **Date:** 2026-08-09
@@ -62,7 +72,7 @@ After every future completed subfeature, update this document before stopping fo
 
 **Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Phase 4.3 validates scheme, approved Zoom host, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits in mock mode only. No live downloader exists.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.3 is complete and Phase 4.4 is next. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.4 is complete and Phase 4.5 is next. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live database, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

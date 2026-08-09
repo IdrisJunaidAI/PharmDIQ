@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0 through 4.3 Zoom foundations are complete on `feature/phase-4-zoom`; Phase 4.4 has not started. Phase 4.3 remains mock-first: no live Zoom or AI provider call, migration execution, deployment, or staging validation has occurred:
+Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0 through 4.4 Zoom foundations are complete on `feature/phase-4-zoom`; Phase 4.5 has not started. Phase 4.4 remains mock-first: no live Zoom or AI provider call, live database validation, migration execution, deployment, or staging validation has occurred:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -26,6 +26,7 @@ Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams m
 - Bounded asynchronous Microsoft Graph retry delays and redaction of structured log messages, warnings, metadata, and errors.
 - Mock-first Microsoft Teams meeting/transcript intelligence path with owner-scoped immutable evidence, advisory action candidates, health/audit/observability status, and end-to-end negative-path verification; no automatic Task creation or external mutation.
 - Phase 4 Zoom scope lock covering mock-first meeting/recording/transcript evidence, normalized bounded Source Records, advisory extraction, and the provider-download URL SSRF boundary; no live Zoom consent or downloader is enabled.
+- Mock-first Zoom meeting and transcript Source Record persistence with owner-scoped identities, atomic idempotency, immutable bounded evidence, and no raw transcript/media retention.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 - Phase 3 scope lock and completion evidence in `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` and `docs/PHASE_3_COMPLETION_REPORT.md`.
 
