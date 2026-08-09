@@ -35,7 +35,7 @@ export class InMemoryMetricsRecorder {
 
   increment(name: string, labels: Record<string, MetricLabelValue> = {}, value = 1) {
     const safeLabels = Object.fromEntries(
-      Object.entries(labels).filter(([key]) => !/(token|secret|tenant|user|email|transcript|title|name|payload|prompt|content)/i.test(key))
+      Object.entries(labels).filter(([key]) => !/(token|secret|tenant|user|email|transcript|title|name|payload|prompt|content|topic|host|account|uuid|recording|redirect|url)/i.test(key))
     );
     const key = `${name}|${JSON.stringify(safeLabels, Object.keys(safeLabels).sort())}`;
     const current = this.counters.get(key);
@@ -253,6 +253,102 @@ export const operationalMetricsCatalog: OperationalMetricDefinition[] = [
     description: "Count of in-memory Teams advisory extraction outcomes and candidates without source content.",
     category: "task_intelligence",
     source: "Teams Advisory Action Extraction Service",
+    frequency: "Per workflow",
+    owner: "Tasks Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_meeting_retrieval_count",
+    description: "Count of bounded Zoom meeting retrieval outcomes by safe mode and status.",
+    category: "external_provider_readiness",
+    source: "Zoom Meeting Retrieval Service",
+    frequency: "Per retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_meeting_detail_retrieval_count",
+    description: "Count of bounded Zoom meeting detail outcomes without meeting content labels.",
+    category: "external_provider_readiness",
+    source: "Zoom Meeting Retrieval Service",
+    frequency: "Per detail retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_recording_metadata_outcome_count",
+    description: "Count of Zoom recording metadata outcomes without media or provider payloads.",
+    category: "external_provider_readiness",
+    source: "Zoom Recording Retrieval Service",
+    frequency: "Per retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_transcript_availability_count",
+    description: "Count of Zoom transcript availability and normalization outcomes without transcript content.",
+    category: "external_provider_readiness",
+    source: "Zoom Transcript Retrieval Service",
+    frequency: "Per retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_download_validation_count",
+    description: "Count of safe Zoom transcript download URL validation outcomes.",
+    category: "security",
+    source: "Zoom Download Boundary",
+    frequency: "Per validation",
+    owner: "Security",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_download_redirect_rejection_count",
+    description: "Count of Zoom download redirect policy pass or block outcomes without redirect destinations.",
+    category: "security",
+    source: "Zoom Download Boundary",
+    frequency: "Per redirect validation",
+    owner: "Security",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_source_record_persistence_count",
+    description: "Count of owner-scoped Zoom Source Record persistence outcomes by status.",
+    category: "external_provider_readiness",
+    source: "Zoom Source Record Persistence Service",
+    frequency: "Per persistence attempt",
+    owner: "Source Records Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "zoom_advisory_extraction_count",
+    description: "Count of in-memory Zoom advisory extraction outcomes and candidates without source content.",
+    category: "task_intelligence",
+    source: "Zoom Advisory Action Extraction Service",
     frequency: "Per workflow",
     owner: "Tasks Domain",
     stage: "implemented",

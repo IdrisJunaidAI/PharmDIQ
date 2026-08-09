@@ -14,6 +14,7 @@ import { getOutlookEmailRetrievalHealth } from "@/lib/integrations/outlook-email
 import { getOutlookCalendarRetrievalHealth } from "@/lib/integrations/outlook-calendar-retrieval";
 import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
 import { getTeamsHealth } from "@/lib/integrations/teams-health";
+import { getZoomHealth } from "@/lib/integrations/zoom-health";
 
 export type ConfigurationStatus =
   | "configured"
@@ -28,6 +29,7 @@ export type ConfigurationStatus =
   | "tenant_policy_required"
   | "credential_unavailable"
   | "provider_unvalidated"
+  | "download_security_ready"
   | "migration_dependency"
   | "production_blocked"
   | "ready_for_mock_validation";
@@ -77,6 +79,24 @@ export interface HealthSnapshot {
   teamsProviderValidation: HealthComponent;
   teamsMigrationDependency: HealthComponent;
   teamsProductionReadiness: HealthComponent;
+  zoomIntegration: HealthComponent;
+  zoomContracts: HealthComponent;
+  zoomMeetingDiscovery: HealthComponent;
+  zoomMeetingDetailNormalization: HealthComponent;
+  zoomRecordingMetadataRetrieval: HealthComponent;
+  zoomTranscriptRetrieval: HealthComponent;
+  zoomDownloadSecurity: HealthComponent;
+  zoomSourceRecordPersistence: HealthComponent;
+  zoomAdvisoryExtraction: HealthComponent;
+  zoomMockValidation: HealthComponent;
+  zoomMeetingListPermission: HealthComponent;
+  zoomMeetingDetailPermission: HealthComponent;
+  zoomRecordingFilesPermission: HealthComponent;
+  zoomTranscriptPermission: HealthComponent;
+  zoomCredentialReadiness: HealthComponent;
+  zoomProviderValidation: HealthComponent;
+  zoomMigrationDependency: HealthComponent;
+  zoomProductionReadiness: HealthComponent;
   sourceRecordRepository: HealthComponent;
   sourceRecordPersistence: HealthComponent;
   duplicateDetection: HealthComponent;
@@ -297,6 +317,7 @@ export function getHealthSnapshot(
   const outlookEmailHealth = getOutlookEmailRetrievalHealth(env);
   const outlookCalendarHealth = getOutlookCalendarRetrievalHealth(env);
   const teamsHealth = getTeamsHealth(env);
+  const zoomHealth = getZoomHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
@@ -347,6 +368,24 @@ export function getHealthSnapshot(
     teamsHealth.teamsProviderValidation,
     teamsHealth.teamsMigrationDependency,
     teamsHealth.teamsProductionReadiness,
+    zoomHealth.zoomIntegration,
+    zoomHealth.zoomContracts,
+    zoomHealth.zoomMeetingDiscovery,
+    zoomHealth.zoomMeetingDetailNormalization,
+    zoomHealth.zoomRecordingMetadataRetrieval,
+    zoomHealth.zoomTranscriptRetrieval,
+    zoomHealth.zoomDownloadSecurity,
+    zoomHealth.zoomSourceRecordPersistence,
+    zoomHealth.zoomAdvisoryExtraction,
+    zoomHealth.zoomMockValidation,
+    zoomHealth.zoomMeetingListPermission,
+    zoomHealth.zoomMeetingDetailPermission,
+    zoomHealth.zoomRecordingFilesPermission,
+    zoomHealth.zoomTranscriptPermission,
+    zoomHealth.zoomCredentialReadiness,
+    zoomHealth.zoomProviderValidation,
+    zoomHealth.zoomMigrationDependency,
+    zoomHealth.zoomProductionReadiness,
     sourceRecordHealth.sourceRecordRepository,
     sourceRecordHealth.sourceRecordPersistence,
     sourceRecordHealth.duplicateDetection,
@@ -431,6 +470,24 @@ export function getHealthSnapshot(
     teamsProviderValidation: teamsHealth.teamsProviderValidation,
     teamsMigrationDependency: teamsHealth.teamsMigrationDependency,
     teamsProductionReadiness: teamsHealth.teamsProductionReadiness,
+    zoomIntegration: zoomHealth.zoomIntegration,
+    zoomContracts: zoomHealth.zoomContracts,
+    zoomMeetingDiscovery: zoomHealth.zoomMeetingDiscovery,
+    zoomMeetingDetailNormalization: zoomHealth.zoomMeetingDetailNormalization,
+    zoomRecordingMetadataRetrieval: zoomHealth.zoomRecordingMetadataRetrieval,
+    zoomTranscriptRetrieval: zoomHealth.zoomTranscriptRetrieval,
+    zoomDownloadSecurity: zoomHealth.zoomDownloadSecurity,
+    zoomSourceRecordPersistence: zoomHealth.zoomSourceRecordPersistence,
+    zoomAdvisoryExtraction: zoomHealth.zoomAdvisoryExtraction,
+    zoomMockValidation: zoomHealth.zoomMockValidation,
+    zoomMeetingListPermission: zoomHealth.zoomMeetingListPermission,
+    zoomMeetingDetailPermission: zoomHealth.zoomMeetingDetailPermission,
+    zoomRecordingFilesPermission: zoomHealth.zoomRecordingFilesPermission,
+    zoomTranscriptPermission: zoomHealth.zoomTranscriptPermission,
+    zoomCredentialReadiness: zoomHealth.zoomCredentialReadiness,
+    zoomProviderValidation: zoomHealth.zoomProviderValidation,
+    zoomMigrationDependency: zoomHealth.zoomMigrationDependency,
+    zoomProductionReadiness: zoomHealth.zoomProductionReadiness,
     sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
     sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
     duplicateDetection: sourceRecordHealth.duplicateDetection,

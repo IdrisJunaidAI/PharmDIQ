@@ -6,6 +6,7 @@ const capabilityStatusLabels: Record<IntegrationCapabilityStatus, string> = {
   mock_ready: "Mock Ready",
   scope_required: "Scope Required",
   tenant_policy_required: "Tenant Policy Required",
+  download_security_ready: "Download Security Ready",
   migration_dependency: "Migration Dependency",
   provider_unvalidated: "Provider Unvalidated",
   production_blocked: "Production Blocked"

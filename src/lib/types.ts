@@ -166,6 +166,7 @@ export type IntegrationCapabilityStatus =
   | "mock_ready"
   | "scope_required"
   | "tenant_policy_required"
+  | "download_security_ready"
   | "migration_dependency"
   | "provider_unvalidated"
   | "production_blocked";

@@ -24,6 +24,7 @@ Implemented:
 - Trace context helpers.
 - Operations runbook.
 - Incident response draft.
+- Phase 4.6 Zoom health, safe retrieval/persistence audit outcomes, and status/count-only metrics.
 
 Not implemented:
 
@@ -90,12 +91,15 @@ New observability statuses include:
 - Operations Runbooks
 - Incident Response Readiness
 - Observability Readiness
+- Zoom mock readiness, read-only permission readiness, download-security readiness, provider validation, migration dependency, and production blocking.
 
 ## Audit Relationship
 
 Audit events remain separate from logs. Audit events describe workflow decisions and evidence. Logs describe operational behavior. Both must remain secret-safe and payload-safe.
 
 Durable audit persistence remains future work.
+
+Zoom audit events remain in memory and contain only safe status/count metadata. Zoom metrics omit transcript content, meeting topics, host/account identifiers, UUIDs, URLs, redirects, tokens, prompts, and provider payloads.
 
 ## CI Relationship
 

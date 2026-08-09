@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 import { createCredentialRepository } from "@/lib/credentials/credential-repository";
 import { createEncryptionServiceFromEnv } from "@/lib/credentials/encryption-service";
 import {
@@ -15,6 +17,7 @@ import {
   type ZoomProviderMeetingInput
 } from "@/lib/integrations/zoom-contracts";
 import { zoomMockMeetingInputs } from "@/lib/integrations/zoom-mock-fixtures";
+import { incrementZoomMetric, recordZoomAudit } from "@/lib/integrations/zoom-observability";
 
 export const ZOOM_MEETING_LIST_PATH = "/users/me/meetings" as const;
 export const ZOOM_MEETING_DETAIL_PATH_PREFIX = "/meetings" as const;
@@ -507,11 +510,17 @@ export class ZoomRestMeetingTransport implements ZoomMeetingTransport {
 }
 
 export class ZoomMeetingRetrievalService {
-  constructor(private readonly options: { transport?: ZoomMeetingTransport; logger?: ZoomMeetingSafeLogger; retrievalMode?: ZoomMeetingRetrievalMode } = {}) {}
+  constructor(private readonly options: { transport?: ZoomMeetingTransport; logger?: ZoomMeetingSafeLogger; retrievalMode?: ZoomMeetingRetrievalMode; auditService?: AuditService; metrics?: InMemoryMetricsRecorder } = {}) {}
 
   async retrieveMeetings(request: ZoomMeetingDiscoveryRequest): Promise<ZoomMeetingRetrievalResult> {
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_retrieval_started", status: "started", correlationId: request.correlationId, metadata: { mode: request.retrievalMode } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_retrieval_count", { status: "started", mode: request.retrievalMode });
     const validation = validateRequest(request);
-    if (!validation.ok) throw new ZoomMeetingRetrievalError({ code: "invalid_zoom_meeting_query", message: validation.message, statusCode: 400, correlationId: request.correlationId, retrievalMode: request.retrievalMode });
+    if (!validation.ok) {
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_retrieval_validation_failed", status: "failed", correlationId: request.correlationId, metadata: { mode: request.retrievalMode }, warningCode: "invalid_zoom_meeting_query" });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_retrieval_count", { status: "failed", mode: request.retrievalMode });
+      throw new ZoomMeetingRetrievalError({ code: "invalid_zoom_meeting_query", message: validation.message, statusCode: 400, correlationId: request.correlationId, retrievalMode: request.retrievalMode });
+    }
     const transport = this.options.transport ?? new ZoomMockMeetingTransport();
     const meetings: ZoomMeetingContract[] = [];
     let nextPageToken: string | undefined;
@@ -569,30 +578,41 @@ export class ZoomMeetingRetrievalService {
         }
       };
       this.options.logger?.info?.({ provider: "ZOOM", correlationId: request.correlationId, method: "GET", path: ZOOM_MEETING_LIST_PATH, message: "Zoom meeting retrieval succeeded." });
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_retrieval_succeeded", status: "succeeded", correlationId: request.correlationId, metadata: { mode: request.retrievalMode, count: result.count, pagesFetched: result.metadata.pagesFetched, readOnly: true } });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_retrieval_count", { status: "succeeded", mode: request.retrievalMode });
       return result;
     } catch (error) {
       const safe = normalizeError(error, request);
       this.options.logger?.error?.({ provider: "ZOOM", correlationId: request.correlationId, method: "GET", path: ZOOM_MEETING_LIST_PATH, statusCode: safe.statusCode, retryable: safe.retryable, message: safe.message });
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_retrieval_failed", status: "failed", correlationId: request.correlationId, metadata: { mode: request.retrievalMode, statusCode: safe.statusCode, retryable: safe.retryable }, warningCode: safe.code });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_retrieval_count", { status: "failed", mode: request.retrievalMode });
       throw safe;
     }
   }
 
   async retrieveMeetingDetail(request: { userId: string; providerAccountId?: string; retrievalMode: ZoomMeetingRetrievalMode; meetingId: string; correlationId: string }): Promise<ZoomMeetingDetailResult> {
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_detail_retrieval_started", status: "started", correlationId: request.correlationId, metadata: { mode: request.retrievalMode, readOnly: true } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_detail_retrieval_count", { status: "started", mode: request.retrievalMode });
     try {
       const safeId = safeMeetingIdentifier(request.meetingId);
       const transport = this.options.transport ?? new ZoomMockMeetingTransport();
       const response = await transport.getMeeting({ userId: request.userId, providerAccountId: request.providerAccountId, meetingId: safeId, correlationId: request.correlationId });
       const meeting = normalizeZoomMeeting(response.data);
       buildZoomMeetingSourceRecordIdentity({ meetingId: meeting.meetingId, meetingUuid: meeting.meetingUuid });
-      return {
+      const result: ZoomMeetingDetailResult = {
         source: ZOOM_MEETING_SOURCE_TYPE,
         retrievalMode: request.retrievalMode,
         meeting,
         metadata: { correlationId: request.correlationId, endpoint: ZOOM_MEETING_DETAIL_PATH_PREFIX, readOnly: true, recordingRetrieval: "disabled", transcriptRetrieval: "disabled", sourceRecordPersistence: "disabled" }
       };
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_detail_retrieval_succeeded", status: "succeeded", correlationId: request.correlationId, metadata: { mode: request.retrievalMode, readOnly: true } });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_detail_retrieval_count", { status: "succeeded", mode: request.retrievalMode });
+      return result;
     } catch (error) {
       const safe = error instanceof ZoomMeetingRetrievalError ? error : new ZoomMeetingRetrievalError({ code: "zoom_meeting_detail_failed", message: "Zoom meeting detail retrieval failed safely.", statusCode: 502, correlationId: request.correlationId, retrievalMode: request.retrievalMode });
       this.options.logger?.error?.({ provider: "ZOOM", correlationId: request.correlationId, method: "GET", path: ZOOM_MEETING_DETAIL_PATH_PREFIX, statusCode: safe.statusCode, retryable: safe.retryable, message: safe.message });
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_meeting_detail_retrieval_failed", status: "failed", correlationId: request.correlationId, metadata: { mode: request.retrievalMode, statusCode: safe.statusCode, retryable: safe.retryable }, warningCode: safe.code });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_meeting_detail_retrieval_count", { status: "failed", mode: request.retrievalMode });
       throw safe;
     }
   }

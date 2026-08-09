@@ -1,4 +1,6 @@
 import { isIP } from "node:net";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 import {
   ZOOM_MAX_REDIRECTS,
   ZOOM_MAX_SEGMENT_TEXT_LENGTH,
@@ -26,6 +28,7 @@ import {
   type ZoomMeetingRetrievalMode
 } from "@/lib/integrations/zoom-meeting-retrieval";
 import { zoomMockRecordingInputs, zoomMockTranscriptInputs } from "@/lib/integrations/zoom-mock-fixtures";
+import { incrementZoomMetric, recordZoomAudit } from "@/lib/integrations/zoom-observability";
 
 export const ZOOM_RECORDING_FILES_PATH_SUFFIX = "/recordings" as const;
 export const ZOOM_TRANSCRIPT_PATH_SUFFIX = "/transcript" as const;
@@ -401,9 +404,11 @@ export class ZoomMockRecordingTranscriptTransport implements ZoomRecordingTransc
 }
 
 export class ZoomRecordingTranscriptRetrievalService {
-  constructor(private readonly options: { transport?: ZoomRecordingTranscriptTransport; logger?: ZoomRecordingTranscriptSafeLogger; downloadMode?: ZoomDownloadValidationMode; sleep?: (ms: number) => Promise<void> } = {}) {}
+  constructor(private readonly options: { transport?: ZoomRecordingTranscriptTransport; logger?: ZoomRecordingTranscriptSafeLogger; downloadMode?: ZoomDownloadValidationMode; sleep?: (ms: number) => Promise<void>; auditService?: AuditService; metrics?: InMemoryMetricsRecorder } = {}) {}
 
   async retrieveRecordingMetadata(input: { userId: string; providerAccountId?: string; meetingId: string; meetingUuid?: string; retrievalMode: ZoomMeetingRetrievalMode; correlationId: string }): Promise<ZoomRecordingMetadataResult> {
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_recording_metadata_retrieval_started", status: "started", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, readOnly: true } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_recording_metadata_outcome_count", { status: "started", mode: input.retrievalMode });
     const transport = this.options.transport ?? new ZoomMockRecordingTranscriptTransport();
     this.options.logger?.info?.({ provider: "ZOOM", correlationId: input.correlationId, operation: "recording-metadata", status: "started", message: "Zoom recording metadata retrieval started." });
     const files = (await transport.listRecordingFiles(input)).slice(0, ZOOM_MAX_RECORDINGS_PER_MEETING);
@@ -425,10 +430,14 @@ export class ZoomRecordingTranscriptRetrievalService {
       }
     };
     this.options.logger?.info?.({ provider: "ZOOM", correlationId: input.correlationId, operation: "recording-metadata", status: "succeeded", message: "Zoom recording metadata retrieval succeeded." });
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_recording_metadata_retrieval_succeeded", status: "succeeded", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, recordingCount: candidates.length, readOnly: true } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_recording_metadata_outcome_count", { status: "succeeded", mode: input.retrievalMode });
     return result;
   }
 
   async retrieveTranscript(input: { userId: string; providerAccountId?: string; meetingId: string; meetingUuid?: string; retrievalMode: ZoomMeetingRetrievalMode; correlationId: string; normalizedAt?: string }): Promise<ZoomTranscriptRetrievalResult> {
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_transcript_retrieval_started", status: "started", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, readOnly: true } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_transcript_availability_count", { status: "started", mode: input.retrievalMode });
     const transport = this.options.transport ?? new ZoomMockRecordingTranscriptTransport();
     const metadataInput = await transport.getTranscriptMetadata(input);
     const metadata = normalizeZoomTranscriptMetadata({ ...metadataInput, meetingId: metadataInput.meetingId ?? input.meetingId, meetingUuid: metadataInput.meetingUuid ?? input.meetingUuid });
@@ -440,20 +449,41 @@ export class ZoomRecordingTranscriptRetrievalService {
       aiInvocation: "disabled" as const,
       taskCreation: "disabled" as const
     };
-    if (metadata.availability !== "available" || !metadata.downloadReference) return { source: ZOOM_TRANSCRIPT_SOURCE_TYPE, retrievalMode: input.retrievalMode, metadata, downloadStatus: "not_attempted", metadataInfo };
+    if (metadata.availability !== "available" || !metadata.downloadReference) {
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_transcript_availability_result", status: "skipped", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, availability: metadata.availability, downloadAttempted: false } });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_transcript_availability_count", { status: metadata.availability, mode: input.retrievalMode });
+      return { source: ZOOM_TRANSCRIPT_SOURCE_TYPE, retrievalMode: input.retrievalMode, metadata, downloadStatus: "not_attempted", metadataInfo };
+    }
     const validation = validateZoomDownloadUrl(metadata.downloadReference.url, this.options.downloadMode ?? "mock");
-    if (!validation.ok) throw new ZoomRecordingTranscriptError({ code: validation.code, message: validation.message, statusCode: 400, correlationId: input.correlationId, retryable: false });
+    if (!validation.ok) {
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_download_validation_failed", status: "blocked", correlationId: input.correlationId, metadata: { mode: this.options.downloadMode ?? "mock" }, warningCode: validation.code });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_download_validation_count", { status: "failed", mode: this.options.downloadMode ?? "mock" });
+      throw new ZoomRecordingTranscriptError({ code: validation.code, message: validation.message, statusCode: 400, correlationId: input.correlationId, retryable: false });
+    }
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_download_validation_succeeded", status: "succeeded", correlationId: input.correlationId, metadata: { mode: validation.mode, authForwardingPolicy: validation.authorizationForwarding } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_download_validation_count", { status: "succeeded", mode: validation.mode });
     const download = await this.downloadWithRetry({ ...input, url: validation.url }, transport);
     const redirectValidation = validateZoomRedirectChain(validation.url, download.redirectChain, this.options.downloadMode ?? "mock");
-    if (!redirectValidation.ok) throw new ZoomRecordingTranscriptError({ code: redirectValidation.code, message: redirectValidation.message, statusCode: 400, correlationId: input.correlationId, retryable: false });
+    if (!redirectValidation.ok) {
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_download_redirect_validation_failed", status: "blocked", correlationId: input.correlationId, metadata: { mode: this.options.downloadMode ?? "mock" }, warningCode: redirectValidation.code });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_download_redirect_rejection_count", { status: "blocked", mode: this.options.downloadMode ?? "mock" });
+      throw new ZoomRecordingTranscriptError({ code: redirectValidation.code, message: redirectValidation.message, statusCode: 400, correlationId: input.correlationId, retryable: false });
+    }
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_download_redirect_rejection_count", { status: "passed", mode: this.options.downloadMode ?? "mock" });
     if (download.statusCode < 200 || download.statusCode >= 300) throw mapDownloadError(download.statusCode, input.correlationId);
     try {
       const evidence = normalizeZoomTranscriptContent({ metadata, content: download.content, contentType: download.contentType, normalizedAt: input.normalizedAt });
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_transcript_retrieval_succeeded", status: "succeeded", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, downloadStatus: "succeeded", segmentCount: evidence.segments.length, contentBytes: evidence.contentBytes } });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_transcript_availability_count", { status: "succeeded", mode: input.retrievalMode });
       return { source: ZOOM_TRANSCRIPT_SOURCE_TYPE, retrievalMode: input.retrievalMode, metadata, evidence, downloadStatus: "succeeded", metadataInfo };
     } catch (error) {
       if (error instanceof ZoomRecordingTranscriptError) {
+        if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_transcript_validation_failed", status: "failed", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, statusCode: error.statusCode }, warningCode: error.code });
+        if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_transcript_availability_count", { status: "failed", mode: input.retrievalMode });
         throw new ZoomRecordingTranscriptError({ code: error.code, message: error.message, statusCode: error.statusCode, correlationId: input.correlationId, retryable: error.retryable, providerCode: error.providerCode });
       }
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_transcript_validation_failed", status: "failed", correlationId: input.correlationId, metadata: { mode: input.retrievalMode, statusCode: 422 }, warningCode: "zoom_transcript_normalization_failed" });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_transcript_availability_count", { status: "failed", mode: input.retrievalMode });
       throw new ZoomRecordingTranscriptError({ code: "zoom_transcript_normalization_failed", message: "Zoom transcript content could not be normalized safely.", statusCode: 422, correlationId: input.correlationId, retryable: false });
     }
   }

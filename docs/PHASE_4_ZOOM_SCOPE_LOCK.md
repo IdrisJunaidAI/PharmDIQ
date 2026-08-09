@@ -1,6 +1,6 @@
 # Phase 4 Zoom Scope Lock
 
-Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, Phase 4.4 owner-scoped Source Record persistence, and Phase 4.5 advisory action extraction. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred; Phase 4.6 remains unstarted.
+Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, Phase 4.4 owner-scoped Source Record persistence, Phase 4.5 advisory action extraction, and Phase 4.6 health/audit/observability/UI integration. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred; Phase 4.7 remains unstarted.
 
 ## 1. Authority and verified repository facts
 
@@ -145,7 +145,11 @@ Phase 4.4 mock-first Zoom Source Record persistence is implemented through the e
 
 ## Phase 4.5 implementation status
 
-Phase 4.5 mock-first Zoom advisory action extraction is implemented through the existing provider-neutral AI Gateway, mock provider, prompt sanitizer, Task Candidate contract, confidence/explainability engines, advisory deduplication engine, audit framework, structured logger, and metrics recorder. Transcript Source Records are primary evidence; meeting records provide context only when owner-scoped and occurrence-matched. Prompts contain bounded normalized segments and safe identifiers only. Candidates preserve segment/timing provenance, explicit assignee/due-date evidence, confidence, explainability, and human-review requirements; they remain in memory and no Task Candidate or Task is persisted. Phase 4.6 is the next subfeature.
+Phase 4.5 mock-first Zoom advisory action extraction is implemented through the existing provider-neutral AI Gateway, mock provider, prompt sanitizer, Task Candidate contract, confidence/explainability engines, advisory deduplication engine, audit framework, structured logger, and metrics recorder. Transcript Source Records are primary evidence; meeting records provide context only when owner-scoped and occurrence-matched. Prompts contain bounded normalized segments and safe identifiers only. Candidates preserve segment/timing provenance, explicit assignee/due-date evidence, confidence, explainability, and human-review requirements; they remain in memory and no Task Candidate or Task is persisted. Phase 4.6 followed this subfeature.
+
+## Phase 4.6 implementation status
+
+Phase 4.6 integrates Zoom into the existing health, audit, observability, and integration UI architecture. Health reports mock readiness, four read-only permission states, credential readiness, provider-unvalidated state, download-security readiness, migration dependency, and production blocking without implying live validation. The existing in-memory audit framework records safe retrieval, transcript, download-validation, persistence, ownership/validation, and advisory outcomes; the shared metrics recorder accepts status/count labels only. The Integrations and Admin Health surfaces show meeting discovery, detail normalization, recording/transcript retrieval, safe download policy, Source Record persistence, advisory extraction, no write/admin/master scopes, no live consent, and no provider validation. No durable audit store, schema/migration change, live provider call, raw transcript/UI payload, external mutation, deployment, or staging activity occurred. Phase 4.7 is the next subfeature.
 
 ### 4.1 Zoom contracts, scope lock, and mock fixture foundation
 
@@ -219,10 +223,10 @@ Live OAuth, Zoom account-policy validation, arbitrary-download URL approval, mig
 - **Download URL risk:** The provider returns a URL for transcript content. Arbitrary URL fetching would create SSRF and credential-leak risk; host validation and bounded server-side download are mandatory before live mode.
 - **Provider scope drift:** Zoom granular scopes are current external facts and may change; reverify them immediately before any live consent implementation.
 
-## 16. Recommended first implementation
+## 16. Recommended next implementation
 
-**Phase 4.1 — Zoom contracts, scope lock, and mock fixture foundation.** It establishes the provider-neutral identities, bounded evidence shapes, safe transcript availability states, and synthetic fixtures needed to parallelize meeting and transcript work without adding OAuth, schema, or live-provider risk.
+**Phase 4.7 — Mock end-to-end verification and Phase 4 completion evidence.** It should verify the complete mock-first Zoom path and preserve the remaining live, migration, staging, and release boundaries without creating a final release claim prematurely.
 
 ## Validation and release boundary
 
-This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds mock-first meeting discovery and metadata normalization; Phase 4.3 adds mock recording/transcript retrieval and bounded normalization; Phase 4.4 adds explicit mock-first Source Record persistence; Phase 4.5 adds mock-first advisory extraction only. No phase adds live consent, live provider calls, live database validation, Prisma changes, migrations, durable Task Candidates, Tasks, external mutation, deployment, or staging.
+This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds mock-first meeting discovery and metadata normalization; Phase 4.3 adds mock recording/transcript retrieval and bounded normalization; Phase 4.4 adds explicit mock-first Source Record persistence; Phase 4.5 adds mock-first advisory extraction; Phase 4.6 adds safe health, audit, observability, and integration UI representation. No phase adds live consent, live provider calls, live database validation, Prisma changes, migrations, durable Task Candidates, Tasks, external mutation, deployment, or staging.

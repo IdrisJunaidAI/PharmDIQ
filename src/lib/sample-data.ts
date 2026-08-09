@@ -258,10 +258,26 @@ export const integrations: IntegrationDescriptor[] = [
     id: "zoom",
     provider: "Zoom",
     status: "Not Connected",
-    purpose: "Meeting metadata, transcripts, attendee context, and action item extraction.",
+    purpose: "Read-only meeting metadata and bounded transcript evidence for advisory action-item candidates.",
     requiredSecrets: ["ZOOM_CLIENT_ID", "ZOOM_CLIENT_SECRET"],
-    leastPrivilegeScopes: ["meeting:read", "recording:read"],
-    nextStep: "Create a Zoom OAuth app and enable transcript access."
+    leastPrivilegeScopes: [
+      "meeting:read:list_meetings",
+      "meeting:read:meeting",
+      "cloud_recording:read:list_recording_files",
+      "cloud_recording:read:meeting_transcript"
+    ],
+    nextStep: "Mock validation is available. Live consent, provider validation, transcript policy, migration, staging, and production remain blocked.",
+    capabilities: [
+      { name: "Meeting discovery", status: "mock_ready", detail: "Bounded read-only meeting discovery is implemented and mock validated." },
+      { name: "Meeting detail normalization", status: "mock_ready", detail: "Provider-neutral meeting detail normalization is implemented and mock validated." },
+      { name: "Recording/transcript metadata", status: "mock_ready", detail: "Recording metadata and transcript availability are mock validated; media download remains disabled." },
+      { name: "Safe transcript download boundary", status: "download_security_ready", detail: "Mock redirect and host validation passed; live host policy and OAuth forwarding remain unvalidated." },
+      { name: "Source Record persistence", status: "migration_dependency", detail: "Owner-scoped immutable persistence is mock validated; the reviewed migration remains NOT EXECUTED." },
+      { name: "Advisory action extraction", status: "mock_ready", detail: "In-memory candidates are grounded, explainable, and require human review; no Task is created." }
+    ],
+    permissionNote: "Only the four documented read-only Zoom permissions are represented. No write permission is requested; admin and master scopes are also excluded.",
+    liveValidationNote: "No live Zoom consent or provider validation has occurred. Transcript availability and safe download are mock validated only.",
+    writeAccess: false
   },
   {
     id: "twilio",

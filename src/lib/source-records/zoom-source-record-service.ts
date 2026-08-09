@@ -22,6 +22,9 @@ import {
   type SourceRecordRepository
 } from "@/lib/source-records/source-record-repository";
 import { SourceRecordPersistenceError, transitionSourceRecordStatus } from "@/lib/source-records/source-record-service";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
+import { incrementZoomMetric, recordZoomAudit } from "@/lib/integrations/zoom-observability";
 
 export interface ZoomSourceRecordPersistenceResult {
   status: SourceRecordIngestionStatus;
@@ -217,7 +220,10 @@ function ensureDuplicateOwner(inputUserId: string, record: SourceRecord, correla
 }
 
 export class ZoomSourceRecordPersistenceService {
-  constructor(private readonly repository: SourceRecordRepository = createSourceRecordRepository()) {}
+  constructor(
+    private readonly repository: SourceRecordRepository = createSourceRecordRepository(),
+    private readonly options: { auditService?: AuditService; metrics?: InMemoryMetricsRecorder } = {}
+  ) {}
 
   async persistMeeting(input: {
     userId: string;
@@ -287,6 +293,8 @@ export class ZoomSourceRecordPersistenceService {
     correlationId: string;
     buildInput: () => CreateSourceRecordInput;
   }): Promise<ZoomSourceRecordPersistenceResult> {
+    if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_source_record_persistence_started", status: "started", correlationId: input.correlationId, metadata: { sourceType: input.sourceType } });
+    if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_source_record_persistence_count", { status: "started", sourceType: input.sourceType });
     try {
       validateUserId(input.userId, input.correlationId);
       transitionSourceRecordStatus("Pending", "Stored", input.correlationId);
@@ -310,18 +318,24 @@ export class ZoomSourceRecordPersistenceService {
           }
         });
         ensureDuplicateOwner(input.userId, updated, input.correlationId);
-        return {
+        const result: ZoomSourceRecordPersistenceResult = {
           status: "Duplicate",
           duplicateOf: updated,
           metadata: this.resultMetadata(input.correlationId, input.sourceType)
         };
+        if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_source_record_persistence_duplicate", status: "succeeded", correlationId: input.correlationId, sourceRecordIds: [updated.id], metadata: { sourceType: input.sourceType, duplicate: true } });
+        if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_source_record_persistence_count", { status: "duplicate", sourceType: input.sourceType });
+        return result;
       }
 
-      return {
+      const result: ZoomSourceRecordPersistenceResult = {
         status: "Stored",
         sourceRecord: persistence.sourceRecord,
         metadata: this.resultMetadata(input.correlationId, input.sourceType)
       };
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: "zoom_source_record_persistence_stored", status: "succeeded", correlationId: input.correlationId, sourceRecordIds: [persistence.sourceRecord.id], metadata: { sourceType: input.sourceType, stored: true } });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_source_record_persistence_count", { status: "stored", sourceType: input.sourceType });
+      return result;
     } catch (error) {
       const safeError =
         error instanceof SourceRecordPersistenceError
@@ -331,11 +345,14 @@ export class ZoomSourceRecordPersistenceService {
               message: "Zoom source record persistence failed safely.",
               correlationId: input.correlationId
             });
-      return {
+      const result: ZoomSourceRecordPersistenceResult = {
         status: safeError.status,
         error: safeError,
         metadata: this.resultMetadata(input.correlationId, input.sourceType)
       };
+      if (this.options.auditService) recordZoomAudit({ auditService: this.options.auditService, action: safeError.code === "duplicate_owner_mismatch" ? "zoom_source_record_ownership_rejected" : "zoom_source_record_persistence_failed", status: "failed", correlationId: input.correlationId, metadata: { sourceType: input.sourceType, status: safeError.status }, warningCode: safeError.code });
+      if (this.options.metrics) incrementZoomMetric(this.options.metrics, "zoom_source_record_persistence_count", { status: safeError.status.toLowerCase(), sourceType: input.sourceType });
+      return result;
     }
   }
 
