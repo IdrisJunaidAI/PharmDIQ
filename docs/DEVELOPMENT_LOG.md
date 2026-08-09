@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 and Phase 4.1 Zoom contracts/fixtures are complete; Phase 4.2 remains unstarted.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.2 Zoom foundations are complete; Phase 4.3 remains unstarted.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 4.1 - Zoom contracts and synthetic mock fixture foundation. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.2 remains unstarted. Live provider access, migration execution, deployment, and staging remain separately gated.
+Phase 4.2 - Bounded Zoom meeting discovery and metadata normalization. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.3 remains unstarted. Live provider access, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,14 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Phase 4.2 Bounded Zoom Meeting Discovery and Metadata Normalization
+
+**Date:** 2026-08-09
+
+**Objective:** Add mock-first, read-only, bounded Zoom meeting list/detail retrieval boundaries and normalize selected meeting metadata without recording/transcript retrieval or persistence.
+
+**Validation:** 34 test files and 272 tests passed; typecheck, lint, build, Prisma generation, whitespace, endpoint, permission, secret, retry, and security-boundary checks passed. No live provider, database, migration, deployment, or staging activity occurred.
 
 ### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
 
@@ -44,7 +52,7 @@ After every future completed subfeature, update this document before stopping fo
 
 **Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Future Phase 4.3 work must validate scheme, approved Zoom host family, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits. No downloader exists in Phase 4.0.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.1 is complete and Phase 4.2 remains unstarted. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.2 is complete and Phase 4.3 remains unstarted. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

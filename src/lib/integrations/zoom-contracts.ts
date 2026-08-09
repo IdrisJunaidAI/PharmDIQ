@@ -60,6 +60,7 @@ export interface ZoomDateTime {
 
 export interface ZoomMeetingRecurrence {
   seriesMeetingId?: string;
+  occurrenceId?: string;
   occurrenceStart?: ZoomDateTime;
   occurrenceKey?: string;
 }
@@ -151,6 +152,7 @@ export interface ZoomProviderMeetingInput {
   transcriptAvailable?: boolean | null;
   recurrence?: {
     seriesMeetingId?: string | null;
+    occurrenceId?: string | null;
     occurrenceStart?: string | null;
     occurrenceTimeZone?: string | null;
   } | null;
@@ -196,6 +198,7 @@ const zoomDateTimeSchema = z.object({
 const zoomMeetingRecurrenceSchema = z
   .object({
     seriesMeetingId: identifierSchema.optional(),
+    occurrenceId: identifierSchema.optional(),
     occurrenceStart: zoomDateTimeSchema.optional(),
     occurrenceKey: identifierSchema.optional()
   })
@@ -340,7 +343,7 @@ function normalizeDateTime(dateTime: string, timeZone = "UTC"): ZoomDateTime {
 function normalizeMeetingType(type: number | string | null | undefined): ZoomMeetingType {
   if (type === 1 || type === "instant") return "instant";
   if (type === 2 || type === "scheduled") return "scheduled";
-  if (type === 3 || type === "recurring") return "recurring";
+  if (type === 3 || type === 8 || type === "recurring") return "recurring";
   if (type === 4 || type === "personal") return "personal";
   return "unknown";
 }
@@ -435,10 +438,16 @@ export function normalizeZoomMeeting(input: ZoomProviderMeetingInput): ZoomMeeti
   const recurrence = input.recurrence
     ? {
         seriesMeetingId: safeOptionalString(input.recurrence.seriesMeetingId),
+        occurrenceId: safeOptionalString(input.recurrence.occurrenceId),
         occurrenceStart: occurrenceStart ? normalizeDateTime(occurrenceStart, input.recurrence.occurrenceTimeZone ?? timeZone) : undefined,
-        occurrenceKey: occurrenceStart ? `${meetingId}:${new Date(occurrenceStart).toISOString()}` : undefined
+        occurrenceKey: input.recurrence.occurrenceId
+          ? `${meetingId}:${safeOptionalString(input.recurrence.occurrenceId)}`
+          : occurrenceStart
+            ? `${meetingId}:${new Date(occurrenceStart).toISOString()}`
+            : undefined
       }
     : undefined;
+  const isOccurrence = Boolean(recurrence?.occurrenceId || recurrence?.occurrenceStart);
   return parseZoomMeetingContract({
     meetingId,
     meetingUuid: safeOptionalString(input.uuid),
@@ -446,7 +455,7 @@ export function normalizeZoomMeeting(input: ZoomProviderMeetingInput): ZoomMeeti
     start: normalizeDateTime(startTime, timeZone),
     scheduledDurationMinutes: duration,
     timeZone,
-    meetingType: recurrence ? "occurrence" : normalizeMeetingType(input.type),
+    meetingType: isOccurrence ? "occurrence" : normalizeMeetingType(input.type),
     hostDisplayName: safeOptionalString(input.hostName),
     createdAt: input.createdAt ? toIsoTimestamp(input.createdAt, "Zoom meeting creation") : undefined,
     recurrence,

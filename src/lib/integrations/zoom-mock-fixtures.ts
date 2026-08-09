@@ -4,6 +4,7 @@ import {
   normalizeZoomTranscriptEvidence,
   normalizeZoomTranscriptMetadata,
   type ZoomMeetingContract,
+  type ZoomProviderMeetingInput,
   type ZoomRecordingMetadataContract,
   type ZoomTranscriptEvidenceContract,
   type ZoomTranscriptMetadataContract
@@ -219,6 +220,80 @@ export const zoomLongTranscriptEvidence: ZoomTranscriptEvidenceContract = normal
   })),
   normalizedAt: "2026-08-10T15:08:00Z"
 });
+
+/** Selected provider-shaped inputs used by the Phase 4.2 mock discovery transport. */
+export const zoomMockMeetingInputs: readonly ZoomProviderMeetingInput[] = [
+  {
+    id: zoomStandardMeeting.meetingId,
+    uuid: zoomStandardMeeting.meetingUuid,
+    topic: zoomStandardMeeting.title,
+    startTime: zoomStandardMeeting.start.dateTime,
+    duration: zoomStandardMeeting.scheduledDurationMinutes,
+    timezone: zoomStandardMeeting.timeZone,
+    type: 2,
+    hostName: zoomStandardMeeting.hostDisplayName,
+    createdAt: zoomStandardMeeting.createdAt,
+    recordingAvailable: true,
+    transcriptAvailable: true
+  },
+  {
+    id: zoomRecurringMeeting.meetingId,
+    topic: zoomRecurringMeeting.title,
+    startTime: zoomRecurringMeeting.start.dateTime,
+    duration: zoomRecurringMeeting.scheduledDurationMinutes,
+    timezone: zoomRecurringMeeting.timeZone,
+    type: 3,
+    recordingAvailable: false,
+    transcriptAvailable: false
+  },
+  {
+    id: zoomMeetingOccurrence.meetingId,
+    uuid: zoomMeetingOccurrence.meetingUuid,
+    topic: zoomMeetingOccurrence.title,
+    startTime: zoomMeetingOccurrence.start.dateTime,
+    duration: zoomMeetingOccurrence.scheduledDurationMinutes,
+    timezone: zoomMeetingOccurrence.timeZone,
+    type: 8,
+    recurrence: {
+      seriesMeetingId: zoomMeetingOccurrence.recurrence?.seriesMeetingId,
+      occurrenceId: "synthetic-zoom-occurrence-001",
+      occurrenceStart: zoomMeetingOccurrence.start.dateTime,
+      occurrenceTimeZone: zoomMeetingOccurrence.start.timeZone
+    },
+    recordingAvailable: true,
+    transcriptAvailable: false
+  },
+  {
+    id: zoomMinimalMeeting.meetingId,
+    startTime: zoomMinimalMeeting.start.dateTime,
+    duration: zoomMinimalMeeting.scheduledDurationMinutes,
+    timezone: zoomMinimalMeeting.timeZone,
+    type: 2
+  },
+  {
+    id: zoomMeetingWithoutRecording.meetingId,
+    topic: zoomMeetingWithoutRecording.title,
+    startTime: zoomMeetingWithoutRecording.start.dateTime,
+    duration: zoomMeetingWithoutRecording.scheduledDurationMinutes,
+    timezone: zoomMeetingWithoutRecording.timeZone,
+    type: 2,
+    recordingAvailable: false,
+    transcriptAvailable: false
+  },
+  {
+    id: zoomMeetingWithTranscript.meetingId,
+    uuid: zoomMeetingWithTranscript.meetingUuid,
+    topic: zoomMeetingWithTranscript.title,
+    startTime: zoomMeetingWithTranscript.start.dateTime,
+    duration: zoomMeetingWithTranscript.scheduledDurationMinutes,
+    timezone: zoomMeetingWithTranscript.timeZone,
+    type: 2,
+    hostName: zoomMeetingWithTranscript.hostDisplayName,
+    createdAt: zoomMeetingWithTranscript.createdAt,
+    recordingAvailable: true,
+    transcriptAvailable: true
+  }
+] as const;
 
 /** Complete deterministic fixture set for Phase 4.1 contract and boundary tests. */
 export const zoomMockFixtureSet = {
