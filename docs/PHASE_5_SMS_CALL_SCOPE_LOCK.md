@@ -1,14 +1,14 @@
 # Phase 5 SMS and Call Log Scope Lock
 
-Status: Phase 5.1 mock-first implementation complete. Phase 5.2 has not started. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline.
+Status: Phase 5.2 mock-first implementation complete. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline. Phase 5.3 webhooks, 5.4 persistence, 5.5 AI, live provider access, staging, deployment, migration execution, and Phase 5 release remain separately gated.
 
 ## 1. Authority and verified baseline
 
 - `docs/PRODUCT_REQUIREMENTS.md` is the canonical product roadmap and defines **Phase 5: SMS and call-log ingestion through Twilio**.
 - `docs/SMS_SETUP.md` is the existing preparatory provider note. It names SMS, missed calls, voicemail/call-transcript references when available, callback requirements, urgent approvals, and signed production webhooks; it is not a complete implementation contract.
-- `src/lib/integrations/twilio.ts` currently contains only a server-side secret-presence check and a deliberately disabled, approval-gated SMS-send placeholder. No Twilio ingestion, webhook route, provider client, or live call exists.
+- `src/lib/integrations/twilio.ts` still contains only a server-side secret-presence check and a deliberately disabled, approval-gated SMS-send placeholder. Phase 5.2 adds a separate mock-only retrieval service; no webhook route, live provider client, or live call exists.
 - `main` is synchronized at release tag `v0.14.0`, commit `417562368b4498439b2ec2c7d709efdb510ffe83`. Phase 4 Zoom is merged and released; its completion report records mock-only validation.
-- The tenant-isolation migration artifact remains **NOT EXECUTED**. No live Twilio, Zoom, Microsoft, or AI provider call, live database validation, deployment, staging work, or Phase 5.2+ implementation has occurred.
+- The tenant-isolation migration artifact remains **NOT EXECUTED**. No live Twilio, Zoom, Microsoft, or AI provider call, live database validation, deployment, staging work, or Phase 5.3+ implementation has occurred.
 - Phase 5 preserves the released domain boundaries, Source Record model, AI Gateway, audit, health, observability, and mock-first testing architecture.
 
 ## 2. Verified objective and MVP definition
@@ -31,7 +31,13 @@ Convert bounded SMS messages and call-log evidence into normalized, immutable, o
 
 ### Phase 5.1 implementation status
 
-Phase 5.1 adds provider-neutral SMS and call evidence contracts, Twilio-shaped SID identity builders, explicit retrieval/content/webhook bounds, separate webhook authenticity/replay input states, provider-input normalization boundaries, and deterministic synthetic fixtures. It does not verify signatures, implement replay protection, activate a webhook route, retrieve from Twilio, persist Source Records, invoke AI, create Tasks, add credentials, change schema, execute migrations, or mutate external systems. Phase 5.2 is not started.
+Phase 5.1 adds provider-neutral SMS and call evidence contracts, Twilio-shaped SID identity builders, explicit retrieval/content/webhook bounds, separate webhook authenticity/replay input states, provider-input normalization boundaries, and deterministic synthetic fixtures. It does not verify signatures, implement replay protection, activate a webhook route, retrieve from Twilio, persist Source Records, invoke AI, create Tasks, add credentials, change schema, execute migrations, or mutate external systems. Phase 5.2 implementation is documented below.
+
+### Phase 5.2 implementation status
+
+Phase 5.2 adds a mock-only, read-only retrieval service for the canonical Twilio Messages and Calls list resources. It builds only the verified `GET` paths and filters, normalizes selected provider fields into the Phase 5.1 contracts, enforces the application page/item bounds, validates UTC date filters, detects repeated pagination references, rejects unapproved pagination origins/resource families, applies bounded deterministic retry behavior for transient transport failures, and sanitizes provider errors. The service preserves PharmDIQ owner context separately from the provider Account SID and exposes no Account SID in downstream results. The default transport is synthetic; no live transport, credential lookup, network request, webhook, Source Record persistence, AI invocation, Task flow, schema change, migration execution, or external mutation exists.
+
+Twilio's Messages list is sorted by `DateSent`; its documented filters include `To`, `From`, `DateSent`, `DateSentBefore`, and `DateSentAfter`, with provider pagination metadata. Calls support `To`, `From`, `ParentCallSid`, the documented call statuses, UTC `StartTime`/`EndTime` filters, and provider page tokens/next-page URIs. Messages also expose provider statuses such as `receiving`, `read` (channel-dependent), and `canceled`; the normalized contract retains only verified values and maps unsupported values to its explicit unknown boundary. Twilio documents body and phone-address retention as PII-limited fields; PharmDIQ therefore excludes those values from logs, metrics, health, errors, and pagination metadata.
 
 ## 3. Out of scope
 

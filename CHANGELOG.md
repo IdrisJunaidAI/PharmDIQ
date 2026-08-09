@@ -11,7 +11,7 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 - Released the mock-first, read-only Zoom meeting and transcript intelligence foundation at merge commit `417562368b4498439b2ec2c7d709efdb510ffe83`.
 - Includes bounded meeting discovery, recording/transcript normalization, immutable owner-scoped Source Records, advisory action-item extraction, health/audit/observability/UI integration, and mock end-to-end verification.
 - No live Zoom or AI provider call, schema change, migration execution, deployment, staging validation, automatic Task creation, or external mutation occurred.
-- Phase 5.1 Twilio contracts and synthetic fixtures are complete on `feature/phase-5-twilio`; bounded retrieval, webhook validation, persistence, AI, and Phase 5.2 remain separately gated.
+- Phase 5.1 Twilio contracts and synthetic fixtures were complete on `feature/phase-5-twilio`; bounded retrieval, webhook validation, persistence, AI, and Phase 5 release work were separately gated at this release baseline.
 
 ## [Unreleased]
 
@@ -26,6 +26,12 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 - Established the repository-authoritative Phase 4 Zoom meeting/transcript MVP scope and subfeature sequence in `docs/PHASE_4_ZOOM_SCOPE_LOCK.md`.
 - Preserved mock-first, read-only, owner-scoped Source Records and advisory AI boundaries; raw transcript retention, media, Zoom writes, live consent, staging, deployment, and migration execution remain blocked.
 - Documented the provider-supplied download URL SSRF/credential-exfiltration invariant for future Phase 4.3 work; no downloader or provider permission was added.
+
+### Phase 5 Twilio (mock-first)
+
+- Added bounded, read-only mock retrieval and normalization for the canonical Twilio Messages and Calls list resources.
+- Preserved owner context separately from provider Account SID, fixed application page/item limits, approved-origin pagination validation, safe transient retry handling, and sanitized provider errors.
+- No Twilio credential, live request, webhook, Source Record persistence, AI invocation, Task creation, outbound action, schema change, migration execution, deployment, or staging occurred.
 
 ### Independent Review Remediation
 

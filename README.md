@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-first foundation, and the Phase 4 Zoom mock-first foundation are released in `v0.12.0`, `v0.13.0`, and `v0.14.0`, respectively. Phase 5.1 Twilio contracts and synthetic fixtures are complete on `feature/phase-5-twilio`; Phase 5.2 has not started. Phase 4 and Phase 5.1 remain mock-first and advisory: no live provider call, live database validation, migration execution, deployment, or staging validation has occurred:
+Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-first foundation, and the Phase 4 Zoom mock-first foundation are released in `v0.12.0`, `v0.13.0`, and `v0.14.0`, respectively. Phase 5.1 Twilio contracts and Phase 5.2 bounded retrieval/normalization are complete on `feature/phase-5-twilio`. Phase 5 remains mock-first and advisory: no live provider call, live database validation, migration execution, deployment, or staging validation has occurred:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -30,7 +30,7 @@ Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-
 - Mock-first Zoom advisory action-item extraction using the provider-neutral AI Gateway, bounded prompts, evidence provenance, confidence/explainability, owner-scoped deduplication, and no automatic Task creation.
 - Zoom health, audit, observability, and integration UI now represent mock readiness, read-only permissions, download-security policy, migration dependency, provider validation, and production blockers without exposing sensitive data.
 - Phase 4 mock end-to-end verification and completion evidence are recorded in `docs/PHASE_4_COMPLETION_REPORT.md`; Phase 4 was merged to `main` and released as `v0.14.0`.
-- Phase 5 SMS and call-log scope, provider boundary, security constraints, implementation sequence, and Phase 5.1 contract/fixture status are recorded in `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`; Phase 5.2 has not started.
+- Phase 5 SMS and call-log scope, provider boundary, security constraints, implementation sequence, and Phase 5.1/5.2 status are recorded in `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`; Source Record persistence, webhooks, AI, and live provider access remain separately gated.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 - Phase 3 scope lock and completion evidence in `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` and `docs/PHASE_3_COMPLETION_REPORT.md`.
 

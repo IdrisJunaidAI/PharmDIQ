@@ -55,11 +55,14 @@ const accountSidSchema = z.string().regex(/^AC[0-9a-fA-F]{32}$/, "Account SID mu
 export type TwilioMessageDirection = "inbound" | "outbound";
 export type TwilioMessageStatus =
   | "accepted"
+  | "canceled"
   | "queued"
   | "sending"
   | "sent"
   | "delivered"
   | "received"
+  | "receiving"
+  | "read"
   | "failed"
   | "undelivered"
   | "scheduled"
@@ -214,7 +217,7 @@ export const twilioSmsEvidenceSchema = z
   .object({
     messageSid: messageSidSchema,
     direction: z.enum(["inbound", "outbound"]),
-    status: z.enum(["accepted", "queued", "sending", "sent", "delivered", "received", "failed", "undelivered", "scheduled", "unknown"]),
+    status: z.enum(["accepted", "canceled", "queued", "sending", "sent", "delivered", "received", "receiving", "read", "failed", "undelivered", "scheduled", "unknown"]),
     sender: partySchema.optional(),
     recipient: partySchema.optional(),
     body: z.string().max(TWILIO_MAX_MESSAGE_BODY_LENGTH).optional(),
@@ -350,7 +353,7 @@ function normalizeIndicator(value: unknown): TwilioIndicator | undefined {
 function normalizeMessageDirection(value: unknown): TwilioMessageDirection {
   const normalized = safeString(value)?.toLowerCase();
   if (normalized === "inbound" || normalized === "received") return "inbound";
-  if (normalized === "outbound" || normalized === "outbound-api" || normalized === "outbound-dial") return "outbound";
+  if (normalized === "outbound" || normalized === "outbound-api" || normalized === "outbound-call" || normalized === "outbound-dial" || normalized === "outbound-reply") return "outbound";
   throw new TwilioContractValidationError("Twilio message direction is invalid.", []);
 }
 
@@ -391,7 +394,7 @@ export function normalizeTwilioSms(input: TwilioMessageProviderInput): TwilioSms
   return parseTwilioSmsEvidence({
     messageSid,
     direction: normalizeMessageDirection(input.direction),
-    status: normalizeStatus(input.status, ["accepted", "queued", "sending", "sent", "delivered", "received", "failed", "undelivered", "scheduled"] as const),
+    status: normalizeStatus(input.status, ["accepted", "canceled", "queued", "sending", "sent", "delivered", "received", "receiving", "read", "failed", "undelivered", "scheduled"] as const),
     sender: normalizeParty(input.from),
     recipient: normalizeParty(input.to),
     body,
@@ -425,7 +428,7 @@ export function normalizeTwilioCall(input: TwilioCallProviderInput): TwilioCallE
     startedAt,
     endedAt,
     durationSeconds,
-    missedCall: status === "busy" || status === "no-answer" || status === "canceled",
+    missedCall: normalizeCallDirection(input.direction) === "inbound" && ["busy", "failed", "no-answer", "canceled"].includes(status),
     callbackIndicator: normalizeIndicator(input.callbackIndicator),
     urgentApprovalIndicator: normalizeIndicator(input.urgentApprovalIndicator),
     parentCallSid: safeString(input.parentCallSid),

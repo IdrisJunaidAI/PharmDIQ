@@ -6,15 +6,15 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 Twilio contracts and synthetic fixtures are the current mock-first checkpoint.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 and Phase 5.2 Twilio mock-first foundations are the current checkpoint.
 
 ## Current Branch
 
-main
+`feature/phase-5-twilio`
 
 ## Current Phase
 
-Phase 5.1 - Twilio contracts and synthetic fixture foundation. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Phase 5.2 is not implemented. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.2 - Bounded Twilio SMS and call-log retrieval/normalization. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -45,6 +45,16 @@ After every future completed subfeature, update this document before stopping fo
 **Implementation:** Added `src/lib/integrations/twilio-contracts.ts`, `src/lib/integrations/twilio-mock-fixtures.ts`, domain exports, and focused contract/fixture tests. Provider input shapes remain separate from normalized PharmDIQ evidence. Webhook signature authenticity and replay protection are represented as separate future outcomes; neither is implemented in 5.1.
 
 **Validation:** Prisma generation, typecheck, lint, 40 test files with 358 passing tests, production build, whitespace, secret/fixture safety, PII minimization, SID identity, webhook contract, provider-neutral contract, scope consistency, and documentation reviews passed. No live provider, database, migration, AI, Task, outbound, deployment, or staging activity occurred.
+
+### Phase 5.2 Bounded Twilio SMS and Call-Log Retrieval and Normalization
+
+**Date:** 2026-08-09
+
+**Objective:** Add mock-first, read-only retrieval boundaries for the canonical Twilio Messages and Calls list resources and normalize selected provider fields into the Phase 5.1 contracts.
+
+**Implementation:** Added `src/lib/integrations/twilio-retrieval.ts` and focused retrieval tests. The service preserves authenticated PharmDIQ owner context separately from provider account identifiers, enforces 25/50 page bounds, four-page and 100-item workflow limits, validates UTC date filters, rejects untrusted pagination origins/resources, maps only verified call statuses, classifies inbound busy/failed/no-answer/canceled calls deterministically as missed, and keeps retries/errors/logs safe. The default transport is synthetic and no live transport is enabled.
+
+**Validation:** Prisma generation, typecheck, lint, full Vitest suite (41 test files, 367 tests), production build, whitespace, Twilio endpoint/status review, pagination security review, PII minimization review, owner-context review, retry/error sanitization review, and external-mutation review passed. No Twilio credential, live request, webhook, Source Record persistence, AI invocation, Task creation, schema change, migration execution, database contact, deployment, or staging activity occurred.
 
 ## Completed Subfeatures
 
