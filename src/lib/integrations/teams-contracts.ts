@@ -129,6 +129,7 @@ export interface TeamsGraphMeetingNormalizationInput {
 
 /** Minimum selected fields expected from a future Graph transcript adapter. */
 export interface TeamsGraphTranscriptMetadataInput {
+  id?: string | null;
   meetingId?: string | null;
   transcriptId?: string | null;
   createdDateTime?: string | null;

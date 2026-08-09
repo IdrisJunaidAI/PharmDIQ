@@ -27,6 +27,7 @@ export interface MicrosoftGraphErrorShape {
   correlationId: string;
   retryable: boolean;
   statusCode?: number;
+  providerCode?: string;
   retry?: MicrosoftGraphRetryMetadata;
 }
 
@@ -35,6 +36,7 @@ export class MicrosoftGraphRequestError extends Error {
   readonly statusCode?: number;
   readonly correlationId: string;
   readonly retryable: boolean;
+  readonly providerCode?: string;
   readonly retry?: MicrosoftGraphRetryMetadata;
 
   constructor(params: {
@@ -43,6 +45,7 @@ export class MicrosoftGraphRequestError extends Error {
     correlationId: string;
     statusCode?: number;
     retryable?: boolean;
+    providerCode?: string;
     retry?: MicrosoftGraphRetryMetadata;
   }) {
     super(params.message);
@@ -50,6 +53,7 @@ export class MicrosoftGraphRequestError extends Error {
     this.statusCode = params.statusCode;
     this.correlationId = params.correlationId;
     this.retryable = params.retryable ?? false;
+    this.providerCode = params.providerCode;
     this.retry = params.retry;
   }
 
@@ -61,18 +65,20 @@ export class MicrosoftGraphRequestError extends Error {
       correlationId: this.correlationId,
       retryable: this.retryable,
       statusCode: this.statusCode,
+      providerCode: this.providerCode,
       retry: this.retry
     };
   }
 }
 
 export class MicrosoftGraphAuthError extends MicrosoftGraphRequestError {
-  constructor(params: { message: string; correlationId: string; statusCode?: number }) {
+  constructor(params: { message: string; correlationId: string; statusCode?: number; providerCode?: string }) {
     super({
       name: "MicrosoftGraphAuthError",
       message: params.message,
       correlationId: params.correlationId,
       statusCode: params.statusCode,
+      providerCode: params.providerCode,
       retryable: false
     });
   }
@@ -83,6 +89,7 @@ export class MicrosoftGraphRateLimitError extends MicrosoftGraphRequestError {
     message: string;
     correlationId: string;
     statusCode: number;
+    providerCode?: string;
     retry?: MicrosoftGraphRetryMetadata;
   }) {
     super({
@@ -90,6 +97,7 @@ export class MicrosoftGraphRateLimitError extends MicrosoftGraphRequestError {
       message: params.message,
       correlationId: params.correlationId,
       statusCode: params.statusCode,
+      providerCode: params.providerCode,
       retryable: true,
       retry: params.retry
     });
@@ -147,6 +155,12 @@ export interface MicrosoftGraphClientRequest<TBody = unknown> {
   allowUnsafeRetry?: boolean;
   timeoutMs?: number;
   maxRetries?: number;
+  /** Optional content negotiation for read-only binary/text endpoints. */
+  accept?: string;
+  /** Response decoding mode; JSON remains the default for existing callers. */
+  responseType?: "json" | "text";
+  /** Hard response byte boundary for sensitive provider content. */
+  maxResponseBytes?: number;
 }
 
 export interface MicrosoftGraphClientResponse<TResponse> {
@@ -157,6 +171,8 @@ export interface MicrosoftGraphClientResponse<TResponse> {
     attempts: number;
     throttled: boolean;
   };
+  contentType?: string;
+  contentBytes?: number;
 }
 
 export interface MicrosoftGraphPage<TItem> {
@@ -286,29 +302,108 @@ function shouldRetry(method: MicrosoftGraphHttpMethod, status: number, allowUnsa
   return allowUnsafeRetry || idempotentMethods.has(method);
 }
 
-async function parseResponseBody(response: Response) {
-  if (response.status === 204) return null;
+async function readResponseText(response: Response, maxBytes: number | undefined, correlationId: string) {
+  const declaredLength = Number(response.headers.get("content-length"));
+  if (maxBytes !== undefined && Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    throw new MicrosoftGraphRequestError({
+      name: "MicrosoftGraphResponseTooLargeError",
+      message: "Microsoft Graph response exceeded the configured byte limit.",
+      correlationId,
+      retryable: false,
+      statusCode: 413
+    });
+  }
+  if (!response.body || typeof response.body.getReader !== "function") {
+    const text = await response.text();
+    const contentBytes = new TextEncoder().encode(text).byteLength;
+    if (maxBytes !== undefined && contentBytes > maxBytes) {
+      throw new MicrosoftGraphRequestError({
+        name: "MicrosoftGraphResponseTooLargeError",
+        message: "Microsoft Graph response exceeded the configured byte limit.",
+        correlationId,
+        retryable: false,
+        statusCode: 413
+      });
+    }
+    return { text, contentBytes };
+  }
 
-  const text = await response.text();
-  if (!text) return null;
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  while (true) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    const bytes = chunk.value as Uint8Array;
+    totalBytes += bytes.byteLength;
+    if (maxBytes !== undefined && totalBytes > maxBytes) {
+      await reader.cancel();
+      throw new MicrosoftGraphRequestError({
+        name: "MicrosoftGraphResponseTooLargeError",
+        message: "Microsoft Graph response exceeded the configured byte limit.",
+        correlationId,
+        retryable: false,
+        statusCode: 413
+      });
+    }
+    chunks.push(bytes);
+  }
+
+  const combined = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { text: new TextDecoder().decode(combined), contentBytes: totalBytes };
+}
+
+async function parseResponseBody(
+  response: Response,
+  correlationId: string,
+  responseType: "json" | "text" = "json",
+  maxBytes?: number
+) {
+  if (response.status === 204) return { value: null, contentBytes: 0 };
+
+  const result = await readResponseText(response, maxBytes, correlationId);
+  const text = result.text;
+  if (!text) return { value: null, contentBytes: result.contentBytes };
+
+  if (responseType === "text") return { value: text, contentBytes: result.contentBytes };
 
   try {
-    return JSON.parse(text) as unknown;
+    return { value: JSON.parse(text) as unknown, contentBytes: result.contentBytes };
   } catch {
-    return { rawText: text };
+    return { value: { rawText: text }, contentBytes: result.contentBytes };
+  }
+}
+
+async function extractSafeProviderCode(response: Response) {
+  try {
+    const body = (await response.clone().json()) as { error?: { code?: unknown; innerError?: { code?: unknown } } };
+    const candidates = [body.error?.innerError?.code, body.error?.code];
+    const providerCode = candidates.find(
+      (value): value is string => typeof value === "string" && /^[A-Za-z][A-Za-z0-9_.-]{0,120}$/.test(value)
+    );
+    return providerCode;
+  } catch {
+    return undefined;
   }
 }
 
 function safeRequestError(params: {
   response: Response;
   correlationId: string;
+  providerCode?: string;
   retry?: MicrosoftGraphRetryMetadata;
 }) {
   if (params.response.status === 401 || params.response.status === 403) {
     return new MicrosoftGraphAuthError({
       message: "Microsoft Graph authentication failed.",
       correlationId: params.correlationId,
-      statusCode: params.response.status
+      statusCode: params.response.status,
+      providerCode: params.providerCode
     });
   }
 
@@ -317,6 +412,7 @@ function safeRequestError(params: {
       message: "Microsoft Graph rate limit was reached.",
       correlationId: params.correlationId,
       statusCode: params.response.status,
+      providerCode: params.providerCode,
       retry: params.retry
     });
   }
@@ -325,6 +421,7 @@ function safeRequestError(params: {
     message: "Microsoft Graph request failed.",
     correlationId: params.correlationId,
     statusCode: params.response.status,
+    providerCode: params.providerCode,
     retryable: retryableStatusCodes.has(params.response.status),
     retry: params.retry
   });
@@ -383,7 +480,8 @@ export class MicrosoftGraphClient {
           headers: {
             Authorization: `Bearer ${credentialSecret.accessToken}`,
             "Content-Type": "application/json",
-            "client-request-id": request.correlationId
+            "client-request-id": request.correlationId,
+            ...(request.accept ? { Accept: request.accept } : {})
           },
           body: request.body === undefined ? undefined : JSON.stringify(request.body),
           signal: controller.signal
@@ -392,10 +490,13 @@ export class MicrosoftGraphClient {
         clearTimeout(timeout);
 
         if (response.ok) {
+          const parsed = await parseResponseBody(response, request.correlationId, request.responseType, request.maxResponseBytes);
           return {
-            data: (await parseResponseBody(response)) as TResponse,
+            data: parsed.value as TResponse,
             statusCode: response.status,
             correlationId: request.correlationId,
+            contentType: response.headers.get("content-type") ?? undefined,
+            contentBytes: parsed.contentBytes,
             retry: {
               attempts: attempt,
               throttled
@@ -432,6 +533,7 @@ export class MicrosoftGraphClient {
         throw safeRequestError({
           response,
           correlationId: request.correlationId,
+          providerCode: await extractSafeProviderCode(response),
           retry: retryMetadata
         });
       } catch (error) {

@@ -1,6 +1,6 @@
 # Phase 3 Teams Scope Lock
 
-Status: Phase 3.0 scope lock and Phase 3.1 contract foundation. The implementation contains no Teams retrieval, schema change, migration, deployment, staging activity, Microsoft Graph call, or AI-provider call.
+Status: Phase 3.3 mock-first transcript retrieval and normalization complete. No live Teams retrieval, schema change, migration, deployment, staging activity, or AI-provider call has occurred.
 
 ## Baseline and authority
 
@@ -9,6 +9,10 @@ The immutable baseline is `main` at `v0.12.0` (`70875a87bafbef6cb1bcf83c4960f379
 ## Phase 3.1 implementation status
 
 The contract and fixture foundation is implemented in `src/lib/integrations/teams-contracts.ts`, `src/lib/integrations/teams-mock-fixtures.ts`, the `src/domains/integrations/` export boundary, and `src/lib/__tests__/teams-contracts.test.ts`. It provides provider-neutral meeting/transcript contracts, minimum Graph normalization inputs, exact Source Record identity builders, bounded deterministic synthetic fixtures, and validation tests. It does not retrieve or persist Teams data, request new OAuth scopes, invoke AI, create Tasks, change Prisma, or mutate external systems.
+
+## Phase 3.3 implementation status
+
+Mock-first transcript metadata and content retrieval is implemented in `src/lib/integrations/teams-transcript-retrieval.ts` with focused tests. It uses only delegated `/me/onlineMeetings/{meetingId}/transcripts` and `/content` paths, enforces transcript count, pagination, byte, segment, and preview limits, supports attributed VTT and unattributed Graph transcript text, and normalizes policy-disabled, unavailable, expired, ineligible, throttled, and attribution-forbidden outcomes safely. The existing Graph transport now supports bounded text responses and explicit `Accept` negotiation without changing OAuth configuration. `OnlineMeetingTranscript.Read.All` remains a separately reviewed future delegated permission; no consent request or live provider call occurred.
 
 ## 1. Phase 3 MVP definition
 
@@ -49,6 +53,8 @@ The MVP uses delegated `/me` paths only. The `/users/{userId}` application paths
 | Read transcript evidence | `GET /me/onlineMeetings/{meetingId}/transcripts/{transcriptId}/content` | Retrieve bounded transcript content for normalization | `OnlineMeetingTranscript.Read.All` delegated (new; tenant Graph transcript access and speaker-attribution settings apply) |
 
 References: [get onlineMeeting](https://learn.microsoft.com/en-us/graph/api/onlinemeeting-get?view=graph-rest-1.0), [list transcripts](https://learn.microsoft.com/en-us/graph/api/onlinemeeting-list-transcripts?view=graph-rest-1.0), and [get callTranscript content](https://learn.microsoft.com/en-us/graph/api/calltranscript-get?view=graph-rest-1.0).
+
+The current Graph content contract is negotiated with `text/vtt` when speaker attribution is requested and `application/vnd.microsoft.graph.transcript+text` for the safe unattributed fallback. A tenant administrator can disable Graph transcript access entirely or disable speaker attribution independently; `SpeakerAttributionNotAllowed` therefore falls back only to the unattributed format. Transcript eligibility and expiration remain live-validation concerns.
 
 Permission verification: current Microsoft Graph documentation confirms that the delegated `/me/onlineMeetings/{meetingId}` and filtered `/me/onlineMeetings` paths use least-privileged `OnlineMeetings.Read`; application-wide access is not required for this MVP path, and write operations require broader `OnlineMeetings.ReadWrite`. This verification does not add the scope to runtime OAuth configuration.
 
