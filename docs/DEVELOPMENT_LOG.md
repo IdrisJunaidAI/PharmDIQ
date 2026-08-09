@@ -6,15 +6,15 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.11.0`. Application manifest version: `0.1.0`. Proposed Phase 2 release: `v0.12.0` after separate approval.
+Latest released Git tag: `v0.12.0`. Application manifest version: `0.1.0`. Phase 3 Teams is mock-first and pending PR CI and merge review.
 
 ## Current Branch
 
-feature/phase-2-microsoft-graph
+feature/phase-3-microsoft-teams
 
 ## Current Phase
 
-Phase 2 - Microsoft Graph Outlook Integration. PRODUCT OWNER GOVERNANCE EXCEPTION AUTHORIZED FOR PHASE 2 MERGE. The exception is not independent approval and applies only to this merge gate. No tag, release, engineering readiness workstream, deployment, or product phase may begin without the applicable explicit approval.
+Phase 3 - Microsoft Teams mock-first implementation. Phase 2 is released as `v0.12.0`; Phase 3 is complete through 3.7 pending PR CI and merge review. Live provider access, migration execution, deployment, staging, and the next product phase remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,18 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Phase 3.7 Mock End to End Verification and Completion Evidence
+
+**Date:** 2026-08-09
+
+**Objective:** Verify the complete bounded Teams intelligence path with synthetic fixtures and preserve completion evidence without live providers, external mutation, migration execution, deployment, or staging.
+
+**Coverage:** Meeting discovery and normalization, transcript metadata/content and policy/expiry failures, owner-scoped immutable Source Records with duplicate idempotency, cross-user isolation, advisory extraction provenance/confidence/explainability/deduplication, audit/metrics/health/status, bounded retry/throttling, malformed provider and AI failure paths, and the no-Task boundary.
+
+**Validation:** Focused and full mock-first tests, Prisma generation, typecheck, lint, production build, whitespace validation, and secret/boundary review passed. The transcript retrieval path now preserves parsed expiration metadata when a normalized metadata contract is supplied, preventing expired transcripts from reaching content retrieval.
+
+**Release State:** No live Microsoft Graph or AI provider call, OAuth expansion, schema change, migration execution, deployment, staging activity, or automatic Task creation occurred. Completion evidence is recorded in `docs/PHASE_3_COMPLETION_REPORT.md`; PR CI and merge review are the next gate.
 
 ### Phase 2 Independent Review Remediation Gate
 

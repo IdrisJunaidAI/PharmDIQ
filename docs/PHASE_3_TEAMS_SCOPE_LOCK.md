@@ -1,6 +1,6 @@
 # Phase 3 Teams Scope Lock
 
-Status: Phase 3.6 Teams health, audit, observability, and integration UI complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
+Status: Phase 3.7 mock-first Teams end-to-end verification and completion evidence complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
 
 ## Baseline and authority
 
@@ -218,6 +218,10 @@ Phase 3.0 and the first mock-first implementation should use the existing `Sourc
 - **Primary deliverable:** Safe health/status contract, metrics/log events, audit events, and integration UI representation.
 - **Dependencies:** 3.2-3.5 contracts; existing health, observability, audit, and UI conventions.
 - **Risk level:** Low.
+
+## Phase 3.7 implementation status
+
+The mock end-to-end harness verifies the complete bounded workflow from meeting discovery through transcript normalization, immutable owner-scoped Source Records, advisory candidates, and audit/metrics/health/status evidence. It also covers duplicate idempotency, cross-user isolation, transcript privacy and policy/expiry failures, bounded retry and malformed-provider responses, AI validation/failure/zero-action paths, and the no-Task/no-external-mutation boundary. No live Graph or AI call, migration execution, deployment, or staging activity occurred.
 
 ### 3.7 Mock end-to-end verification and Phase 3 completion evidence
 

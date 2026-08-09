@@ -19,6 +19,7 @@ import {
   buildTeamsTranscriptSourceRecordIdentity,
   normalizeTeamsTranscriptEvidence,
   normalizeTeamsTranscriptMetadata,
+  parseTeamsTranscriptMetadata,
   type TeamsGraphTranscriptMetadataInput,
   type TeamsSpeakerAttribution,
   type TeamsTranscriptContentFormat,
@@ -681,11 +682,7 @@ export class TeamsTranscriptRetrievalService {
     const requestedFormat = request.format ?? TEAMS_TRANSCRIPT_ATTRIBUTED_FORMAT;
     const now = this.options.now?.() ?? new Date();
     const metadata = request.metadata
-      ? normalizeTeamsTranscriptMetadata({
-          ...request.metadata,
-          meetingId,
-          transcriptId
-        })
+      ? parseTeamsTranscriptMetadata({ ...request.metadata, meetingId, transcriptId })
       : normalizeTeamsTranscriptMetadata({
           meetingId,
           transcriptId,
