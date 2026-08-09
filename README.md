@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0 through 4.6 Zoom foundations are complete on `feature/phase-4-zoom`; Phase 4.7 has not started. Phase 4.6 remains mock-first and advisory: no live Zoom or AI provider call, live database validation, migration execution, deployment, or staging validation has occurred:
+Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0 through 4.7 Zoom foundations are complete on `feature/phase-4-zoom`; Phase 4 is pending PR CI and merge review. Phase 4 remains mock-first and advisory: no live Zoom or AI provider call, live database validation, migration execution, deployment, or staging validation has occurred:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -29,6 +29,7 @@ Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams m
 - Mock-first Zoom meeting and transcript Source Record persistence with owner-scoped identities, atomic idempotency, immutable bounded evidence, and no raw transcript/media retention.
 - Mock-first Zoom advisory action-item extraction using the provider-neutral AI Gateway, bounded prompts, evidence provenance, confidence/explainability, owner-scoped deduplication, and no automatic Task creation.
 - Zoom health, audit, observability, and integration UI now represent mock readiness, read-only permissions, download-security policy, migration dependency, provider validation, and production blockers without exposing sensitive data.
+- Phase 4 mock end-to-end verification and completion evidence are recorded in `docs/PHASE_4_COMPLETION_REPORT.md`; Phase 5 has not started.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 - Phase 3 scope lock and completion evidence in `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` and `docs/PHASE_3_COMPLETION_REPORT.md`.
 
@@ -237,6 +238,10 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Microsoft Graph Setup](docs/MICROSOFT_GRAPH_SETUP.md)
 - [Phase 2 Outlook Integration](docs/PHASE_2_OUTLOOK_INTEGRATION.md)
 - [Phase 2 Completion Report](docs/PHASE_2_COMPLETION_REPORT.md)
+- [Phase 3 Teams Scope Lock](docs/PHASE_3_TEAMS_SCOPE_LOCK.md)
+- [Phase 3 Completion Report](docs/PHASE_3_COMPLETION_REPORT.md)
+- [Phase 4 Zoom Scope Lock](docs/PHASE_4_ZOOM_SCOPE_LOCK.md)
+- [Phase 4 Completion Report](docs/PHASE_4_COMPLETION_REPORT.md)
 - [Zoom Setup](docs/ZOOM_SETUP.md)
 - [SMS Setup](docs/SMS_SETUP.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)
