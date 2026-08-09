@@ -1,6 +1,8 @@
 # Phase 4 Zoom Completion Report
 
-Status: Phase 4 mock-first implementation complete. This report records local mock validation only; it is not live-provider, staging, deployment, production, or release approval.
+Status: Phase 4 mock-first implementation complete and released as `v0.14.0` at `417562368b4498439b2ec2c7d709efdb510ffe83`. This report records local mock validation only; it is not live-provider, staging, deployment, production, or live-provider approval.
+
+Release reconciliation: Phase 4 was merged to `main` with normal merge commit `417562368b4498439b2ec2c7d709efdb510ffe83` and tagged `v0.14.0`. Any report-time wording below that says “pending PR CI and merge review” describes the state when the report was authored and does not represent the current release state.
 
 ## Objective
 
@@ -71,8 +73,8 @@ Live Zoom consent, managed credential exchange, provider/account-policy validati
 
 ## Completion verdict
 
-**Phase 4 implementation complete pending PR CI and merge review.** The approved mock-first Zoom scope is implemented and locally validated. This verdict does not represent live provider validation, staging readiness, production readiness, a release tag, or a merge decision.
+**Phase 4 implementation complete and released as `v0.14.0`.** The approved mock-first Zoom scope is implemented and locally validated. This verdict does not represent live provider validation, staging readiness, production readiness, or live-provider approval.
 
 ## Recommended next phase
 
-Complete PR CI and merge review, then conduct the separately authorized Engineering and Release-Readiness Gate for live consent, provider validation, migration readiness, staging, and release planning. Do not begin Phase 5 until those gates are separately approved.
+Complete the Phase 5 SMS/call scope lock and obtain explicit approval before implementing 5.1. Live Twilio consent, provider validation, migration readiness, staging, deployment, and release planning remain separate Engineering and Release-Readiness gates.

@@ -6,15 +6,15 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete; Phase 4 is pending PR CI and merge review.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.0 SMS/call scope locking is the current planning checkpoint.
 
 ## Current Branch
 
-feature/phase-4-zoom
+main
 
 ## Current Phase
 
-Phase 4.7 - Mock end-to-end verification and Phase 4 completion evidence. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. PR CI and Phase 4 merge review are next. Live provider access, live AI, live database validation, migration execution, deployment, staging, and Phase 5 remain separately gated.
+Phase 5.0 - SMS and call-log scope lock. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Phase 5.1 is not implemented. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -23,6 +23,18 @@ After every future completed subfeature, update this document before stopping fo
 `CHANGELOG.md` is the official release history. This development log remains the detailed engineering journal for subfeatures, validation gates, limitations, and next-step readiness.
 
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
+
+### Phase 5.0 SMS and Call-Log Scope Lock
+
+**Date:** 2026-08-09
+
+**Objective:** Determine the repository-authoritative Phase 5 SMS and call-log ingestion architecture from the canonical Product Requirements and released `v0.14.0` baseline without implementing 5.1, adding credentials, changing schema, calling providers, executing migrations, deploying, or staging.
+
+**Decision:** Phase 5 MVP is mock-first Twilio SMS and call-log ingestion with bounded retrieval/webhook contracts, normalized immutable owner-scoped Source Records, advisory action-item candidates, and safe health/audit/observability/UI evidence. Outbound SMS/calls, media/transcript downloads, automatic Tasks, live credentials, live webhook exposure, migration execution, staging, and deployment remain out of scope.
+
+**Artifact:** `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+
+**Validation:** Repository evidence, Phase 4 release reconciliation, official Twilio endpoint/authentication/webhook documentation review, and documentation/whitespace validation. No live Twilio or AI call, database mutation, migration execution, deployment, staging, or Phase 5.1 implementation occurred.
 
 ## Completed Subfeatures
 
@@ -102,7 +114,7 @@ After every future completed subfeature, update this document before stopping fo
 
 **Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Phase 4.3 validates scheme, approved Zoom host, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits in mock mode only. No live downloader exists.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.7 is complete pending PR CI and merge review. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live AI, live database, deployment, staging, or Phase 5 activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.7 is merged to `main` and released as `v0.14.0`. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live AI, live database, deployment, staging, or Phase 5.1 activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

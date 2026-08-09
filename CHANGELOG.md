@@ -4,6 +4,15 @@ All notable PharmDIQ release changes are documented here.
 
 This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses release-oriented summaries. Detailed engineering notes remain in `docs/DEVELOPMENT_LOG.md`.
 
+## [0.14.0] - 2026-08-09
+
+### Phase 4 Zoom
+
+- Released the mock-first, read-only Zoom meeting and transcript intelligence foundation at merge commit `417562368b4498439b2ec2c7d709efdb510ffe83`.
+- Includes bounded meeting discovery, recording/transcript normalization, immutable owner-scoped Source Records, advisory action-item extraction, health/audit/observability/UI integration, and mock end-to-end verification.
+- No live Zoom or AI provider call, schema change, migration execution, deployment, staging validation, automatic Task creation, or external mutation occurred.
+- Phase 5 SMS and call-log scope locking remains a separate planning checkpoint; Phase 5.1 has not started.
+
 ## [Unreleased]
 
 ### Phase 3 Microsoft Teams (mock-first)

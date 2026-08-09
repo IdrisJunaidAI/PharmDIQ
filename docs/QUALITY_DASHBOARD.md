@@ -5,16 +5,16 @@
 | Field | Current Value |
 | --- | --- |
 | Project name | PharmDIQ |
-| Current branch | `feature/phase-4-zoom` |
-| Current phase | Phase 4.7 - Mock end-to-end verification and Phase 4 completion evidence |
+| Current branch | `main` |
+| Current phase | Phase 5.0 - SMS and call-log scope lock |
 | Latest completed subfeature | Phase 4.7 Zoom mock end-to-end verification |
-| Current milestone | PR CI and Phase 4 merge review |
-| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.7 committed on `feature/phase-4-zoom` pending PR review |
+| Current milestone | Phase 5.0 scope lock and architecture foundation |
+| Current release status | Phase 2 `v0.12.0`, Phase 3 `v0.13.0`, and Phase 4 `v0.14.0` released; Phase 5.1 has not started |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Complete PR CI and merge review, then conduct the separately authorized Engineering and Release-Readiness Gate; keep live consent, live AI, live database validation, migration execution, deployment, staging, and Phase 5 separately blocked |
+| Recommended next action | Approve the Phase 5 SMS/call scope lock, then implement 5.1 contracts and synthetic fixtures; keep live Twilio/AI, migration execution, deployment, staging, and Phase 5 release claims separately blocked |
 
-This dashboard is the operational quality snapshot for the Phase 4.7 implementation checkpoint. It does not approve live provider access, live AI, live database validation, staging, production deployment, or Phase 5.
+This dashboard is the operational quality snapshot for the released Phase 4 baseline and Phase 5.0 planning checkpoint. It does not approve live provider access, live AI, live database validation, staging, production deployment, or Phase 5.1 implementation.
 
 ## Quality Scorecard
 
@@ -52,7 +52,7 @@ This dashboard is the operational quality snapshot for the Phase 4.7 implementat
 | Task persistence safety | Healthy | Integration tests assert no Task records are created or updated | Task persistence remains a future controlled subfeature. |
 | Audit logging safety | Healthy | Audit framework tests and deduplication-to-audit integration tests | Audit events remain in memory only. |
 | Integration UI | Complete | `/integrations`, `/admin/health`, Microsoft status API, Outlook/Teams/Zoom descriptors, health components, and integration tests | Existing pages accurately distinguish configuration, read-only scopes, mock readiness, download-security policy, live validation, write boundaries, and production blockers without sensitive payloads. |
-| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, Phase 3 scope lock/completion report, Phase 4 Zoom scope lock/completion report, architecture, testing, SDLC, deployment, and phase docs reviewed or updated | Documentation is current through the Phase 4.7 mock end-to-end checkpoint. |
+| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, Phase 3 scope lock/completion report, Phase 4 Zoom scope lock/completion report, Phase 5 scope lock, architecture, testing, SDLC, deployment, and phase docs reviewed or updated | Documentation is current through the Phase 5.0 scope-lock checkpoint; older report-time release wording is labeled historical where retained. |
 | ADR coverage | Complete | 8 ADRs plus `docs/ADR/README.md` index | ADR index is the architecture catalog entry point. |
 | Health dashboard | Complete | `/api/health` and `/admin/health` include integration, e2e workflow, and observability readiness statuses | Health output reports safe statuses only. |
 | Deployment readiness | Blocked | Deployment readiness section below | Production readiness is No-Go. |
@@ -173,7 +173,7 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | --- | --- | --- |
 | `README.md` | Complete | Current project summary, validation commands, and documentation index are maintained. |
 | `CHANGELOG.md` | Complete | Official release history through Phase 2 tag `v0.12.0`, with Phase 3 mock-first completion recorded under Unreleased. |
-| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed engineering journal through the Phase 4.7 completion checkpoint. |
+| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed engineering journal through the Phase 5.0 scope-lock checkpoint. |
 | `docs/PROJECT_CONSTITUTION.md` | Complete | Authoritative governance baseline. No change required for this documentation-only dashboard. |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture, integration testing, e2e workflow testing, and CI validation boundaries. |
 | `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, e2e workflow testing, and readiness security rules. |

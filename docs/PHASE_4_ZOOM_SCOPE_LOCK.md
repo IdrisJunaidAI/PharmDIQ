@@ -1,6 +1,8 @@
 # Phase 4 Zoom Scope Lock
 
-Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, Phase 4.4 owner-scoped Source Record persistence, Phase 4.5 advisory action extraction, Phase 4.6 health/audit/observability/UI integration, and Phase 4.7 mock end-to-end verification/completion evidence. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred; Phase 4 is pending PR CI and merge review.
+Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, Phase 4.3 safe recording/transcript retrieval, Phase 4.4 owner-scoped Source Record persistence, Phase 4.5 advisory action extraction, Phase 4.6 health/audit/observability/UI integration, and Phase 4.7 mock end-to-end verification/completion evidence. Phase 4 was merged to `main` and released as `v0.14.0` at `417562368b4498439b2ec2c7d709efdb510ffe83`. No live Zoom API call, OAuth consent, live database validation, migration execution, deployment, or staging activity has occurred.
+
+Release reconciliation: Any later section wording that says Phase 4 is pending PR CI or merge review is historical report-time wording and does not represent the current release state.
 
 ## 1. Authority and verified repository facts
 
@@ -8,7 +10,7 @@ Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounde
 - `docs/ZOOM_SETUP.md` is a preparatory note that mentions meeting metadata, attendee context, recordings, transcripts, and action-item extraction. It is not an implementation contract.
 - `src/lib/integrations/zoom.ts` retains only Zoom OAuth URL construction and environment-secret presence checks. Phase 4.2 adds a mock-first, GET-only meeting transport/retrieval boundary, Phase 4.3 adds mock-only recording/transcript metadata and bounded content normalization, and Phase 4.4 adds explicit mock-first Source Record persistence; none enables live provider invocation, callback route, scope consent, or live provider test.
 - Phase 3 (`v0.13.0`) establishes the reusable mock-first Teams workflow, immutable owner-scoped Source Records, advisory AI Gateway boundary, audit, health, observability, and end-to-end testing patterns.
-- `main` is released at `v0.13.0` (`bef6542ed00294e02cca52d10a103b74ed0497e4`). The Phase 2 tenant-isolation migration artifact remains **NOT EXECUTED**.
+- `main` is released at `v0.14.0` (`417562368b4498439b2ec2c7d709efdb510ffe83`). The Phase 2 tenant-isolation migration artifact remains **NOT EXECUTED**.
 - The existing `.env.example` contains only placeholder `ZOOM_CLIENT_ID` and `ZOOM_CLIENT_SECRET` values; those placeholders do not mean Zoom consent or credentials are configured.
 
 ## 2. Verified Phase 4 objective
@@ -149,11 +151,11 @@ Phase 4.5 mock-first Zoom advisory action extraction is implemented through the 
 
 ## Phase 4.6 implementation status
 
-Phase 4.6 integrates Zoom into the existing health, audit, observability, and integration UI architecture. Health reports mock readiness, four read-only permission states, credential readiness, provider-unvalidated state, download-security readiness, migration dependency, and production blocking without implying live validation. The existing in-memory audit framework records safe retrieval, transcript, download-validation, persistence, ownership/validation, and advisory outcomes; the shared metrics recorder accepts status/count labels only. The Integrations and Admin Health surfaces show meeting discovery, detail normalization, recording/transcript retrieval, safe download policy, Source Record persistence, advisory extraction, no write/admin/master scopes, no live consent, and no provider validation. No durable audit store, schema/migration change, live provider call, raw transcript/UI payload, external mutation, deployment, or staging activity occurred. Phase 4.7 is the next subfeature.
+Phase 4.6 integrates Zoom into the existing health, audit, observability, and integration UI architecture. Health reports mock readiness, four read-only permission states, credential readiness, provider-unvalidated state, download-security readiness, migration dependency, and production blocking without implying live validation. The existing in-memory audit framework records safe retrieval, transcript, download-validation, persistence, ownership/validation, and advisory outcomes; the shared metrics recorder accepts status/count labels only. The Integrations and Admin Health surfaces show meeting discovery, detail normalization, recording/transcript retrieval, safe download policy, Source Record persistence, advisory extraction, no write/admin/master scopes, no live consent, and no provider validation. No durable audit store, schema/migration change, live provider call, raw transcript/UI payload, external mutation, deployment, or staging activity occurred. Phase 4.7 is complete and released as `v0.14.0`.
 
 ## Phase 4.7 implementation status
 
-Phase 4.7 verifies the complete bounded mock-first Zoom workflow from meeting discovery through health/UI. The end-to-end suite covers meeting ID/UUID semantics, transcript artifact discovery and bounded normalization, safe download/redirect/credential-forwarding policy, immutable Source Records and repeated idempotency, cross-user isolation and unauthorized access rejection, grounded advisory extraction with explicit evidence handling, confidence/explainability, deduplication, safe audit/metrics, readiness truthfulness, representative provider/AI/security failures, and no Task/live-call/migration/mutation behavior. Completion evidence is recorded in `docs/PHASE_4_COMPLETION_REPORT.md`. No live Zoom or AI call, live database contact, migration execution, deployment, staging, or Phase 5 work occurred. Phase 4 is pending PR CI and merge review.
+Phase 4.7 verifies the complete bounded mock-first Zoom workflow from meeting discovery through health/UI. The end-to-end suite covers meeting ID/UUID semantics, transcript artifact discovery and bounded normalization, safe download/redirect/credential-forwarding policy, immutable Source Records and repeated idempotency, cross-user isolation and unauthorized access rejection, grounded advisory extraction with explicit evidence handling, confidence/explainability, deduplication, safe audit/metrics, readiness truthfulness, representative provider/AI/security failures, and no Task/live-call/migration/mutation behavior. Completion evidence is recorded in `docs/PHASE_4_COMPLETION_REPORT.md`. No live Zoom or AI call, live database contact, migration execution, deployment, staging, or Phase 5 work occurred. Phase 4 is released as `v0.14.0`.
 
 ### 4.1 Zoom contracts, scope lock, and mock fixture foundation
 
@@ -229,7 +231,7 @@ Live OAuth, Zoom account-policy validation, arbitrary-download URL approval, mig
 
 ## 16. Recommended next implementation
 
-**Phase 4.7 — Mock end-to-end verification and Phase 4 completion evidence.** It should verify the complete mock-first Zoom path and preserve the remaining live, migration, staging, and release boundaries without creating a final release claim prematurely.
+**Phase 4.7 — Mock end-to-end verification and Phase 4 completion evidence.** It verified the complete mock-first Zoom path and preserved the remaining live, migration, staging, and release boundaries. Phase 4 was subsequently released as `v0.14.0`.
 
 ## Validation and release boundary
 
