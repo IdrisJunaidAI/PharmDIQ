@@ -27,6 +27,9 @@ import {
   type TeamsTranscriptSegment
 } from "@/lib/integrations/teams-contracts";
 import { teamsMockFixtureSet } from "@/lib/integrations/teams-mock-fixtures";
+import { recordTeamsAudit, incrementTeamsMetric } from "@/lib/integrations/teams-observability";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 
 export const TEAMS_TRANSCRIPT_METADATA_SELECT_FIELDS = [
   "id",
@@ -230,6 +233,8 @@ interface TeamsTranscriptRetrievalOptions {
   mockContent?: Record<string, { body: string; contentType?: string }>;
   now?: () => Date;
   logger?: TeamsTranscriptSafeLogger;
+  auditService?: AuditService;
+  metrics?: InMemoryMetricsRecorder;
 }
 
 type TranscriptQueryValidation =
@@ -573,6 +578,16 @@ export class TeamsTranscriptRetrievalService {
       status: "started",
       metadata: { retrievalMode: request.retrievalMode, meetingId: validation.meetingId }
     });
+    if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "metadata", mode: request.retrievalMode, status: "started" });
+    if (this.options.auditService) {
+      recordTeamsAudit({
+        auditService: this.options.auditService,
+        action: "teams_transcript_metadata_retrieval_started",
+        status: "started",
+        correlationId: request.correlationId,
+        metadata: { retrievalMode: request.retrievalMode }
+      });
+    }
 
     try {
       const result = request.retrievalMode === "mock"
@@ -591,6 +606,16 @@ export class TeamsTranscriptRetrievalService {
         status: "succeeded",
         metadata: { retrievalMode: request.retrievalMode, transcriptCount: transcripts.length }
       });
+      if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "metadata", mode: request.retrievalMode, status: "succeeded", count: transcripts.length });
+      if (this.options.auditService) {
+        recordTeamsAudit({
+          auditService: this.options.auditService,
+          action: "teams_transcript_metadata_retrieval_succeeded",
+          status: "succeeded",
+          correlationId: request.correlationId,
+          metadata: { retrievalMode: request.retrievalMode, transcriptCount: transcripts.length }
+        });
+      }
       return {
         source: TEAMS_TRANSCRIPT_SOURCE_TYPE,
         retrievalMode: request.retrievalMode,
@@ -623,6 +648,17 @@ export class TeamsTranscriptRetrievalService {
         metadata: { retrievalMode: request.retrievalMode },
         errors: [safeError]
       });
+      if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "metadata", mode: request.retrievalMode, status: "failed" });
+      if (this.options.auditService) {
+        recordTeamsAudit({
+          auditService: this.options.auditService,
+          action: "teams_transcript_metadata_retrieval_failed",
+          status: "failed",
+          correlationId: request.correlationId,
+          metadata: { retrievalMode: request.retrievalMode },
+          warningCode: "teams_transcript_metadata_retrieval_failed"
+        });
+      }
       throw safeError;
     }
   }
@@ -658,6 +694,17 @@ export class TeamsTranscriptRetrievalService {
           availability: "available"
         });
     if (metadata.availability === "unavailable" || isExpired(metadata, now)) {
+      if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "content", mode: request.retrievalMode, status: "policy_blocked" });
+      if (this.options.auditService) {
+        recordTeamsAudit({
+          auditService: this.options.auditService,
+          action: "teams_transcript_availability_blocked",
+          status: "blocked",
+          correlationId: request.correlationId,
+          metadata: { retrievalMode: request.retrievalMode, reason: "unavailable_or_expired" },
+          warningCode: "transcript_policy_or_eligibility_blocked"
+        });
+      }
       throw new TeamsTranscriptRetrievalError({
         code: "teams_transcript_expired_or_ineligible",
         message: "The Teams transcript is unavailable, expired, or ineligible.",
@@ -666,6 +713,16 @@ export class TeamsTranscriptRetrievalService {
         retrievalMode: request.retrievalMode,
         meetingId,
         transcriptId
+      });
+    }
+    if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "content", mode: request.retrievalMode, status: "started" });
+    if (this.options.auditService) {
+      recordTeamsAudit({
+        auditService: this.options.auditService,
+        action: "teams_transcript_content_retrieval_started",
+        status: "started",
+        correlationId: request.correlationId,
+        metadata: { retrievalMode: request.retrievalMode }
       });
     }
 
@@ -721,6 +778,17 @@ export class TeamsTranscriptRetrievalService {
           metadata: { retrievalMode: request.retrievalMode, meetingId, transcriptId },
           errors: [safeError]
         });
+        if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "content", mode: request.retrievalMode, status: "failed" });
+        if (this.options.auditService) {
+          recordTeamsAudit({
+            auditService: this.options.auditService,
+            action: "teams_transcript_content_retrieval_failed",
+            status: "failed",
+            correlationId: request.correlationId,
+            metadata: { retrievalMode: request.retrievalMode },
+            warningCode: "teams_transcript_content_retrieval_failed"
+          });
+        }
         throw safeError;
       }
     }
@@ -747,6 +815,16 @@ export class TeamsTranscriptRetrievalService {
         retrievalMode: request.retrievalMode,
         meetingId,
         transcriptId
+      });
+    }
+    if (this.options.metrics) incrementTeamsMetric(this.options.metrics, "teams_transcript_retrieval_count", { operation: "content", mode: request.retrievalMode, status: "succeeded", count: evidence.segments.length });
+    if (this.options.auditService) {
+      recordTeamsAudit({
+        auditService: this.options.auditService,
+        action: "teams_transcript_content_retrieval_succeeded",
+        status: "succeeded",
+        correlationId: request.correlationId,
+        metadata: { retrievalMode: request.retrievalMode, segmentCount: evidence.segments.length, attributionFallback }
       });
     }
     return {

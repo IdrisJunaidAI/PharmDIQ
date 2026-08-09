@@ -1,5 +1,15 @@
 import { CheckCircle2, CircleAlert, PlugZap } from "lucide-react";
-import type { IntegrationDescriptor } from "@/lib/types";
+import type { IntegrationCapabilityStatus, IntegrationDescriptor } from "@/lib/types";
+
+const capabilityStatusLabels: Record<IntegrationCapabilityStatus, string> = {
+  implemented: "Implemented",
+  mock_ready: "Mock Ready",
+  scope_required: "Scope Required",
+  tenant_policy_required: "Tenant Policy Required",
+  migration_dependency: "Migration Dependency",
+  provider_unvalidated: "Provider Unvalidated",
+  production_blocked: "Production Blocked"
+};
 
 export function IntegrationCard({ integration }: { integration: IntegrationDescriptor }) {
   const connected = integration.status === "Connected";
@@ -27,6 +37,21 @@ export function IntegrationCard({ integration }: { integration: IntegrationDescr
         <span>{integration.leastPrivilegeScopes.join(", ")}</span>
       </div>
       <div className="next-step">{integration.nextStep}</div>
+      {integration.capabilities?.length ? (
+        <div className="integration-capabilities">
+          <strong>Capabilities</strong>
+          {integration.capabilities.map((capability) => (
+            <div className="integration-capability" key={capability.name}>
+              <span>{capability.name}</span>
+              <span className="badge status-scheduled">{capabilityStatusLabels[capability.status]}</span>
+              <small>{capability.detail}</small>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {integration.permissionNote ? <div className="integration-note"><strong>Permissions</strong><span>{integration.permissionNote}</span></div> : null}
+      {integration.liveValidationNote ? <div className="integration-note"><strong>Live validation</strong><span>{integration.liveValidationNote}</span></div> : null}
+      {integration.writeAccess === false ? <div className="integration-note"><strong>External writes</strong><span>None. This integration is read-only.</span></div> : null}
     </article>
   );
 }

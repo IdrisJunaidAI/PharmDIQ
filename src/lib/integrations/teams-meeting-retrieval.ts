@@ -19,6 +19,9 @@ import {
   type TeamsMeetingContract
 } from "@/lib/integrations/teams-contracts";
 import { teamsMockFixtureSet } from "@/lib/integrations/teams-mock-fixtures";
+import { recordTeamsAudit, incrementTeamsMetric } from "@/lib/integrations/teams-observability";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 import {
   OUTLOOK_CALENDAR_DEFAULT_CALENDAR_ID,
   OUTLOOK_CALENDAR_DEFAULT_LIMIT,
@@ -424,6 +427,8 @@ export class TeamsMeetingRetrievalService {
       graphClient?: TeamsGraphClient;
       mockMeetings?: TeamsMeetingContract[];
       logger?: TeamsMeetingSafeLogger;
+      auditService?: AuditService;
+      metrics?: InMemoryMetricsRecorder;
     } = {}
   ) {}
 
@@ -455,6 +460,18 @@ export class TeamsMeetingRetrievalService {
       status: "started",
       metadata: { retrievalMode: request.retrievalMode, calendarId: validation.calendarId }
     });
+    if (this.options.metrics) {
+      incrementTeamsMetric(this.options.metrics, "teams_meeting_retrieval_count", { mode: request.retrievalMode, status: "started" });
+    }
+    if (this.options.auditService) {
+      recordTeamsAudit({
+        auditService: this.options.auditService,
+        action: "teams_meeting_retrieval_started",
+        status: "started",
+        correlationId: request.correlationId,
+        metadata: { retrievalMode: request.retrievalMode }
+      });
+    }
 
     try {
       const result =
@@ -471,6 +488,22 @@ export class TeamsMeetingRetrievalService {
         status: "succeeded",
         metadata: { retrievalMode: request.retrievalMode, meetingCount: meetings.length }
       });
+      if (this.options.metrics) {
+        incrementTeamsMetric(this.options.metrics, "teams_meeting_retrieval_count", {
+          mode: request.retrievalMode,
+          status: "succeeded",
+          count: meetings.length
+        });
+      }
+      if (this.options.auditService) {
+        recordTeamsAudit({
+          auditService: this.options.auditService,
+          action: "teams_meeting_retrieval_succeeded",
+          status: "succeeded",
+          correlationId: request.correlationId,
+          metadata: { retrievalMode: request.retrievalMode, meetingCount: meetings.length }
+        });
+      }
 
       return {
         source: TEAMS_MEETING_SOURCE_TYPE,
@@ -507,6 +540,22 @@ export class TeamsMeetingRetrievalService {
         metadata: { retrievalMode: request.retrievalMode },
         errors: [safeError]
       });
+      if (this.options.metrics) {
+        incrementTeamsMetric(this.options.metrics, "teams_meeting_retrieval_count", {
+          mode: request.retrievalMode,
+          status: "failed"
+        });
+      }
+      if (this.options.auditService) {
+        recordTeamsAudit({
+          auditService: this.options.auditService,
+          action: "teams_meeting_retrieval_failed",
+          status: "failed",
+          correlationId: request.correlationId,
+          metadata: { retrievalMode: request.retrievalMode },
+          warningCode: "teams_meeting_retrieval_failed"
+        });
+      }
       throw safeError;
     }
   }

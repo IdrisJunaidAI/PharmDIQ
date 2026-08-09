@@ -21,6 +21,40 @@ export interface OperationalMetricDefinition {
   sensitivity: "public" | "internal" | "sensitive";
 }
 
+export type MetricLabelValue = string | number | boolean;
+
+export interface MetricPoint {
+  name: string;
+  value: number;
+  labels: Record<string, MetricLabelValue>;
+}
+
+/** Small in-memory counter used by mock-first workflows; it never stores content or secrets. */
+export class InMemoryMetricsRecorder {
+  private readonly counters = new Map<string, MetricPoint>();
+
+  increment(name: string, labels: Record<string, MetricLabelValue> = {}, value = 1) {
+    const safeLabels = Object.fromEntries(
+      Object.entries(labels).filter(([key]) => !/(token|secret|tenant|user|email|transcript|title|name|payload|prompt|content)/i.test(key))
+    );
+    const key = `${name}|${JSON.stringify(safeLabels, Object.keys(safeLabels).sort())}`;
+    const current = this.counters.get(key);
+    this.counters.set(key, {
+      name,
+      value: (current?.value ?? 0) + value,
+      labels: { ...(current?.labels ?? {}), ...safeLabels }
+    });
+  }
+
+  list() {
+    return [...this.counters.values()].map((point) => ({ ...point, labels: { ...point.labels } }));
+  }
+
+  clear() {
+    this.counters.clear();
+  }
+}
+
 export const operationalMetricsCatalog: OperationalMetricDefinition[] = [
   {
     name: "health_check_status",
@@ -175,6 +209,54 @@ export const operationalMetricsCatalog: OperationalMetricDefinition[] = [
     owner: "Source Records Domain",
     stage: "documented",
     currentStatus: "documented",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "teams_meeting_retrieval_count",
+    description: "Count of bounded Teams meeting retrieval outcomes by safe mode and status.",
+    category: "external_provider_readiness",
+    source: "Teams Meeting Retrieval Service",
+    frequency: "Per retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "teams_transcript_retrieval_count",
+    description: "Count of bounded Teams transcript retrieval and policy outcomes without transcript content.",
+    category: "external_provider_readiness",
+    source: "Teams Transcript Retrieval Service",
+    frequency: "Per retrieval",
+    owner: "Integrations Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "teams_source_record_persistence_count",
+    description: "Count of owner-scoped Teams Source Record persistence outcomes by status.",
+    category: "external_provider_readiness",
+    source: "Teams Source Record Persistence Service",
+    frequency: "Per persistence attempt",
+    owner: "Source Records Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "teams_advisory_extraction_count",
+    description: "Count of in-memory Teams advisory extraction outcomes and candidates without source content.",
+    category: "task_intelligence",
+    source: "Teams Advisory Action Extraction Service",
+    frequency: "Per workflow",
+    owner: "Tasks Domain",
+    stage: "implemented",
+    currentStatus: "available",
     futureBackend: "Future metrics backend",
     sensitivity: "internal"
   }

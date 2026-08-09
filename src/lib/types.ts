@@ -155,4 +155,23 @@ export interface IntegrationDescriptor {
   requiredSecrets: string[];
   leastPrivilegeScopes: string[];
   nextStep: string;
+  capabilities?: IntegrationCapability[];
+  permissionNote?: string;
+  liveValidationNote?: string;
+  writeAccess?: boolean;
+}
+
+export type IntegrationCapabilityStatus =
+  | "implemented"
+  | "mock_ready"
+  | "scope_required"
+  | "tenant_policy_required"
+  | "migration_dependency"
+  | "provider_unvalidated"
+  | "production_blocked";
+
+export interface IntegrationCapability {
+  name: string;
+  status: IntegrationCapabilityStatus;
+  detail: string;
 }

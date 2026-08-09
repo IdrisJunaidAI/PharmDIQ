@@ -716,6 +716,28 @@ dd {
   background: var(--surface-muted);
 }
 
+.integration-capabilities,
+.integration-note {
+  display: grid;
+  gap: 8px;
+}
+
+.integration-capability {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.integration-capability small,
+.integration-note span {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 .approval-item,
 .timeline-item {
   display: grid;

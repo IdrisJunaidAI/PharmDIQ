@@ -1,6 +1,6 @@
 # Phase 3 Teams Scope Lock
 
-Status: Phase 3.5 mock-first Teams advisory action extraction complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
+Status: Phase 3.6 Teams health, audit, observability, and integration UI complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
 
 ## Baseline and authority
 
@@ -21,6 +21,10 @@ Teams meeting and transcript persistence is implemented through the existing own
 ## Phase 3.5 implementation status
 
 Teams advisory action extraction is implemented in `src/domains/tasks/teams-advisory-action-extraction.ts` with the provider-neutral `AIGateway` and bounded Teams prompt builder. It reads only the authenticated user's normalized transcript Source Records, treats transcript evidence as primary, preserves bounded evidence references, requires explicit assignee and due-date evidence, and returns explainable in-memory candidates with owner-scoped deterministic deduplication. The mock provider is used by default; no Task Candidate or Task is persisted or created, no live AI or Graph provider is called, and every outcome remains subject to human review.
+
+## Phase 3.6 implementation status
+
+Teams readiness is integrated into the existing health snapshot, Microsoft integration status route, admin health dashboard, and integrations surface. Health distinguishes mock readiness from required scopes, tenant transcript policy, credential availability, provider validation, migration dependency, and production blocking. Retrieval and Source Record paths can emit safe in-memory audit events and count-only metrics through the existing observability primitives; transcript content, prompts, credentials, tenant identifiers, and raw provider payloads are not emitted. The UI represents mock readiness only, documents future read-only permissions without implying consent, and keeps transcript policy and live validation explicitly unresolved. The migration remains **NOT EXECUTED** and no deployment occurred.
 
 ## 1. Phase 3 MVP definition
 

@@ -17,6 +17,9 @@ import {
   type SourceRecordRepository
 } from "@/lib/source-records/source-record-repository";
 import { SourceRecordPersistenceError, transitionSourceRecordStatus } from "@/lib/source-records/source-record-service";
+import { recordTeamsAudit, incrementTeamsMetric } from "@/lib/integrations/teams-observability";
+import type { AuditService } from "@/domains/audit";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 
 export interface TeamsSourceRecordPersistenceResult {
   status: SourceRecordIngestionStatus;
@@ -175,7 +178,10 @@ function ensureDuplicateOwner(inputUserId: string, record: SourceRecord, correla
 }
 
 export class TeamsSourceRecordPersistenceService {
-  constructor(private readonly repository: SourceRecordRepository = createSourceRecordRepository()) {}
+  constructor(
+    private readonly repository: SourceRecordRepository = createSourceRecordRepository(),
+    private readonly observability: { auditService?: AuditService; metrics?: InMemoryMetricsRecorder } = {}
+  ) {}
 
   async persistMeeting(input: {
     userId: string;
@@ -257,6 +263,7 @@ export class TeamsSourceRecordPersistenceService {
           metadata: duplicateMetadata
         });
         ensureDuplicateOwner(input.userId, updated, input.correlationId);
+        this.recordOutcome(input, "Duplicate");
         return {
           status: "Duplicate",
           duplicateOf: updated,
@@ -264,6 +271,7 @@ export class TeamsSourceRecordPersistenceService {
         };
       }
 
+      this.recordOutcome(input, "Stored");
       return {
         status: "Stored",
         sourceRecord: persistence.sourceRecord,
@@ -277,12 +285,36 @@ export class TeamsSourceRecordPersistenceService {
               code: "teams_source_record_persistence_failed",
               message: "Teams source record persistence failed safely.",
               correlationId: input.correlationId
-            });
+          });
+      this.recordOutcome(input, safeError.status, safeError.code);
       return {
         status: safeError.status,
         error: safeError,
         metadata: this.resultMetadata(input.correlationId, input.sourceType)
       };
+    }
+  }
+
+  private recordOutcome(
+    input: { correlationId: string; sourceType: typeof TEAMS_MEETING_SOURCE_TYPE | typeof TEAMS_TRANSCRIPT_SOURCE_TYPE },
+    status: SourceRecordIngestionStatus,
+    warningCode?: string
+  ) {
+    if (this.observability.metrics) {
+      incrementTeamsMetric(this.observability.metrics, "teams_source_record_persistence_count", {
+        sourceType: input.sourceType,
+        status
+      });
+    }
+    if (this.observability.auditService) {
+      recordTeamsAudit({
+        auditService: this.observability.auditService,
+        action: `teams_source_record_persistence_${status.toLowerCase()}`,
+        status: status === "Error" ? "failed" : status === "Skipped" ? "blocked" : "succeeded",
+        correlationId: input.correlationId,
+        metadata: { sourceType: input.sourceType, persistenceStatus: status },
+        warningCode
+      });
     }
   }
 

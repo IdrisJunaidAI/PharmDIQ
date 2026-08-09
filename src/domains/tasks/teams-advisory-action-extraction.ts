@@ -8,6 +8,8 @@ import {
 } from "@/domains/ai";
 import { createAuditService, type AuditService } from "@/domains/audit/audit-service";
 import { createSafeLogger, type StructuredLogEvent } from "@/domains/observability";
+import { incrementTeamsMetric } from "@/lib/integrations/teams-observability";
+import type { InMemoryMetricsRecorder } from "@/domains/observability";
 import { createTaskDeduplicationEngine } from "@/domains/tasks/task-deduplication-engine";
 import {
   validateTaskCandidate,
@@ -115,6 +117,7 @@ interface TeamsAdvisoryOptions {
   auditService?: AuditService;
   logger?: ReturnType<typeof createSafeLogger>;
   logSink?: (event: StructuredLogEvent) => void;
+  metrics?: InMemoryMetricsRecorder;
   now?: () => Date;
   modelProfile?: string;
 }
@@ -299,6 +302,7 @@ export class TeamsAdvisoryActionExtractionService {
   private readonly logger: ReturnType<typeof createSafeLogger>;
   private readonly now: () => Date;
   private readonly modelProfile: string;
+  private readonly metrics?: InMemoryMetricsRecorder;
 
   constructor(options: TeamsAdvisoryOptions = {}) {
     this.repository = options.repository ?? createSourceRecordRepository();
@@ -306,6 +310,7 @@ export class TeamsAdvisoryActionExtractionService {
     this.promptBuilder = options.promptBuilder ?? createTeamsAdvisoryActionPromptBuilder();
     this.auditService = options.auditService ?? createAuditService();
     this.logger = options.logger ?? createSafeLogger(options.logSink);
+    this.metrics = options.metrics;
     this.now = options.now ?? (() => new Date());
     this.modelProfile = options.modelProfile ?? "mock";
   }
@@ -345,6 +350,7 @@ export class TeamsAdvisoryActionExtractionService {
     correlationId: string;
   }): Promise<TeamsAdvisoryActionExtractionResult> {
     const startedAt = this.now().getTime();
+    if (this.metrics) incrementTeamsMetric(this.metrics, "teams_advisory_extraction_count", { status: "started" });
     for (const record of input.sourceRecords) {
       if (record.userId !== input.userId) {
         audit(this.auditService, {
@@ -587,6 +593,7 @@ export class TeamsAdvisoryActionExtractionService {
       durationMs: Math.max(0, this.now().getTime() - startedAt),
       metadata: { sourceRecordCount: input.sourceRecords.length, transcriptCount: transcriptRecords.length, candidateCount: uniqueCandidates.length }
     });
+    if (this.metrics) incrementTeamsMetric(this.metrics, "teams_advisory_extraction_count", { status: "succeeded", candidateCount: uniqueCandidates.length });
 
     return {
       candidates: uniqueCandidates,

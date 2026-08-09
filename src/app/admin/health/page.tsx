@@ -21,7 +21,15 @@ const statusLabels: Record<ConfigurationStatus, string> = {
   mock: "Mock",
   mocked: "Mocked",
   healthy: "Healthy",
-  unavailable: "Unavailable"
+  unavailable: "Unavailable",
+  mock_ready: "Mock Ready",
+  scope_required: "Scope Required",
+  tenant_policy_required: "Tenant Policy Required",
+  credential_unavailable: "Credential Unavailable",
+  provider_unvalidated: "Provider Unvalidated",
+  migration_dependency: "Migration Dependency",
+  production_blocked: "Production Blocked",
+  ready_for_mock_validation: "Ready for Mock Validation"
 };
 
 const statusClassNames: Record<ConfigurationStatus, string> = {
@@ -31,7 +39,15 @@ const statusClassNames: Record<ConfigurationStatus, string> = {
   mock: "badge status-scheduled",
   mocked: "badge status-scheduled",
   healthy: "badge status-completed",
-  unavailable: "badge status-overdue"
+  unavailable: "badge status-overdue",
+  mock_ready: "badge status-scheduled",
+  scope_required: "badge status-scheduled",
+  tenant_policy_required: "badge status-scheduled",
+  credential_unavailable: "badge status-overdue",
+  provider_unvalidated: "badge status-scheduled",
+  migration_dependency: "badge status-scheduled",
+  production_blocked: "badge status-overdue",
+  ready_for_mock_validation: "badge status-scheduled"
 };
 
 const componentIcons = {
@@ -92,7 +108,22 @@ const componentIcons = {
   operationsRunbooks: ServerCog,
   incidentResponseReadiness: ShieldCheck,
   observabilityReadiness: Activity,
-  scheduler: TimerReset
+  scheduler: TimerReset,
+  teamsIntegration: ShieldCheck,
+  teamsContracts: ServerCog,
+  teamsMeetingDiscovery: Activity,
+  teamsTranscriptRetrieval: Activity,
+  teamsSourceRecordPersistence: Database,
+  teamsAdvisoryExtraction: BrainCircuit,
+  teamsMockValidation: ShieldCheck,
+  teamsCalendarsReadPermission: ShieldCheck,
+  teamsOnlineMeetingsReadPermission: ShieldCheck,
+  teamsTranscriptPermission: ShieldCheck,
+  teamsTranscriptTenantPolicy: ShieldCheck,
+  teamsCredentialReadiness: KeyRound,
+  teamsProviderValidation: ShieldCheck,
+  teamsMigrationDependency: Database,
+  teamsProductionReadiness: ShieldCheck
 };
 
 function HealthCard({
@@ -165,6 +196,21 @@ export default function AdminHealthPage() {
         <HealthCard title="Calendar Read Scope" component={health.calendarReadScope} icon="calendarReadScope" />
         <HealthCard title="Live Calendar Access" component={health.liveCalendarAccess} icon="liveCalendarAccess" />
         <HealthCard title="Calendar Live Validation" component={health.calendarLiveValidation} icon="calendarLiveValidation" />
+        <HealthCard title="Teams Integration" component={health.teamsIntegration} icon="teamsIntegration" />
+        <HealthCard title="Teams Contracts" component={health.teamsContracts} icon="teamsContracts" />
+        <HealthCard title="Teams Meeting Discovery" component={health.teamsMeetingDiscovery} icon="teamsMeetingDiscovery" />
+        <HealthCard title="Teams Transcript Retrieval" component={health.teamsTranscriptRetrieval} icon="teamsTranscriptRetrieval" />
+        <HealthCard title="Teams Source Record Persistence" component={health.teamsSourceRecordPersistence} icon="teamsSourceRecordPersistence" />
+        <HealthCard title="Teams Advisory Extraction" component={health.teamsAdvisoryExtraction} icon="teamsAdvisoryExtraction" />
+        <HealthCard title="Teams Mock Validation" component={health.teamsMockValidation} icon="teamsMockValidation" />
+        <HealthCard title="Teams Calendars.Read" component={health.teamsCalendarsReadPermission} icon="teamsCalendarsReadPermission" />
+        <HealthCard title="Teams OnlineMeetings.Read" component={health.teamsOnlineMeetingsReadPermission} icon="teamsOnlineMeetingsReadPermission" />
+        <HealthCard title="Teams Transcript Permission" component={health.teamsTranscriptPermission} icon="teamsTranscriptPermission" />
+        <HealthCard title="Teams Transcript Tenant Policy" component={health.teamsTranscriptTenantPolicy} icon="teamsTranscriptTenantPolicy" />
+        <HealthCard title="Teams Credential Readiness" component={health.teamsCredentialReadiness} icon="teamsCredentialReadiness" />
+        <HealthCard title="Teams Provider Validation" component={health.teamsProviderValidation} icon="teamsProviderValidation" />
+        <HealthCard title="Teams Migration Dependency" component={health.teamsMigrationDependency} icon="teamsMigrationDependency" />
+        <HealthCard title="Teams Production Readiness" component={health.teamsProductionReadiness} icon="teamsProductionReadiness" />
         <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
         <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
         <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />
