@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.0 SMS/call scope locking is the current planning checkpoint.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 Twilio contracts and synthetic fixtures are the current mock-first checkpoint.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ main
 
 ## Current Phase
 
-Phase 5.0 - SMS and call-log scope lock. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Phase 5.1 is not implemented. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.1 - Twilio contracts and synthetic fixture foundation. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Phase 5.2 is not implemented. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -35,6 +35,16 @@ After every future completed subfeature, update this document before stopping fo
 **Artifact:** `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
 
 **Validation:** Repository evidence, Phase 4 release reconciliation, official Twilio endpoint/authentication/webhook documentation review, and documentation/whitespace validation. No live Twilio or AI call, database mutation, migration execution, deployment, staging, or Phase 5.1 implementation occurred.
+
+### Phase 5.1 Twilio Contracts and Synthetic Fixture Foundation
+
+**Date:** 2026-08-09
+
+**Objective:** Define provider-neutral SMS/call evidence, stable Twilio SID identities, explicit bounds, webhook input states, and synthetic fixtures without live Twilio retrieval, webhook activation, persistence, AI, Tasks, credentials, schema changes, migrations, deployment, or staging.
+
+**Implementation:** Added `src/lib/integrations/twilio-contracts.ts`, `src/lib/integrations/twilio-mock-fixtures.ts`, domain exports, and focused contract/fixture tests. Provider input shapes remain separate from normalized PharmDIQ evidence. Webhook signature authenticity and replay protection are represented as separate future outcomes; neither is implemented in 5.1.
+
+**Validation:** Prisma generation, typecheck, lint, 40 test files with 358 passing tests, production build, whitespace, secret/fixture safety, PII minimization, SID identity, webhook contract, provider-neutral contract, scope consistency, and documentation reviews passed. No live provider, database, migration, AI, Task, outbound, deployment, or staging activity occurred.
 
 ## Completed Subfeatures
 

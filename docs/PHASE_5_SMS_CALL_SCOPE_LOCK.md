@@ -1,6 +1,6 @@
 # Phase 5 SMS and Call Log Scope Lock
 
-Status: Phase 5.0 planning only. Phase 5.1 is not implemented. This document is the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline.
+Status: Phase 5.1 mock-first implementation complete. Phase 5.2 has not started. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline.
 
 ## 1. Authority and verified baseline
 
@@ -8,7 +8,7 @@ Status: Phase 5.0 planning only. Phase 5.1 is not implemented. This document is 
 - `docs/SMS_SETUP.md` is the existing preparatory provider note. It names SMS, missed calls, voicemail/call-transcript references when available, callback requirements, urgent approvals, and signed production webhooks; it is not a complete implementation contract.
 - `src/lib/integrations/twilio.ts` currently contains only a server-side secret-presence check and a deliberately disabled, approval-gated SMS-send placeholder. No Twilio ingestion, webhook route, provider client, or live call exists.
 - `main` is synchronized at release tag `v0.14.0`, commit `417562368b4498439b2ec2c7d709efdb510ffe83`. Phase 4 Zoom is merged and released; its completion report records mock-only validation.
-- The tenant-isolation migration artifact remains **NOT EXECUTED**. No live Twilio, Zoom, Microsoft, or AI provider call, live database validation, deployment, staging work, or Phase 5 implementation has occurred.
+- The tenant-isolation migration artifact remains **NOT EXECUTED**. No live Twilio, Zoom, Microsoft, or AI provider call, live database validation, deployment, staging work, or Phase 5.2+ implementation has occurred.
 - Phase 5 preserves the released domain boundaries, Source Record model, AI Gateway, audit, health, observability, and mock-first testing architecture.
 
 ## 2. Verified objective and MVP definition
@@ -28,6 +28,10 @@ Convert bounded SMS messages and call-log evidence into normalized, immutable, o
 - Immutable owner-scoped `SourceRecord` persistence using the existing repository, with atomic idempotency and explicit duplicate outcomes.
 - Advisory action-item extraction through the existing provider-neutral AI Gateway, Prompt Builder, confidence/explainability, and deduplication boundaries.
 - Health, audit, structured logging, redaction, count-only metrics, integration UI status, and mock end-to-end evidence.
+
+### Phase 5.1 implementation status
+
+Phase 5.1 adds provider-neutral SMS and call evidence contracts, Twilio-shaped SID identity builders, explicit retrieval/content/webhook bounds, separate webhook authenticity/replay input states, provider-input normalization boundaries, and deterministic synthetic fixtures. It does not verify signatures, implement replay protection, activate a webhook route, retrieve from Twilio, persist Source Records, invoke AI, create Tasks, add credentials, change schema, execute migrations, or mutate external systems. Phase 5.2 is not started.
 
 ## 3. Out of scope
 
@@ -193,7 +197,7 @@ Record only safe request/correlation/workflow IDs, provider-neutral source type,
 - The Product Requirements and roadmap identify Twilio, while `SMS_SETUP.md` says the boundary can support another provider. Twilio is the Phase 5 MVP provider; provider substitution would require a new scope decision.
 - Twilio's current production guidance favors API Key/API Secret, while the repository scaffold lists Account SID/Auth Token. This is a credential-boundary decision, not an implicit implementation detail.
 - Twilio signature authenticity and PharmDIQ replay protection are separate controls; neither a valid signature nor an in-memory duplicate check alone is a complete production webhook design.
-- The repository does not define a Twilio retrieval window, page/item ceiling, webhook replay store, retention period, or phone-number minimization policy. 5.1 must lock these as bounded contracts; it must not inherit provider defaults blindly.
+- The repository did not previously define a Twilio retrieval window, page/item ceiling, webhook replay store, retention period, or phone-number minimization policy. Phase 5.1 locks application bounds and marks replay timing as proposed; retrieval and retention behavior must not inherit provider defaults blindly.
 - Existing Phase 4/quality/deployment documents contained report-time “pending PR/merge” wording after the `v0.14.0` release. Those release-state references must be reconciled before Phase 5.1; historical report wording should be retained only when explicitly labeled historical.
 - Durable webhook receipts, transcript/media retention, tenant-key changes, live credentials, and live ingress are all separate deep-review boundaries.
 

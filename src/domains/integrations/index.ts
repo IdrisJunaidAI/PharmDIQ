@@ -16,6 +16,8 @@ export * from "@/lib/integrations/zoom-meeting-retrieval";
 export * from "@/lib/integrations/zoom-mock-fixtures";
 export * from "@/lib/integrations/zoom-recording-transcript-retrieval";
 export * from "@/lib/integrations/twilio";
+export * from "@/lib/integrations/twilio-contracts";
+export * from "@/lib/integrations/twilio-mock-fixtures";
 export * from "@/lib/integrations/zoom";
 export * from "@/lib/integrations/zoom-health";
 export * from "@/lib/integrations/zoom-observability";
