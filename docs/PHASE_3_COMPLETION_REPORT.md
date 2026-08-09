@@ -2,6 +2,8 @@
 
 Status: Phase 3 mock-first implementation complete. This report records local mock validation only; it is not live-provider, staging, deployment, or production approval.
 
+Release reconciliation: Phase 3 was merged to `main` and released as `v0.13.0` at `bef6542ed00294e02cca52d10a103b74ed0497e4`. Earlier references in this report to pending PR CI or merge review describe the state at report creation; they do not represent the current release state.
+
 ## Objective and completed subfeatures
 
 Phase 3 establishes a delegated, read-only Microsoft Teams intelligence foundation that converts bounded meeting and transcript evidence into owner-scoped, explainable advisory action-item candidates without creating Tasks or mutating Microsoft 365.

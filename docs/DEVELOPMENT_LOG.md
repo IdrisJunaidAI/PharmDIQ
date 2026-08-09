@@ -6,15 +6,15 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.12.0`. Application manifest version: `0.1.0`. Phase 3 Teams is mock-first and pending PR CI and merge review.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 Zoom scope lock is the current planning checkpoint; Phase 4.1 has not started.
 
 ## Current Branch
 
-feature/phase-3-microsoft-teams
+feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 3 - Microsoft Teams mock-first implementation. Phase 2 is released as `v0.12.0`; Phase 3 is complete through 3.7 pending PR CI and merge review. Live provider access, migration execution, deployment, staging, and the next product phase remain separately gated.
+Phase 4.0 - Zoom scope lock and architecture foundation. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.1 has not started. Live provider access, migration execution, deployment, staging, and Phase 4 implementation remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,18 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Phase 4.0 Zoom Scope Lock and Architecture Foundation
+
+**Date:** 2026-08-09
+
+**Objective:** Establish the repository-authoritative Zoom meeting/transcript MVP architecture without implementing Phase 4.1, adding OAuth permissions, changing schema, calling providers, or executing release infrastructure work.
+
+**Decision:** The canonical Product Requirements define Phase 4 as Zoom meeting and transcript ingestion. The approved MVP is mock-first, read-only, bounded meeting/recording/transcript evidence normalized into immutable owner-scoped Source Records and advisory candidates. Raw transcript retention, media, participant reports, Zoom writes, live consent, staging, deployment, and migration execution remain out of scope.
+
+**Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Future Phase 4.3 work must validate scheme, approved Zoom host family, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits. No downloader exists in Phase 4.0.
+
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.1 has not started. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

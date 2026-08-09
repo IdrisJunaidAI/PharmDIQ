@@ -1,10 +1,10 @@
 # Phase 3 Teams Scope Lock
 
-Status: Phase 3.7 mock-first Teams end-to-end verification and completion evidence complete. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
+Status: Phase 3.7 mock-first Teams end-to-end verification and completion evidence complete and released as `v0.13.0`. No live Teams retrieval, database persistence validation, schema change, migration, deployment, staging activity, or live AI-provider call has occurred.
 
 ## Baseline and authority
 
-The immutable baseline is `main` at `v0.12.0` (`70875a87bafbef6cb1bcf83c4960f3794a862c06`). Product phase numbering follows `docs/PRODUCT_REQUIREMENTS.md`; architecture and security follow `docs/TECHNICAL_ARCHITECTURE.md`, `docs/SECURITY_MODEL.md`, and ADRs 0001-0008. Phase 2 remains mock validated, with live-provider validation, staging, migration execution, and production deployment separately gated.
+The immutable Phase 3 baseline is `main` at `v0.12.0` (`70875a87bafbef6cb1bcf83c4960f3794a862c06`); the released Phase 3 merge is `v0.13.0` at `bef6542ed00294e02cca52d10a103b74ed0497e4`. Product phase numbering follows `docs/PRODUCT_REQUIREMENTS.md`; architecture and security follow `docs/TECHNICAL_ARCHITECTURE.md`, `docs/SECURITY_MODEL.md`, and ADRs 0001-0008. Live-provider validation, staging, migration execution, and production deployment remain separately gated.
 
 ## Phase 3.1 implementation status
 

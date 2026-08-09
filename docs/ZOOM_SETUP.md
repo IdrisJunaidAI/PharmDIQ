@@ -21,4 +21,4 @@ Avoid write scopes until approval workflows are live.
 
 ## Transcript Handling
 
-Meeting transcripts may include sensitive business or healthcare information. Store raw transcript payloads separately from normalized task records and preserve audit logs for extraction and updates.
+Meeting transcripts may include sensitive business or healthcare information. The approved Phase 4 MVP normalizes and bounds transcript content before immutable Source Record persistence. The earlier raw-payload-retention proposal is preserved as historical context only and is not approved; any future raw transcript retention requires a separate privacy, retention, database, and migration decision.

@@ -5,16 +5,16 @@
 | Field | Current Value |
 | --- | --- |
 | Project name | PharmDIQ |
-| Current branch | `feature/phase-3-microsoft-teams` |
-| Current phase | Phase 3 - Microsoft Teams mock-first implementation |
-| Latest completed subfeature | 3.7 Mock End to End Verification and Phase 3 Completion Evidence |
-| Current milestone | Phase 3 PR CI and merge review |
-| Current release status | Phase 2 `v0.12.0` released; Phase 3 pending PR CI and merge review |
+| Current branch | `feature/phase-4-zoom` |
+| Current phase | Phase 4.0 - Zoom scope lock and architecture foundation |
+| Latest completed subfeature | Phase 4.0 scope lock; Phase 4.1 not started |
+| Current milestone | Phase 4.0 scope-lock approval |
+| Current release status | Phase 2 `v0.12.0` and Phase 3 `v0.13.0` released; Phase 4.0 pending approval |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Complete PR CI and merge review; keep live consent, migration execution, deployment, and staging separately blocked |
+| Recommended next action | Approve and begin Phase 4.1 mock-first Zoom contracts; keep live consent, migration execution, deployment, and staging separately blocked |
 
-This dashboard is the operational quality snapshot for the Phase 3 mock-first completion gate. It does not approve merge, live provider access, staging, or production deployment.
+This dashboard is the operational quality snapshot for the Phase 4.0 planning gate. It does not approve implementation, live provider access, staging, or production deployment.
 
 ## Quality Scorecard
 
@@ -25,7 +25,7 @@ This dashboard is the operational quality snapshot for the Phase 3 mock-first co
 | Unit tests | Healthy | `pnpm test` passed | Existing unit-oriented tests remain part of the full Vitest suite. |
 | Integration tests | Complete | `src/domains/tests/integration/` contains 7 integration test files | Mock-first integration tests cover Phase 2 domain boundaries, including calendar ingestion. |
 | End to End Workflow Testing | Complete | `src/domains/tests/e2e/` contains workflow fixtures, harness, assertions, and e2e tests | Mock-first e2e tests cover the full advisory executive intelligence pipeline. |
-| CI/CD Pipeline | Complete | `.github/workflows/ci.yml` | GitHub Actions validates pull requests and pushes to `main` and `feature/phase-2-microsoft-graph`; deployment is not configured. |
+| CI/CD Pipeline | Complete | `.github/workflows/ci.yml` | GitHub Actions validates pull requests and pushes to `main`; Phase 4 validation runs through pull requests and deployment is not configured. |
 | GitHub Actions | Configured | `.github/workflows/ci.yml` | CI uses Node.js `24`, pnpm `11.7.0`, pnpm cache, concurrency cancellation, and no required secrets. |
 | Automated validation gates | Complete | Workflow steps | Prisma generate, TypeScript, ESLint, tests, build, and `git diff --check` are automated. |
 | Remaining manual gates | Required | SDLC governance | Code review, security review, UAT readiness, branch protection configuration, deployment readiness review, and deployment approval remain manual. |
