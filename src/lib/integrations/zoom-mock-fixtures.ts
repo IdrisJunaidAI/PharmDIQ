@@ -5,6 +5,8 @@ import {
   normalizeZoomTranscriptMetadata,
   type ZoomMeetingContract,
   type ZoomProviderMeetingInput,
+  type ZoomProviderRecordingInput,
+  type ZoomProviderTranscriptInput,
   type ZoomRecordingMetadataContract,
   type ZoomTranscriptEvidenceContract,
   type ZoomTranscriptMetadataContract
@@ -106,7 +108,7 @@ export const zoomRecordingWithTranscript: ZoomRecordingMetadataContract = normal
   fileExtension: "VTT",
   fileSize: 4_096,
   status: "completed",
-  downloadUrl: "https://zoom.example.test/recordings/synthetic-transcript-001",
+  downloadUrl: "https://zoom.example.test/rec/synthetic-transcript-001",
   transcriptAvailable: true
 });
 
@@ -149,7 +151,7 @@ export const zoomTranscriptWithSpeakerAttribution: ZoomTranscriptMetadataContrac
   transcriptCreatedTime: "2026-08-10T15:05:00Z",
   autoDeleteDate: "2026-10-10T15:05:00Z",
   canDownload: true,
-  downloadUrl: "https://zoom.example.test/transcripts/synthetic-attributed-001",
+  downloadUrl: "https://zoom.example.test/rec/synthetic-attributed-001",
   contentFormat: "text/vtt",
   speakerAttribution: true
 });
@@ -174,8 +176,8 @@ export const zoomTranscriptWithoutRecording: ZoomTranscriptMetadataContract = no
 });
 
 export const zoomExpiredTranscript: ZoomTranscriptMetadataContract = normalizeZoomTranscriptMetadata({
-  meetingId: zoomMeetingWithTranscript.meetingId,
-  meetingUuid: zoomMeetingWithTranscript.meetingUuid,
+  meetingId: "synthetic-zoom-meeting-expired-001",
+  meetingUuid: "synthetic-zoom-uuid-expired-001",
   transcriptId: "synthetic-zoom-transcript-expired-001",
   transcriptCreatedTime: "2026-07-01T15:05:00Z",
   autoDeleteDate: "2026-08-01T15:05:00Z",
@@ -294,6 +296,55 @@ export const zoomMockMeetingInputs: readonly ZoomProviderMeetingInput[] = [
     transcriptAvailable: true
   }
 ] as const;
+
+/** Synthetic provider-shaped recording inputs for the Phase 4.3 mock transport. */
+export const zoomMockRecordingInputs: readonly ZoomProviderRecordingInput[] = zoomRecordingFiles.map((recording) => ({
+  meetingId: recording.meetingId,
+  meetingUuid: recording.meetingUuid,
+  id: recording.recordingId,
+  recordingType: recording.recordingType === "transcript" ? "audio_transcript" : recording.recordingType,
+  recordingStart: recording.start?.dateTime,
+  recordingEnd: recording.end?.dateTime,
+  fileType: recording.fileType,
+  fileExtension: recording.fileExtension,
+  fileSize: recording.fileSizeBytes,
+  status: recording.availability === "available" ? "completed" : recording.availability,
+  downloadUrl: recording.downloadReference?.url,
+  transcriptAvailable: recording.transcriptRelationship === "available"
+}));
+
+/** Synthetic provider-shaped transcript metadata inputs covering ready, restricted, and expired states. */
+export const zoomMockTranscriptInputs: readonly ZoomProviderTranscriptInput[] = [
+  {
+    meetingId: zoomTranscriptWithSpeakerAttribution.meetingId,
+    meetingUuid: zoomTranscriptWithSpeakerAttribution.meetingUuid,
+    transcriptId: zoomTranscriptWithSpeakerAttribution.transcriptId,
+    recordingId: zoomTranscriptWithSpeakerAttribution.recordingId,
+    transcriptCreatedTime: zoomTranscriptWithSpeakerAttribution.createdAt,
+    autoDeleteDate: zoomTranscriptWithSpeakerAttribution.expiresAt,
+    canDownload: true,
+    downloadUrl: zoomTranscriptWithSpeakerAttribution.downloadReference?.url,
+    contentFormat: zoomTranscriptWithSpeakerAttribution.contentFormat,
+    speakerAttribution: true
+  },
+  {
+    meetingId: zoomTranscriptWithoutRecording.meetingId,
+    transcriptId: zoomTranscriptWithoutRecording.transcriptId,
+    canDownload: false,
+    downloadRestrictionReason: zoomTranscriptWithoutRecording.downloadRestrictionReason,
+    contentFormat: "unknown"
+  },
+  {
+    meetingId: zoomExpiredTranscript.meetingId,
+    meetingUuid: zoomExpiredTranscript.meetingUuid,
+    transcriptId: zoomExpiredTranscript.transcriptId,
+    transcriptCreatedTime: zoomExpiredTranscript.createdAt,
+    autoDeleteDate: zoomExpiredTranscript.expiresAt,
+    canDownload: false,
+    downloadRestrictionReason: "DELETED_OR_TRASHED",
+    contentFormat: "text/plain"
+  }
+];
 
 /** Complete deterministic fixture set for Phase 4.1 contract and boundary tests. */
 export const zoomMockFixtureSet = {

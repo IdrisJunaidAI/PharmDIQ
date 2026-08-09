@@ -1,12 +1,12 @@
 # Phase 4 Zoom Scope Lock
 
-Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures and Phase 4.2 bounded meeting discovery. No live Zoom API call, OAuth consent, database change, migration execution, deployment, or staging activity has occurred; Phase 4.3 remains unstarted.
+Status: Phase 4.0 scope lock plus Phase 4.1 contracts/fixtures, Phase 4.2 bounded meeting discovery, and Phase 4.3 safe recording/transcript retrieval. No live Zoom API call, OAuth consent, database change, migration execution, deployment, or staging activity has occurred; Phase 4.4 remains unstarted.
 
 ## 1. Authority and verified repository facts
 
 - `docs/PRODUCT_REQUIREMENTS.md` is the canonical roadmap and explicitly defines **Phase 4: Zoom meeting and transcript ingestion**.
 - `docs/ZOOM_SETUP.md` is a preparatory note that mentions meeting metadata, attendee context, recordings, transcripts, and action-item extraction. It is not an implementation contract.
-- `src/lib/integrations/zoom.ts` retains only Zoom OAuth URL construction and environment-secret presence checks. Phase 4.2 adds a mock-first, GET-only meeting transport/retrieval boundary with no live provider invocation, callback route, scope consent, Source Record adapter, or live provider test.
+- `src/lib/integrations/zoom.ts` retains only Zoom OAuth URL construction and environment-secret presence checks. Phase 4.2 adds a mock-first, GET-only meeting transport/retrieval boundary, and Phase 4.3 adds mock-only recording/transcript metadata and bounded content normalization; neither enables live provider invocation, callback route, scope consent, Source Record adapter, or live provider test.
 - Phase 3 (`v0.13.0`) establishes the reusable mock-first Teams workflow, immutable owner-scoped Source Records, advisory AI Gateway boundary, audit, health, observability, and end-to-end testing patterns.
 - `main` is released at `v0.13.0` (`bef6542ed00294e02cca52d10a103b74ed0497e4`). The Phase 2 tenant-isolation migration artifact remains **NOT EXECUTED**.
 - The existing `.env.example` contains only placeholder `ZOOM_CLIENT_ID` and `ZOOM_CLIENT_SECRET` values; those placeholders do not mean Zoom consent or credentials are configured.
@@ -92,7 +92,7 @@ Authoritative references: [Zoom Meetings APIs](https://developers.zoom.us/docs/a
 
 ### Provider-supplied download URL invariant
 
-Zoom recording and transcript responses may contain provider-supplied download URLs whose protected content requires bearer authorization. PharmDIQ must never forward an OAuth access token to an arbitrary provider-supplied URL. Before any future downloader is enabled, Phase 4.3 must validate the URL scheme, approved Zoom host or host family, destination classification, redirect behavior, final destination after redirects, authorization-header forwarding, bounded response size, content type, timeout, and download limits. A redirect must never cause Zoom credentials to reach an unapproved host. This is an SSRF and credential-exfiltration boundary; no downloader is implemented in Phase 4.2.
+Zoom recording and transcript responses may contain provider-supplied download URLs whose protected content requires bearer authorization. PharmDIQ must never forward an OAuth access token to an arbitrary provider-supplied URL. Phase 4.3 implements only a mock transport plus a conservative validator for URL scheme, approved Zoom host, destination classification, redirect behavior, authorization forwarding, bounded response size, content type, timeout, and download limits. A redirect must never cause Zoom credentials to reach an unapproved host. This remains an SSRF and credential-exfiltration boundary; no live downloader is enabled.
 
 ## 8. Authentication, RBAC, tenant, and Track A dependencies
 
@@ -129,11 +129,15 @@ The legacy `docs/ZOOM_SETUP.md` suggestion to store raw transcript payloads sepa
 
 ## Phase 4.1 implementation status
 
-Phase 4.1 contracts, deterministic synthetic fixtures, provider-input boundaries, Zoom-specific meeting/UUID identity decisions, bounded constants, and the untrusted download-reference security representation are implemented without retrieval, persistence, OAuth changes, AI, Tasks, or external calls. Meeting identity preserves the distinction between a stable Zoom meeting ID and an occurrence-specific meeting UUID; transcript identity uses a provider transcript/recording identifier or creation timestamp and never a download URL. Phase 4.2 remains the next unstarted subfeature.
+Phase 4.1 contracts, deterministic synthetic fixtures, provider-input boundaries, Zoom-specific meeting/UUID identity decisions, bounded constants, and the untrusted download-reference security representation are implemented without retrieval, persistence, OAuth changes, AI, Tasks, or external calls. Meeting identity preserves the distinction between a stable Zoom meeting ID and an occurrence-specific meeting UUID; transcript identity uses a provider transcript/recording identifier or creation timestamp and never a download URL.
 
 ## Phase 4.2 implementation status
 
-Phase 4.2 bounded mock-first meeting discovery and metadata normalization are implemented with the verified user-level `GET /users/me/meetings` and detail `GET /meetings/{meetingId}` boundaries, safe path construction, bounded pagination, owner-scoped credential lookup for the future live adapter, sanitized bounded retry handling, and explicit provider limitations. No recording or transcript retrieval, download URL access, persistence, OAuth consent, AI, Tasks, or external mutation is enabled. Phase 4.3 remains the next unstarted subfeature.
+Phase 4.2 bounded mock-first meeting discovery and metadata normalization are implemented with the verified user-level `GET /users/me/meetings` and detail `GET /meetings/{meetingId}` boundaries, safe path construction, bounded pagination, owner-scoped credential lookup for the future live adapter, sanitized bounded retry handling, and explicit provider limitations. No recording or transcript retrieval, download URL access, persistence, OAuth consent, AI, Tasks, or external mutation is enabled in that subfeature.
+
+## Phase 4.3 implementation status
+
+Phase 4.3 safe mock-first recording and transcript retrieval is implemented. The boundary verifies the official read-only recording-files and meeting-transcript endpoints, filters recording metadata to transcript artifacts, represents available/restricted/not-ready/expired states, validates untrusted download URLs and every redirect, blocks cross-host authorization forwarding, enforces timeout/byte/content-type/segment/preview bounds, redacts normalized evidence, maps provider failures safely, and retries only bounded retryable errors. The transport is deterministic and mock-only; it performs no network request, persistence, AI invocation, Task creation, OAuth expansion, or external mutation. Phase 4.4 is the next subfeature.
 
 ### 4.1 Zoom contracts, scope lock, and mock fixture foundation
 
@@ -213,4 +217,4 @@ Live OAuth, Zoom account-policy validation, arbitrary-download URL approval, mig
 
 ## Validation and release boundary
 
-This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds only mock-first meeting discovery and metadata normalization. Neither phase adds live consent, recording/transcript/download retrieval, Prisma changes, migrations, AI, external mutation, deployment, or staging.
+This scope lock was derived from repository inspection and current official Zoom documentation. Phase 4.1 adds provider-neutral contracts, deterministic synthetic fixtures, identity builders, and bounded validation; Phase 4.2 adds mock-first meeting discovery and metadata normalization; Phase 4.3 adds only mock recording/transcript retrieval and bounded normalization. No phase adds live consent, live provider calls, Prisma changes, migrations, AI, external mutation, deployment, or staging.

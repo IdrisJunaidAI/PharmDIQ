@@ -49,6 +49,7 @@ export type ZoomTranscriptAvailability = ZoomRecordingAvailability;
 export type ZoomTranscriptEligibility = "eligible" | "ineligible" | "unknown";
 export type ZoomSpeakerAttribution = "available" | "unavailable" | "unknown";
 export type ZoomTranscriptContentFormat = "text/vtt" | "text/plain" | "application/json" | "unknown";
+export type ZoomTranscriptRestrictionReason = "DELETED_OR_TRASHED" | "UNSUPPORTED" | "NO_TRANSCRIPT_DATA" | "NOT_READY" | "unknown";
 export type ZoomRecordingType = "audio" | "video" | "shared_screen" | "transcript" | "unknown";
 export type ZoomTranscriptContentStatus = "available" | "empty" | "unavailable";
 
@@ -112,6 +113,7 @@ export interface ZoomTranscriptMetadataContract {
   recordingId?: string;
   createdAt?: string;
   expiresAt?: string;
+  downloadRestrictionReason?: ZoomTranscriptRestrictionReason;
   contentFormat: ZoomTranscriptContentFormat;
   availability: ZoomTranscriptAvailability;
   eligibility: ZoomTranscriptEligibility;
@@ -183,7 +185,7 @@ export interface ZoomProviderTranscriptInput {
   transcriptCreatedTime?: string | null;
   autoDeleteDate?: string | null;
   canDownload?: boolean | null;
-  downloadRestrictionReason?: string | null;
+  downloadRestrictionReason?: ZoomTranscriptRestrictionReason | string | null;
   downloadUrl?: string | null;
   contentFormat?: string | null;
   speakerAttribution?: boolean | null;
@@ -260,6 +262,7 @@ export const zoomTranscriptMetadataSchema = z
     recordingId: identifierSchema.optional(),
     createdAt: isoTimestampSchema.optional(),
     expiresAt: isoTimestampSchema.optional(),
+    downloadRestrictionReason: z.enum(["DELETED_OR_TRASHED", "UNSUPPORTED", "NO_TRANSCRIPT_DATA", "NOT_READY", "unknown"]).optional(),
     contentFormat: z.enum(["text/vtt", "text/plain", "application/json", "unknown"]),
     availability: z.enum(["available", "unavailable", "not_ready", "expired", "restricted", "unknown"]),
     eligibility: z.enum(["eligible", "ineligible", "unknown"]),
@@ -363,6 +366,12 @@ function normalizeDownloadReference(url: string | null | undefined): ZoomUntrust
   return normalized
     ? { url: parseContract(downloadUrlSchema, normalized, "Zoom download reference"), trust: "untrusted_provider_reference", requiresAuthorization: true }
     : undefined;
+}
+
+function normalizeTranscriptRestrictionReason(value: string | null | undefined): ZoomTranscriptRestrictionReason | undefined {
+  const normalized = value?.trim().toUpperCase();
+  if (normalized === "DELETED_OR_TRASHED" || normalized === "UNSUPPORTED" || normalized === "NO_TRANSCRIPT_DATA" || normalized === "NOT_READY") return normalized;
+  return value ? "unknown" : undefined;
 }
 
 function encodeIdentityPart(value: string) {
@@ -490,7 +499,14 @@ export function normalizeZoomTranscriptMetadata(input: ZoomProviderTranscriptInp
   const meetingId = safeIdentifier(input.meetingId, "Zoom transcript meeting identifier");
   const createdAt = input.transcriptCreatedTime ? toIsoTimestamp(input.transcriptCreatedTime, "Zoom transcript creation") : undefined;
   const expiresAt = input.autoDeleteDate ? toIsoTimestamp(input.autoDeleteDate, "Zoom transcript expiration") : undefined;
-  const availability: ZoomTranscriptAvailability = input.canDownload === true ? "available" : input.canDownload === false ? "restricted" : "unknown";
+  const downloadRestrictionReason = normalizeTranscriptRestrictionReason(input.downloadRestrictionReason);
+  const availability: ZoomTranscriptAvailability = input.canDownload === true
+    ? "available"
+    : downloadRestrictionReason === "DELETED_OR_TRASHED"
+      ? "expired"
+      : input.canDownload === false
+        ? "restricted"
+        : "unknown";
   return parseZoomTranscriptMetadata({
     meetingId,
     meetingUuid: safeOptionalString(input.meetingUuid),
@@ -498,6 +514,7 @@ export function normalizeZoomTranscriptMetadata(input: ZoomProviderTranscriptInp
     recordingId: safeOptionalString(input.recordingId),
     createdAt,
     expiresAt,
+    downloadRestrictionReason,
     contentFormat: input.contentFormat?.trim().toLowerCase() === "text/vtt" ? "text/vtt" : input.contentFormat?.trim().toLowerCase() === "text/plain" ? "text/plain" : "unknown",
     availability,
     eligibility: input.canDownload === false ? "ineligible" : "unknown",

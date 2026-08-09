@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.2 Zoom foundations are complete; Phase 4.3 remains unstarted.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.3 Zoom foundations are complete; Phase 4.4 remains unstarted.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 4.2 - Bounded Zoom meeting discovery and metadata normalization. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.3 remains unstarted. Live provider access, migration execution, deployment, and staging remain separately gated.
+Phase 4.3 - Zoom recording and transcript retrieval/normalization. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. Phase 4.4 is next. Live provider access, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -34,6 +34,16 @@ After every future completed subfeature, update this document before stopping fo
 
 **Validation:** 34 test files and 272 tests passed; typecheck, lint, build, Prisma generation, whitespace, endpoint, permission, secret, retry, and security-boundary checks passed. No live provider, database, migration, deployment, or staging activity occurred.
 
+### Phase 4.3 Zoom Recording and Transcript Retrieval/Normalization
+
+**Date:** 2026-08-09
+
+**Objective:** Add a mock-only, read-only boundary for bounded Zoom recording metadata and transcript retrieval without persistence, AI, Task creation, or external mutation.
+
+**Coverage:** Official recording-files and meeting-transcript endpoint contracts; transcript-artifact filtering; available, restricted, not-ready, expired, malformed, oversized, unsupported-content, redirect, timeout, throttling, provider-error, and retry-exhaustion states; conservative HTTPS/host/path/query validation; cross-host authorization blocking; VTT/plain normalization, speaker attribution, redaction, and bounded evidence.
+
+**Validation:** 35 test files and 293 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, SSRF, credential-forwarding, and mock no-network reviews passed. No live Zoom or AI provider call, OAuth expansion, schema change, migration execution, deployment, or staging activity occurred.
+
 ### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
 
 **Date:** 2026-08-09
@@ -50,9 +60,9 @@ After every future completed subfeature, update this document before stopping fo
 
 **Decision:** The canonical Product Requirements define Phase 4 as Zoom meeting and transcript ingestion. The approved MVP is mock-first, read-only, bounded meeting/recording/transcript evidence normalized into immutable owner-scoped Source Records and advisory candidates. Raw transcript retention, media, participant reports, Zoom writes, live consent, staging, deployment, and migration execution remain out of scope.
 
-**Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Future Phase 4.3 work must validate scheme, approved Zoom host family, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits. No downloader exists in Phase 4.0.
+**Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Phase 4.3 validates scheme, approved Zoom host, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits in mock mode only. No live downloader exists.
 
-**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.2 is complete and Phase 4.3 remains unstarted. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.3 is complete and Phase 4.4 is next. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, deployment, or staging activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

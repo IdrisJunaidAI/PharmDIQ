@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0, 4.1, and 4.2 bounded Zoom meeting discovery foundations are complete on `feature/phase-4-zoom`; Phase 4.3 has not started. No live Zoom or AI provider call, migration execution, deployment, or staging validation has occurred:
+Phase 1, the Phase 2 Microsoft Graph Outlook foundation, and the Phase 3 Teams mock-first foundation are released in `v0.12.0` and `v0.13.0`, respectively. Phase 4.0 through 4.3 Zoom foundations are complete on `feature/phase-4-zoom`; Phase 4.4 has not started. Phase 4.3 remains mock-first: no live Zoom or AI provider call, migration execution, deployment, or staging validation has occurred:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
