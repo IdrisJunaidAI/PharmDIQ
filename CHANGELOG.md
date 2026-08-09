@@ -10,7 +10,13 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 - Completed the approved Teams scope from 3.0 through 3.7: bounded meeting discovery, transcript metadata/content normalization, immutable owner-scoped Source Records, advisory action-item extraction, health/audit/observability/UI status, and end-to-end negative-path verification.
 - Reused the provider-neutral Microsoft Graph, Source Record, AI Gateway, audit, redaction, metrics, and health boundaries; no Teams write permission, live provider call, automatic Task creation, migration execution, deployment, or staging validation was added.
-- Completion evidence is recorded in `docs/PHASE_3_COMPLETION_REPORT.md`; PR CI and merge review remain the next gate.
+- Completion evidence is recorded in `docs/PHASE_3_COMPLETION_REPORT.md`; Phase 3 was merged and released as `v0.13.0`.
+
+### Phase 4 Zoom (scope lock)
+
+- Established the repository-authoritative Phase 4 Zoom meeting/transcript MVP scope and subfeature sequence in `docs/PHASE_4_ZOOM_SCOPE_LOCK.md`.
+- Preserved mock-first, read-only, owner-scoped Source Records and advisory AI boundaries; raw transcript retention, media, Zoom writes, live consent, staging, deployment, and migration execution remain blocked.
+- Documented the provider-supplied download URL SSRF/credential-exfiltration invariant for future Phase 4.3 work; no downloader or provider permission was added.
 
 ### Independent Review Remediation
 

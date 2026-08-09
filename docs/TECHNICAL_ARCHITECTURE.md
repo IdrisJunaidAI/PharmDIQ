@@ -9,7 +9,7 @@ PharmDIQ uses a modular Next.js architecture:
 - Domain layer: Lightweight `src/domains/` boundaries for AI, credentials, integrations, source records, tasks, reports, approvals, audit, and health.
 - Data layer: Prisma ORM with PostgreSQL.
 - AI layer: Provider-agnostic AI Gateway and Prompt Builder Framework with deterministic mock provider, live-provider placeholders, safe typed errors, prompt sanitization, prompt versioning, and structured output validation.
-- Integration layer: Microsoft Graph Client SDK, Outlook email retrieval, bounded Outlook calendar retrieval, plus Zoom and Twilio scaffolds.
+- Integration layer: Microsoft Graph Client SDK, Outlook email retrieval, bounded Outlook calendar retrieval, bounded Zoom meeting/recording/transcript retrieval, Zoom readiness/observability integration, plus Twilio scaffolding.
 
 ## Architecture Governance
 
@@ -53,6 +53,7 @@ The [Quality Dashboard](QUALITY_DASHBOARD.md) is the operational snapshot for re
 - GitHub Actions CI pipeline for repository validation gates without deployment.
 - Deployment Readiness Review documentation package for readiness decisions, risk tracking, environment inventory, rollback planning, and staging readiness.
 - Observability domain for structured logging, redaction, metrics catalog, trace context, and safe operational readiness.
+- Zoom health, audit, and metrics reuse the existing health, Audit Service, structured logger/redaction, and in-memory metrics contracts; no separate Zoom observability subsystem exists.
 - AI provider registry with functional deterministic mock provider and unavailable live-provider placeholders.
 - Task ingestion service.
 - Task extraction engine placeholder for later approved subfeatures.

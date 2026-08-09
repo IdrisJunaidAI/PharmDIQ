@@ -6,15 +6,15 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.12.0`. Application manifest version: `0.1.0`. Phase 3 Teams is mock-first and pending PR CI and merge review.
+Latest released Git tag: `v0.13.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete; Phase 4 is pending PR CI and merge review.
 
 ## Current Branch
 
-feature/phase-3-microsoft-teams
+feature/phase-4-zoom
 
 ## Current Phase
 
-Phase 3 - Microsoft Teams mock-first implementation. Phase 2 is released as `v0.12.0`; Phase 3 is complete through 3.7 pending PR CI and merge review. Live provider access, migration execution, deployment, staging, and the next product phase remain separately gated.
+Phase 4.7 - Mock end-to-end verification and Phase 4 completion evidence. Phase 2 is released as `v0.12.0`; Phase 3 is released as `v0.13.0`. PR CI and Phase 4 merge review are next. Live provider access, live AI, live database validation, migration execution, deployment, staging, and Phase 5 remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -25,6 +25,84 @@ After every future completed subfeature, update this document before stopping fo
 `docs/PROJECT_CONSTITUTION.md` is the authoritative engineering governance baseline for architecture principles, documentation requirements, security expectations, AI principles, and Definition of Done.
 
 ## Completed Subfeatures
+
+### Phase 4.2 Bounded Zoom Meeting Discovery and Metadata Normalization
+
+**Date:** 2026-08-09
+
+**Objective:** Add mock-first, read-only, bounded Zoom meeting list/detail retrieval boundaries and normalize selected meeting metadata without recording/transcript retrieval or persistence.
+
+**Validation:** 34 test files and 272 tests passed; typecheck, lint, build, Prisma generation, whitespace, endpoint, permission, secret, retry, and security-boundary checks passed. No live provider, database, migration, deployment, or staging activity occurred.
+
+### Phase 4.3 Zoom Recording and Transcript Retrieval/Normalization
+
+**Date:** 2026-08-09
+
+**Objective:** Add a mock-only, read-only boundary for bounded Zoom recording metadata and transcript retrieval without persistence, AI, Task creation, or external mutation.
+
+**Coverage:** Official recording-files and meeting-transcript endpoint contracts; transcript-artifact filtering; available, restricted, not-ready, expired, malformed, oversized, unsupported-content, redirect, timeout, throttling, provider-error, and retry-exhaustion states; conservative HTTPS/host/path/query validation; cross-host authorization blocking; VTT/plain normalization, speaker attribution, redaction, and bounded evidence.
+
+**Validation:** 35 test files and 293 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, SSRF, credential-forwarding, and mock no-network reviews passed. No live Zoom or AI provider call, OAuth expansion, schema change, migration execution, deployment, or staging activity occurred.
+
+### Phase 4.4 Zoom Source Record Persistence and Atomic Idempotency
+
+**Date:** 2026-08-09
+
+**Objective:** Persist normalized Zoom meeting and bounded transcript evidence through the existing immutable, owner-scoped Source Record architecture without schema changes or live database access.
+
+**Coverage:** Scheduled and occurrence meeting identities; transcript ID, recording ID, and creation-time fallback identities; same-user duplicate and concurrent idempotency; cross-owner isolation; owner-scoped related lookups; immutable deep-cloned meeting/transcript evidence; unavailable, restricted, empty, attributed, and unattributed transcript states; P2002 boundary handling; and exclusion of raw payloads, download references, credentials, media, AI, and Tasks.
+
+**Validation:** 36 test files and 313 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, owner-isolation, identity, atomic-idempotency, P2002, immutability, transcript-privacy, and no-mutation reviews passed. No live Zoom call, live database contact, migration execution, deployment, or staging activity occurred.
+
+### Phase 4.5 Advisory Zoom Action-Item Extraction
+
+**Date:** 2026-08-09
+
+**Objective:** Produce bounded, explainable, owner-scoped advisory action-item candidates from normalized Zoom transcript Source Records through the existing mock AI Gateway.
+
+**Coverage:** Explicit action language, multiple actions, ambiguity, explicit/missing assignees and due dates, attributed/unattributed and unavailable/expired/empty transcripts, bounded sanitized prompts, segment/timing provenance, confidence and explainability evaluation, owner isolation, in-memory deduplication, safe audit/metrics, AI failure/output validation, and the no-Task/no-persistence boundary.
+
+**Validation:** 37 test files and 325 tests passed; Prisma generation, typecheck, lint, production build, whitespace, secret, owner-isolation, prompt-safety, grounding, confidence, explainability, deduplication, audit, and no-mutation reviews passed. No live AI or Zoom call, durable Task Candidate or Task persistence, database contact, migration execution, deployment, or staging activity occurred.
+
+### Phase 4.6 Zoom Health, Audit, Observability, and Integration UI
+
+**Date:** 2026-08-09
+
+**Objective:** Integrate Zoom readiness and safe mock-first telemetry into the existing Health, Audit, Observability, and Integrations surfaces without overstating live readiness.
+
+**Coverage:** Meeting discovery/detail, recording metadata, transcript availability, safe download policy, Source Record persistence, advisory extraction, read-only permission representation, credential/provider/migration/production states, in-memory audit outcomes, status/count-only metrics, redaction, and privacy-safe UI rendering.
+
+**Validation:** Focused and full mock-first tests, Prisma generation, typecheck, lint, production build, whitespace, secret, health truthfulness, UI privacy, audit payload, observability label, download exposure, redaction, no-mutation, and Phase 4 consistency reviews passed. No durable audit persistence, schema or migration change, live Zoom/AI call, deployment, or staging activity occurred.
+
+### Phase 4.7 Mock End-to-End Verification and Phase 4 Completion Evidence
+
+**Date:** 2026-08-09
+
+**Objective:** Verify the complete bounded Zoom intelligence path and preserve completion evidence without live providers, external mutation, migration execution, deployment, staging, or Phase 5 work.
+
+**Coverage:** Meeting discovery/detail and ID/UUID semantics, recording/transcript artifact selection, bounded transcript normalization, SSRF and redirect/credential-forwarding controls, Source Record persistence and repeated idempotency, cross-user isolation and unauthorized access rejection, advisory grounding/provenance/confidence/explainability/deduplication, health/UI truthfulness, safe audit/metrics, representative provider/security/AI negative paths, and no-Task/no-live-call boundaries.
+
+**Validation:** Mock end-to-end and full test suite, Prisma generation, typecheck, lint, production build, whitespace, branch-range whitespace, secret, owner-isolation, idempotency/P2002, identity, SSRF, credential-forwarding, transcript-privacy, AI-grounding, permission, mutation, and documentation consistency reviews passed. No live Zoom or AI call, live database contact, migration execution, deployment, staging, or Phase 5 activity occurred.
+
+### Phase 4.1 Zoom Contracts and Synthetic Mock Fixture Foundation
+
+**Date:** 2026-08-09
+
+**Objective:** Establish provider-neutral Zoom meeting, recording, and transcript contracts with bounded validation, deterministic identities, provider-input boundaries, and synthetic fixtures without retrieval, persistence, OAuth, or external calls.
+
+**Validation:** 33 test files and 256 tests passed; typecheck, lint, build, Prisma generation, whitespace, and secret/fixture safety checks passed. No schema or migration change, live provider call, deployment, or staging activity occurred.
+
+### Phase 4.0 Zoom Scope Lock and Architecture Foundation
+
+**Date:** 2026-08-09
+
+**Objective:** Establish the repository-authoritative Zoom meeting/transcript MVP architecture without implementing Phase 4.1, adding OAuth permissions, changing schema, calling providers, or executing release infrastructure work.
+
+**Decision:** The canonical Product Requirements define Phase 4 as Zoom meeting and transcript ingestion. The approved MVP is mock-first, read-only, bounded meeting/recording/transcript evidence normalized into immutable owner-scoped Source Records and advisory candidates. Raw transcript retention, media, participant reports, Zoom writes, live consent, staging, deployment, and migration execution remain out of scope.
+
+**Security Boundary:** Provider-supplied transcript/download URLs are an SSRF and credential-exfiltration boundary. Phase 4.3 validates scheme, approved Zoom host, destination classification, redirects/final destination, authorization forwarding, content type, timeout, and response/download limits in mock mode only. No live downloader exists.
+
+**Release State:** Phase 3 is released as `v0.13.0`; Phase 4.7 is complete pending PR CI and merge review. The tenant-isolation migration remains **NOT EXECUTED**, and no live provider, live AI, live database, deployment, staging, or Phase 5 activity occurred.
 
 ### Phase 3.7 Mock End to End Verification and Completion Evidence
 

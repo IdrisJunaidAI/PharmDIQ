@@ -27,6 +27,7 @@ const statusLabels: Record<ConfigurationStatus, string> = {
   tenant_policy_required: "Tenant Policy Required",
   credential_unavailable: "Credential Unavailable",
   provider_unvalidated: "Provider Unvalidated",
+  download_security_ready: "Download Security Ready",
   migration_dependency: "Migration Dependency",
   production_blocked: "Production Blocked",
   ready_for_mock_validation: "Ready for Mock Validation"
@@ -45,6 +46,7 @@ const statusClassNames: Record<ConfigurationStatus, string> = {
   tenant_policy_required: "badge status-scheduled",
   credential_unavailable: "badge status-overdue",
   provider_unvalidated: "badge status-scheduled",
+  download_security_ready: "badge status-completed",
   migration_dependency: "badge status-scheduled",
   production_blocked: "badge status-overdue",
   ready_for_mock_validation: "badge status-scheduled"
@@ -123,7 +125,25 @@ const componentIcons = {
   teamsCredentialReadiness: KeyRound,
   teamsProviderValidation: ShieldCheck,
   teamsMigrationDependency: Database,
-  teamsProductionReadiness: ShieldCheck
+  teamsProductionReadiness: ShieldCheck,
+  zoomIntegration: ShieldCheck,
+  zoomContracts: ServerCog,
+  zoomMeetingDiscovery: Activity,
+  zoomMeetingDetailNormalization: Activity,
+  zoomRecordingMetadataRetrieval: Activity,
+  zoomTranscriptRetrieval: Activity,
+  zoomDownloadSecurity: LockKeyhole,
+  zoomSourceRecordPersistence: Database,
+  zoomAdvisoryExtraction: BrainCircuit,
+  zoomMockValidation: ShieldCheck,
+  zoomMeetingListPermission: ShieldCheck,
+  zoomMeetingDetailPermission: ShieldCheck,
+  zoomRecordingFilesPermission: ShieldCheck,
+  zoomTranscriptPermission: ShieldCheck,
+  zoomCredentialReadiness: KeyRound,
+  zoomProviderValidation: ShieldCheck,
+  zoomMigrationDependency: Database,
+  zoomProductionReadiness: ShieldCheck
 };
 
 function HealthCard({
@@ -211,6 +231,24 @@ export default function AdminHealthPage() {
         <HealthCard title="Teams Provider Validation" component={health.teamsProviderValidation} icon="teamsProviderValidation" />
         <HealthCard title="Teams Migration Dependency" component={health.teamsMigrationDependency} icon="teamsMigrationDependency" />
         <HealthCard title="Teams Production Readiness" component={health.teamsProductionReadiness} icon="teamsProductionReadiness" />
+        <HealthCard title="Zoom Integration" component={health.zoomIntegration} icon="zoomIntegration" />
+        <HealthCard title="Zoom Contracts" component={health.zoomContracts} icon="zoomContracts" />
+        <HealthCard title="Zoom Meeting Discovery" component={health.zoomMeetingDiscovery} icon="zoomMeetingDiscovery" />
+        <HealthCard title="Zoom Meeting Detail Normalization" component={health.zoomMeetingDetailNormalization} icon="zoomMeetingDetailNormalization" />
+        <HealthCard title="Zoom Recording Metadata Retrieval" component={health.zoomRecordingMetadataRetrieval} icon="zoomRecordingMetadataRetrieval" />
+        <HealthCard title="Zoom Transcript Retrieval" component={health.zoomTranscriptRetrieval} icon="zoomTranscriptRetrieval" />
+        <HealthCard title="Zoom Download Security" component={health.zoomDownloadSecurity} icon="zoomDownloadSecurity" />
+        <HealthCard title="Zoom Source Record Persistence" component={health.zoomSourceRecordPersistence} icon="zoomSourceRecordPersistence" />
+        <HealthCard title="Zoom Advisory Extraction" component={health.zoomAdvisoryExtraction} icon="zoomAdvisoryExtraction" />
+        <HealthCard title="Zoom Mock Validation" component={health.zoomMockValidation} icon="zoomMockValidation" />
+        <HealthCard title="Zoom Meeting List Permission" component={health.zoomMeetingListPermission} icon="zoomMeetingListPermission" />
+        <HealthCard title="Zoom Meeting Detail Permission" component={health.zoomMeetingDetailPermission} icon="zoomMeetingDetailPermission" />
+        <HealthCard title="Zoom Recording Files Permission" component={health.zoomRecordingFilesPermission} icon="zoomRecordingFilesPermission" />
+        <HealthCard title="Zoom Transcript Permission" component={health.zoomTranscriptPermission} icon="zoomTranscriptPermission" />
+        <HealthCard title="Zoom Credential Readiness" component={health.zoomCredentialReadiness} icon="zoomCredentialReadiness" />
+        <HealthCard title="Zoom Provider Validation" component={health.zoomProviderValidation} icon="zoomProviderValidation" />
+        <HealthCard title="Zoom Migration Dependency" component={health.zoomMigrationDependency} icon="zoomMigrationDependency" />
+        <HealthCard title="Zoom Production Readiness" component={health.zoomProductionReadiness} icon="zoomProductionReadiness" />
         <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
         <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
         <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />
