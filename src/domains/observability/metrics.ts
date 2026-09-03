@@ -345,6 +345,42 @@ export const operationalMetricsCatalog: OperationalMetricDefinition[] = [
     sensitivity: "internal"
   },
   {
+    name: "twilio_webhook_validation_count",
+    description: "Count of Twilio webhook validation outcomes by event type, rejection code, replay decision, and authenticity. No signature, body, phone number, or URL is recorded.",
+    category: "security",
+    source: "Twilio Webhook Validation Service",
+    frequency: "Per inbound webhook request",
+    owner: "Security",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "twilio_source_record_persistence_count",
+    description: "Count of owner-scoped Twilio Source Record persistence outcomes by status and source type.",
+    category: "external_provider_readiness",
+    source: "Twilio Source Record Persistence Service",
+    frequency: "Per persistence attempt",
+    owner: "Source Records Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
+    name: "twilio_advisory_extraction_count",
+    description: "Count of in-memory Twilio advisory extraction outcomes and candidates without message bodies or provider identifiers.",
+    category: "task_intelligence",
+    source: "Twilio Advisory Action Extraction Service",
+    frequency: "Per workflow",
+    owner: "Tasks Domain",
+    stage: "implemented",
+    currentStatus: "available",
+    futureBackend: "Future metrics backend",
+    sensitivity: "internal"
+  },
+  {
     name: "zoom_advisory_extraction_count",
     description: "Count of in-memory Zoom advisory extraction outcomes and candidates without source content.",
     category: "task_intelligence",

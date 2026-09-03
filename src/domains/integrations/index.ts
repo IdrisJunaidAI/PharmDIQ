@@ -20,6 +20,7 @@ export * from "@/lib/integrations/twilio-contracts";
 export * from "@/lib/integrations/twilio-mock-fixtures";
 export * from "@/lib/integrations/twilio-retrieval";
 export * from "@/lib/integrations/twilio-observability";
+export * from "@/lib/integrations/twilio-health";
 export * from "@/lib/integrations/twilio-webhook-validation";
 export * from "@/lib/integrations/zoom";
 export * from "@/lib/integrations/zoom-health";

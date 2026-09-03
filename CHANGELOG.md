@@ -15,6 +15,14 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 5.6 Twilio health, audit, observability, and Integration UI
+
+- Added seventeen Twilio readiness components to the application health snapshot and the admin health page.
+- Reported blocked gates honestly: webhook ingress and production readiness are blocked, Source Record persistence is migration-dependent and names the migration as NOT EXECUTED, and replay protection is reported as insufficient for production ingress rather than as ready.
+- Documented the three emitted Twilio metrics in the operational metrics catalog and verified that sensitive labels are dropped by the shared recorder.
+- Replaced the placeholder Twilio Integration UI descriptor with capability-level statuses, an explicit note that an API Key Secret cannot validate webhooks, and no advertised write capability.
+- Health output reports status only; no credential value, webhook URL, phone number, or message content appears in it, and no live Twilio call occurred.
+
 ### Phase 5.5 Advisory Twilio SMS and call action-item extraction
 
 - Added source-linked, explainable advisory candidates from owner-scoped Twilio evidence, reusing the existing AI Gateway, prompt builder, confidence, explainability, and deduplication boundaries.

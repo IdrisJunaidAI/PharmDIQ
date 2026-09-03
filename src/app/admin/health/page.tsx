@@ -143,7 +143,24 @@ const componentIcons = {
   zoomCredentialReadiness: KeyRound,
   zoomProviderValidation: ShieldCheck,
   zoomMigrationDependency: Database,
-  zoomProductionReadiness: ShieldCheck
+  zoomProductionReadiness: ShieldCheck,
+  twilioIntegration: ShieldCheck,
+  twilioContracts: ServerCog,
+  twilioMessageRetrieval: Activity,
+  twilioCallRetrieval: Activity,
+  twilioWebhookSignatureValidation: LockKeyhole,
+  twilioWebhookReplayProtection: LockKeyhole,
+  twilioWebhookIngress: ShieldCheck,
+  twilioSourceRecordPersistence: Database,
+  twilioAdvisoryExtraction: BrainCircuit,
+  twilioMockValidation: ShieldCheck,
+  twilioReadPermissions: ShieldCheck,
+  twilioOutboundBlocked: LockKeyhole,
+  twilioCredentialReadiness: KeyRound,
+  twilioWebhookUrlConfiguration: KeyRound,
+  twilioProviderValidation: ShieldCheck,
+  twilioMigrationDependency: Database,
+  twilioProductionReadiness: ShieldCheck
 };
 
 function HealthCard({
@@ -249,6 +266,23 @@ export default function AdminHealthPage() {
         <HealthCard title="Zoom Provider Validation" component={health.zoomProviderValidation} icon="zoomProviderValidation" />
         <HealthCard title="Zoom Migration Dependency" component={health.zoomMigrationDependency} icon="zoomMigrationDependency" />
         <HealthCard title="Zoom Production Readiness" component={health.zoomProductionReadiness} icon="zoomProductionReadiness" />
+        <HealthCard title="Twilio Integration" component={health.twilioIntegration} icon="twilioIntegration" />
+        <HealthCard title="Twilio Contracts" component={health.twilioContracts} icon="twilioContracts" />
+        <HealthCard title="Twilio Message Retrieval" component={health.twilioMessageRetrieval} icon="twilioMessageRetrieval" />
+        <HealthCard title="Twilio Call Retrieval" component={health.twilioCallRetrieval} icon="twilioCallRetrieval" />
+        <HealthCard title="Twilio Webhook Signature Validation" component={health.twilioWebhookSignatureValidation} icon="twilioWebhookSignatureValidation" />
+        <HealthCard title="Twilio Webhook Replay Protection" component={health.twilioWebhookReplayProtection} icon="twilioWebhookReplayProtection" />
+        <HealthCard title="Twilio Webhook Ingress" component={health.twilioWebhookIngress} icon="twilioWebhookIngress" />
+        <HealthCard title="Twilio Source Record Persistence" component={health.twilioSourceRecordPersistence} icon="twilioSourceRecordPersistence" />
+        <HealthCard title="Twilio Advisory Extraction" component={health.twilioAdvisoryExtraction} icon="twilioAdvisoryExtraction" />
+        <HealthCard title="Twilio Mock Validation" component={health.twilioMockValidation} icon="twilioMockValidation" />
+        <HealthCard title="Twilio Read Permissions" component={health.twilioReadPermissions} icon="twilioReadPermissions" />
+        <HealthCard title="Twilio Outbound Actions" component={health.twilioOutboundBlocked} icon="twilioOutboundBlocked" />
+        <HealthCard title="Twilio Credential Readiness" component={health.twilioCredentialReadiness} icon="twilioCredentialReadiness" />
+        <HealthCard title="Twilio Webhook URL Configuration" component={health.twilioWebhookUrlConfiguration} icon="twilioWebhookUrlConfiguration" />
+        <HealthCard title="Twilio Provider Validation" component={health.twilioProviderValidation} icon="twilioProviderValidation" />
+        <HealthCard title="Twilio Migration Dependency" component={health.twilioMigrationDependency} icon="twilioMigrationDependency" />
+        <HealthCard title="Twilio Production Readiness" component={health.twilioProductionReadiness} icon="twilioProductionReadiness" />
         <HealthCard title="Source Record Repository" component={health.sourceRecordRepository} icon="sourceRecordRepository" />
         <HealthCard title="Source Record Persistence" component={health.sourceRecordPersistence} icon="sourceRecordPersistence" />
         <HealthCard title="Duplicate Detection" component={health.duplicateDetection} icon="duplicateDetection" />

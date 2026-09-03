@@ -283,10 +283,22 @@ export const integrations: IntegrationDescriptor[] = [
     id: "twilio",
     provider: "Twilio",
     status: "Not Connected",
-    purpose: "SMS requests, urgent approvals, call logs, missed calls, and callback requirements.",
-    requiredSecrets: ["TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN"],
-    leastPrivilegeScopes: ["Messages.Read", "Calls.Read"],
-    nextStep: "Configure read-only ingestion credentials and webhook verification."
+    purpose: "Read-only SMS and call-log evidence for advisory action-item candidates, including missed calls, callback requirements, and urgent-approval indicators.",
+    requiredSecrets: ["TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_API_KEY_SID", "TWILIO_API_KEY_SECRET", "TWILIO_WEBHOOK_PUBLIC_URL"],
+    leastPrivilegeScopes: ["Messages read (list)", "Calls read (list)"],
+    nextStep: "Mock validation is available. Live credentials, webhook ingress, durable replay storage, provider validation, migration, staging, and production remain blocked.",
+    capabilities: [
+      { name: "SMS retrieval", status: "mock_ready", detail: "Bounded read-only message retrieval is implemented and mock validated; the default transport is synthetic." },
+      { name: "Call-log retrieval", status: "mock_ready", detail: "Bounded read-only call retrieval is implemented and mock validated; missed, busy, failed, and no-answer outcomes are normalized." },
+      { name: "Signed webhook validation", status: "mock_ready", detail: "Official Twilio signature helpers validate against a server-configured exact URL; request headers are never used to derive it." },
+      { name: "Webhook replay protection", status: "provider_unvalidated", detail: "Replay protection is bounded and process-local; it does not survive a restart or span instances." },
+      { name: "Webhook ingress", status: "production_blocked", detail: "No webhook route is exposed. Live ingress, TLS termination, and URL registration remain engineering gates." },
+      { name: "Source Record persistence", status: "migration_dependency", detail: "Owner-scoped immutable persistence is mock validated; the reviewed migration remains NOT EXECUTED." },
+      { name: "Advisory action extraction", status: "mock_ready", detail: "In-memory candidates from SMS action language and missed-call metadata require human review; no Task is created." }
+    ],
+    permissionNote: "Twilio has no OAuth scope model here. The Account Auth Token is required for webhook signature validation and cannot be replaced by an API Key Secret; a read-only API Key is proposed for retrieval. No write, call-control, recording, or delete capability is requested.",
+    liveValidationNote: "No live Twilio credential, request, or webhook has been used. Account retention limits, live signature traffic, and Auth Token rotation are unvalidated.",
+    writeAccess: false
   },
   {
     id: "manual",

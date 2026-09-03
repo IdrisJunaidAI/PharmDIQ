@@ -15,6 +15,7 @@ import { getOutlookCalendarRetrievalHealth } from "@/lib/integrations/outlook-ca
 import { getSourceRecordPersistenceHealth } from "@/lib/source-records/source-record-service";
 import { getTeamsHealth } from "@/lib/integrations/teams-health";
 import { getZoomHealth } from "@/lib/integrations/zoom-health";
+import { getTwilioHealth } from "@/lib/integrations/twilio-health";
 
 export type ConfigurationStatus =
   | "configured"
@@ -97,6 +98,23 @@ export interface HealthSnapshot {
   zoomProviderValidation: HealthComponent;
   zoomMigrationDependency: HealthComponent;
   zoomProductionReadiness: HealthComponent;
+  twilioIntegration: HealthComponent;
+  twilioContracts: HealthComponent;
+  twilioMessageRetrieval: HealthComponent;
+  twilioCallRetrieval: HealthComponent;
+  twilioWebhookSignatureValidation: HealthComponent;
+  twilioWebhookReplayProtection: HealthComponent;
+  twilioWebhookIngress: HealthComponent;
+  twilioSourceRecordPersistence: HealthComponent;
+  twilioAdvisoryExtraction: HealthComponent;
+  twilioMockValidation: HealthComponent;
+  twilioReadPermissions: HealthComponent;
+  twilioOutboundBlocked: HealthComponent;
+  twilioCredentialReadiness: HealthComponent;
+  twilioWebhookUrlConfiguration: HealthComponent;
+  twilioProviderValidation: HealthComponent;
+  twilioMigrationDependency: HealthComponent;
+  twilioProductionReadiness: HealthComponent;
   sourceRecordRepository: HealthComponent;
   sourceRecordPersistence: HealthComponent;
   duplicateDetection: HealthComponent;
@@ -318,6 +336,7 @@ export function getHealthSnapshot(
   const outlookCalendarHealth = getOutlookCalendarRetrievalHealth(env);
   const teamsHealth = getTeamsHealth(env);
   const zoomHealth = getZoomHealth(env);
+  const twilioHealth = getTwilioHealth(env);
   const sourceRecordHealth = getSourceRecordPersistenceHealth(env);
   const aiGatewayHealth = getAIGatewayHealth(env);
   const taskCandidateHealth = getTaskCandidateExtractionHealth();
@@ -386,6 +405,23 @@ export function getHealthSnapshot(
     zoomHealth.zoomProviderValidation,
     zoomHealth.zoomMigrationDependency,
     zoomHealth.zoomProductionReadiness,
+    twilioHealth.twilioIntegration,
+    twilioHealth.twilioContracts,
+    twilioHealth.twilioMessageRetrieval,
+    twilioHealth.twilioCallRetrieval,
+    twilioHealth.twilioWebhookSignatureValidation,
+    twilioHealth.twilioWebhookReplayProtection,
+    twilioHealth.twilioWebhookIngress,
+    twilioHealth.twilioSourceRecordPersistence,
+    twilioHealth.twilioAdvisoryExtraction,
+    twilioHealth.twilioMockValidation,
+    twilioHealth.twilioReadPermissions,
+    twilioHealth.twilioOutboundBlocked,
+    twilioHealth.twilioCredentialReadiness,
+    twilioHealth.twilioWebhookUrlConfiguration,
+    twilioHealth.twilioProviderValidation,
+    twilioHealth.twilioMigrationDependency,
+    twilioHealth.twilioProductionReadiness,
     sourceRecordHealth.sourceRecordRepository,
     sourceRecordHealth.sourceRecordPersistence,
     sourceRecordHealth.duplicateDetection,
@@ -488,6 +524,23 @@ export function getHealthSnapshot(
     zoomProviderValidation: zoomHealth.zoomProviderValidation,
     zoomMigrationDependency: zoomHealth.zoomMigrationDependency,
     zoomProductionReadiness: zoomHealth.zoomProductionReadiness,
+    twilioIntegration: twilioHealth.twilioIntegration,
+    twilioContracts: twilioHealth.twilioContracts,
+    twilioMessageRetrieval: twilioHealth.twilioMessageRetrieval,
+    twilioCallRetrieval: twilioHealth.twilioCallRetrieval,
+    twilioWebhookSignatureValidation: twilioHealth.twilioWebhookSignatureValidation,
+    twilioWebhookReplayProtection: twilioHealth.twilioWebhookReplayProtection,
+    twilioWebhookIngress: twilioHealth.twilioWebhookIngress,
+    twilioSourceRecordPersistence: twilioHealth.twilioSourceRecordPersistence,
+    twilioAdvisoryExtraction: twilioHealth.twilioAdvisoryExtraction,
+    twilioMockValidation: twilioHealth.twilioMockValidation,
+    twilioReadPermissions: twilioHealth.twilioReadPermissions,
+    twilioOutboundBlocked: twilioHealth.twilioOutboundBlocked,
+    twilioCredentialReadiness: twilioHealth.twilioCredentialReadiness,
+    twilioWebhookUrlConfiguration: twilioHealth.twilioWebhookUrlConfiguration,
+    twilioProviderValidation: twilioHealth.twilioProviderValidation,
+    twilioMigrationDependency: twilioHealth.twilioMigrationDependency,
+    twilioProductionReadiness: twilioHealth.twilioProductionReadiness,
     sourceRecordRepository: sourceRecordHealth.sourceRecordRepository,
     sourceRecordPersistence: sourceRecordHealth.sourceRecordPersistence,
     duplicateDetection: sourceRecordHealth.duplicateDetection,

@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.5 Twilio mock-first foundations are complete.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.6 Twilio mock-first foundations are complete.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase
 
 ## Current Phase
 
-Phase 5.6 - Twilio health, audit, observability, and Integration UI. Phase 5.1 through Phase 5.5 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.7 - Mock end-to-end verification and Phase 5 completion evidence. Phase 5.1 through Phase 5.6 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -217,6 +217,47 @@ After every future completed subfeature, update this document before stopping fo
 - Phase 5.6 must represent Twilio readiness and blocked capabilities truthfully in health and the Integration UI.
 
 **Next Planned Subfeature:** Subfeature 5.6 Twilio health, audit, observability, and Integration UI.
+
+### Phase 5.6 Twilio Health, Audit, Observability, and Integration UI
+
+**Date:** 2026-09-03
+
+**Objective:** Represent Twilio readiness and blocked capabilities truthfully and safely across health, audit, metrics, and the Integration UI, without contacting Twilio, reading a credential value into output, or overstating any capability.
+
+**Implementation:** Added `src/lib/integrations/twilio-health.ts` with seventeen readiness components, wired them into `getHealthSnapshot` and the admin health page, documented the three emitted Twilio metrics in the operational metrics catalog, and replaced the placeholder Twilio Integration descriptor with capability-level statuses, a permission note, and a live-validation note.
+
+**Honest status reporting:** Webhook ingress and production readiness report `production_blocked`. Source Record persistence reports `migration_dependency` and names the migration as NOT EXECUTED. Replay protection reports `placeholder` and states in its message that it is not sufficient for production ingress, rather than presenting the implemented guard as production-ready. Read permissions report `scope_required` and record that Twilio has no OAuth scope model at this boundary. Credential readiness states that an API Key Secret cannot replace the Account Auth Token for webhook validation.
+
+**Webhook URL diagnostics:** The health check distinguishes an unset value, a placeholder value including an example-domain URL, a present but structurally unsafe value, and a safe absolute HTTPS URL. It reports status only and never echoes the configured URL or any credential value.
+
+**Files Added:**
+
+- `src/lib/integrations/twilio-health.ts`
+- `src/lib/__tests__/twilio-health-observability.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+- `src/app/admin/health/page.tsx`
+- `src/domains/integrations/index.ts`
+- `src/domains/observability/metrics.ts`
+- `src/lib/health.ts`
+- `src/lib/sample-data.ts`
+
+**Validation:** Prisma Client generation, TypeScript, ESLint, full Vitest suite (45 test files, 461 tests), and a production build passed. Coverage asserts that no Auth Token, API Key Secret, Account SID, or API Key SID appears in health output, that sensitive metric labels are dropped by the shared recorder, that every emitted Twilio metric is documented in the catalog, and that the Integration UI descriptor advertises no write capability. No live provider call, credential read, schema change, migration execution, deployment, or staging occurred.
+
+**Known Limitations:**
+
+- Health output remains descriptive. It reflects configuration presence and implementation state, not a live provider probe.
+- The example-domain heuristic marks any URL containing `example` as a placeholder, which is intentional but means a genuine test host using that domain reads as unconfigured.
+
+**Outstanding Tasks:**
+
+- Phase 5.7 must verify the complete mock-first path end to end and produce the Phase 5 completion report.
+
+**Next Planned Subfeature:** Subfeature 5.7 Mock end-to-end verification and Phase 5 completion evidence.
 
 ## Completed Subfeatures
 
