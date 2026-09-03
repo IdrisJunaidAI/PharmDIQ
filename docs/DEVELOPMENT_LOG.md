@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.3 Twilio mock-first foundations are complete.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.4 Twilio mock-first foundations are complete.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase
 
 ## Current Phase
 
-Phase 5.4 - Twilio SMS and call-log Source Record persistence. Phase 5.1 through Phase 5.3 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.5 - Advisory Twilio SMS and call action-item extraction. Phase 5.1 through Phase 5.4 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -138,6 +138,43 @@ After every future completed subfeature, update this document before stopping fo
 - Phase 5.4 must persist normalized webhook and retrieval evidence without writing the signature header into Source Record metadata.
 
 **Next Planned Subfeature:** Subfeature 5.4 SMS and call-log Source Record persistence and atomic idempotency.
+
+### Phase 5.4 Twilio SMS and Call-Log Source Record Persistence
+
+**Date:** 2026-09-03
+
+**Objective:** Persist normalized SMS and call-log evidence as immutable owner-scoped Source Records through the existing repository, with atomic idempotency and explicit duplicate and ownership outcomes, without schema change, migration execution, AI invocation, Task creation, deployment, or staging.
+
+**Implementation:** Added `src/lib/source-records/twilio-source-record-service.ts` and 15 focused tests. SMS identity is the Message SID and call identity is the Call SID; a parent Call SID is retained as conversation grouping and never as primary identity. Persistence goes through `createSourceRecordIdempotently`, so a repeated SID annotates duplicate metadata rather than overwriting evidence, and every result is re-checked against the authenticated owner before it is returned.
+
+**PII minimization:** Full phone values are retained only inside `metadata.smsEvidence` and `metadata.callEvidence`. Titles, participant fields, duplicate annotations, audit events, and metric labels use masked party references produced by `maskTwilioPartyReference`. Message bodies never reach audit or metrics.
+
+**Webhook receipt safety:** `persistWebhookEvent` accepts only an authenticated, accepted validation result. `toTwilioWebhookReceiptMetadata` reduces that result to outcome fields plus the hashed replay key, so the signature header, the raw body, and the received parameter set never reach durable storage.
+
+**Files Added:**
+
+- `src/lib/source-records/twilio-source-record-service.ts`
+- `src/lib/__tests__/twilio-source-record-service.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+- `src/domains/source-records/index.ts`
+
+**Validation:** Prisma Client generation, TypeScript, ESLint, full Vitest suite (43 test files, 425 tests), and a production build passed. Coverage includes owner scoping, atomic idempotency under five concurrent writes on the same SID, cross-owner isolation of an identical provider SID, rejection of a repository result belonging to another owner, refusal to persist an unauthenticated webhook event, and assertions that no auth token, signature, body, or phone value appears in the stored record's non-evidence fields, audit events, or metric labels. No live provider call, schema change, migration execution, database contact, AI invocation, Task creation, deployment, or staging occurred.
+
+**Known Limitations:**
+
+- The reviewed tenant-isolation migration artifact remains NOT EXECUTED, so owner-scoped uniqueness is enforced by application logic and the in-memory repository in tests rather than by a live database constraint.
+- Webhook receipts are metadata on the evidence record; there is still no durable webhook receipt table.
+
+**Outstanding Tasks:**
+
+- Phase 5.5 must ground advisory candidates in persisted SMS and call evidence without persisting candidates or creating Tasks.
+
+**Next Planned Subfeature:** Subfeature 5.5 Advisory SMS and call-log action-item extraction.
 
 ## Completed Subfeatures
 

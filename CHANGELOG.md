@@ -15,6 +15,13 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 5.4 Twilio SMS and call-log Source Record persistence
+
+- Persisted normalized SMS and call-log evidence as immutable owner-scoped Source Records keyed on the provider Message SID and Call SID, with atomic idempotency and explicit duplicate, ownership, and skip outcomes.
+- Retained full phone values only inside normalized evidence; titles, participants, duplicate annotations, audit events, and metric labels use masked party references.
+- Persisted webhook-derived evidence without the signature header, raw body, or received parameter set, and refused to persist any event that was not authenticated.
+- No schema change, migration execution, database contact, AI invocation, Task creation, outbound action, deployment, or staging occurred.
+
 ### Phase 5.3 Twilio signed webhook authenticity and replay boundary
 
 - Added mock-first signature validation through the official Twilio helpers, reached only through the approved `twilio/lib/webhooks/webhooks` import path behind an injectable validator port.
