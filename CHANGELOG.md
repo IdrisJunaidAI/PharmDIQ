@@ -15,6 +15,14 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 5.5 Advisory Twilio SMS and call action-item extraction
+
+- Added source-linked, explainable advisory candidates from owner-scoped Twilio evidence, reusing the existing AI Gateway, prompt builder, confidence, explainability, and deduplication boundaries.
+- SMS candidates come from explicit action language in the bounded body preview; call candidates come from missed inbound call metadata and state plainly that no voicemail audio, recording, or transcript content was used.
+- Provider urgent-approval and callback indicators are treated as advisory metadata that adjusts priority, risk, and confidence; neither triggers any outbound action.
+- Prompts carry masked party references only; full phone values never leave the Source Record's normalized evidence.
+- Candidates are advisory and in-memory. No candidate persistence, Task creation, SMS send, call, callback or approval delivery, live AI call, schema change, migration execution, deployment, or staging occurred.
+
 ### Phase 5.4 Twilio SMS and call-log Source Record persistence
 
 - Persisted normalized SMS and call-log evidence as immutable owner-scoped Source Records keyed on the provider Message SID and Call SID, with atomic idempotency and explicit duplicate, ownership, and skip outcomes.

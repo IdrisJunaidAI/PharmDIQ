@@ -6,3 +6,4 @@ export * from "@/domains/ai/prompt-builders/prompt-versioning";
 export * from "@/domains/ai/prompt-builders/task-extraction-prompt-builder";
 export * from "@/domains/ai/prompt-builders/teams-advisory-action-prompt-builder";
 export * from "@/domains/ai/prompt-builders/zoom-advisory-action-prompt-builder";
+export * from "@/domains/ai/prompt-builders/twilio-advisory-action-prompt-builder";

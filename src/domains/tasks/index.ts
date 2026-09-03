@@ -6,6 +6,7 @@ export * from "@/domains/tasks/task-candidate-extractor";
 export * from "@/domains/tasks/task-candidate-business-rules";
 export * from "@/domains/tasks/teams-advisory-action-extraction";
 export * from "@/domains/tasks/zoom-advisory-action-extraction";
+export * from "@/domains/tasks/twilio-advisory-action-extraction";
 export * from "@/domains/tasks/task-deduplication-engine";
 export * from "@/lib/task-deduplication";
 export * from "@/lib/task-extraction";

@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.4 Twilio mock-first foundations are complete.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.5 Twilio mock-first foundations are complete.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase
 
 ## Current Phase
 
-Phase 5.5 - Advisory Twilio SMS and call action-item extraction. Phase 5.1 through Phase 5.4 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.6 - Twilio health, audit, observability, and Integration UI. Phase 5.1 through Phase 5.5 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -175,6 +175,48 @@ After every future completed subfeature, update this document before stopping fo
 - Phase 5.5 must ground advisory candidates in persisted SMS and call evidence without persisting candidates or creating Tasks.
 
 **Next Planned Subfeature:** Subfeature 5.5 Advisory SMS and call-log action-item extraction.
+
+### Phase 5.5 Advisory Twilio SMS and Call Action-Item Extraction
+
+**Date:** 2026-09-03
+
+**Objective:** Produce source-linked, explainable advisory candidates from owner-scoped Twilio evidence through the existing AI Gateway, Prompt Builder, confidence, explainability, and deduplication boundaries, without persisting candidates, creating Tasks, sending an SMS, placing a call, or delivering a callback or approval.
+
+**Implementation:** Added `src/domains/ai/prompt-builders/twilio-advisory-action-prompt-builder.ts` and `src/domains/tasks/twilio-advisory-action-extraction.ts` with 18 focused tests. The existing AI Gateway, base prompt builder, confidence engine, explainability engine, and deduplication engine are reused rather than cloned, as the scope lock requires.
+
+**Two signal types:** SMS candidates come from explicit action language in the bounded body preview; call candidates come from missed inbound call metadata. Call candidates are explicitly metadata-only, and their extraction reason and explainability state that no voicemail audio, recording, or transcript content was retrieved or used. Answered calls, unanswered outbound calls, failed and undelivered messages, and messages with no explicit action language produce no candidate and are recorded as explicit outcomes instead.
+
+**Provider indicators as advisory metadata:** A provider urgent-approval indicator raises priority, risk, and business impact for human review and is named in the explainability text. A provider callback indicator raises confidence for a missed call; its absence lowers confidence and is stated. Neither indicator triggers any outbound action.
+
+**PII minimization in prompts:** Prompt content carries masked party references only. Full phone values remain inside the Source Record's normalized evidence and never enter a prompt package, audit event, metric label, or log.
+
+**Files Added:**
+
+- `src/domains/ai/prompt-builders/twilio-advisory-action-prompt-builder.ts`
+- `src/domains/tasks/twilio-advisory-action-extraction.ts`
+- `src/lib/__tests__/twilio-advisory-action-extraction.test.ts`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+- `src/domains/ai/prompt-builders/index.ts`
+- `src/domains/tasks/index.ts`
+
+**Validation:** Prisma Client generation, TypeScript, ESLint, full Vitest suite (44 test files, 443 tests), and a production build passed. Coverage includes explicit due-date preservation, refusal to invent an assignee or due date, cross-owner rejection, rejection of non-Twilio and malformed evidence, owner-scoped repository reads, in-memory deduplication, human-review and no-task-creation audit evidence, and assertions that prompts and metrics contain no full phone value or provider SID. No live provider call, live AI call, candidate persistence, Task creation, outbound message, schema change, migration execution, deployment, or staging occurred.
+
+**Known Limitations:**
+
+- Candidates are in-memory only. There is still no review queue or durable AI decision store.
+- Action-language detection is deterministic pattern matching over the bounded body preview; the mock AI provider validates the structured-output boundary rather than generating the candidates.
+- Call candidates cannot be more specific than the metadata allows, because voicemail and transcript content remain out of scope.
+
+**Outstanding Tasks:**
+
+- Phase 5.6 must represent Twilio readiness and blocked capabilities truthfully in health and the Integration UI.
+
+**Next Planned Subfeature:** Subfeature 5.6 Twilio health, audit, observability, and Integration UI.
 
 ## Completed Subfeatures
 
