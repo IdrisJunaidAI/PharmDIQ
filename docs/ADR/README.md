@@ -16,6 +16,7 @@ Detailed implementation history remains in `docs/DEVELOPMENT_LOG.md`. Release-or
 | 0006 | [Task Deduplication Architecture](0006-task-deduplication-architecture.md) | Accepted | Phase 2 | 2026-06-29 | Task Deduplication | Defines deterministic advisory deduplication, similarity signals, human review rules, and no-persistence/no-mutation boundaries. |
 | 0007 | [Audit Logging Framework](0007-audit-logging-framework.md) | Accepted | Phase 2 | 2026-06-29 | Audit Logging | Defines provider-agnostic audit events, traceability, validation, in-memory audit acceptance, and future durable persistence boundaries. |
 | 0008 | [Observability and Operations Foundation](0008-observability-and-operations-foundation.md) | Accepted | Phase 2 | 2026-07-11 | Observability and Operations Foundation | Defines safe structured logging, redaction, trace context, metrics catalog, health readiness, runbooks, incident response planning, and no-backend/no-deployment boundaries. |
+| 0009 | [Twilio Webhook Validation and Credential Boundary](0009-twilio-webhook-validation-and-credential-boundary.md) | Proposed | Phase 5 | 2026-09-03 | 5.3 Signed Webhook Authenticity and Replay Boundary | Adopts the official Twilio validation helpers behind a narrow injected port, restricts the SDK import surface, rejects header-derived webhook URLs, and splits Auth Token webhook validation from API Key retrieval credentials. |
 
 ## ADR Status Definitions
 
@@ -72,6 +73,8 @@ CI/CD Pipeline
 Deployment Readiness Review
   ↓
 Observability and Operations Foundation
+  ↓
+Twilio Webhook Validation and Credential Boundary
 ```
 
 ## Domain Ownership Catalog

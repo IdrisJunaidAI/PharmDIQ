@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 and Phase 5.2 Twilio mock-first foundations are the current checkpoint.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 and Phase 5.2 Twilio mock-first foundations are complete, and Phase 5.3 is re-scoped but not implemented.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase
 
 ## Current Phase
 
-Phase 5.2 - Bounded Twilio SMS and call-log retrieval/normalization. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.3 - Signed Twilio webhook authenticity and replay boundary, currently gated on acceptance of ADR 0009. Phase 5.1 and Phase 5.2 are complete. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -55,6 +55,41 @@ After every future completed subfeature, update this document before stopping fo
 **Implementation:** Added `src/lib/integrations/twilio-retrieval.ts` and focused retrieval tests. The service preserves authenticated PharmDIQ owner context separately from provider account identifiers, enforces 25/50 page bounds, four-page and 100-item workflow limits, validates UTC date filters, rejects untrusted pagination origins/resources, maps only verified call statuses, classifies inbound busy/failed/no-answer/canceled calls deterministically as missed, and keeps retries/errors/logs safe. The default transport is synthetic and no live transport is enabled.
 
 **Validation:** Prisma generation, typecheck, lint, full Vitest suite (41 test files, 367 tests), production build, whitespace, Twilio endpoint/status review, pagination security review, PII minimization review, owner-context review, retry/error sanitization review, and external-mutation review passed. No Twilio credential, live request, webhook, Source Record persistence, AI invocation, Task creation, schema change, migration execution, database contact, deployment, or staging activity occurred.
+
+### Phase 5.3.0 Twilio Webhook Dependency and Credential Re-Scope
+
+**Date:** 2026-09-03
+
+**Objective:** Resolve the two Phase 5.3 boundary questions the scope lock left open - whether to adopt the official Twilio SDK for signature validation, and which credential validates webhook authenticity - before any Phase 5.3 code is written.
+
+**Decision:** Recorded in `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` with status `Proposed`. Adopt the official `twilio` package at an exact pinned version, restrict the import surface to `twilio/lib/webhooks/webhooks` behind an injected `TwilioSignatureValidator` port, reject the Express middleware and any header-derived webhook URL, and split the Account Auth Token used for webhook authenticity from the read-only API Key/Secret proposed for future live retrieval. In-memory bounded replay state only; durable replay storage stays deferred.
+
+**Key verified finding:** `X-Twilio-Signature` is an HMAC-SHA1 keyed on the Account Auth Token. An API Key Secret cannot validate it, so retrieval credentials and webhook-validation credentials are distinct controls and cannot be unified. The validation module `twilio/lib/webhooks/webhooks` depends only on `scmp` and Node built-ins, so the deep import keeps `axios`, `jsonwebtoken`, and the remaining transitive dependencies out of the server runtime graph.
+
+**Files Added:**
+
+- `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md`
+
+**Files Modified:**
+
+- `CHANGELOG.md`
+- `docs/ADR/README.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+
+**Validation:** Baseline gates re-verified on the Phase 5.2 checkpoint before the re-scope - Prisma Client generation, TypeScript, ESLint, 41 test files with 367 passing tests, and a production build all passed. Twilio webhook-security, Messages, Calls, and authentication documentation were reviewed, and the published `twilio@6.1.0` package manifest and validation module dependency graph were inspected directly. No dependency was added, no code changed, and no Twilio credential, live request, webhook exposure, persistence, AI invocation, Task creation, schema change, migration execution, deployment, or staging activity occurred.
+
+**Known Limitations:**
+
+- ADR 0009 is `Proposed`. Phase 5.3 implementation is blocked until it is accepted.
+- The deep import path in D2 is not part of the Twilio package's public API contract; the injected port in D6 exists to bound that risk.
+- Auth Token rotation and secondary-token support are unverified against a live Twilio account.
+
+**Outstanding Tasks:**
+
+- Accept or revise ADR 0009 before Subfeature 5.3 implementation begins.
+
+**Next Planned Subfeature:** Subfeature 5.3 Signed Webhook Authenticity and Replay Boundary, after ADR 0009 acceptance.
 
 ## Completed Subfeatures
 

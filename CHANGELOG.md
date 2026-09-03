@@ -15,6 +15,13 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 5.3 Twilio webhook re-scope (ADR 0009)
+
+- Added `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` (status `Proposed`) resolving the Phase 5.3 SDK-dependency and credential-boundary questions the scope lock left open.
+- Decided to adopt the official `twilio` package at an exact pinned version, restrict the import surface to `twilio/lib/webhooks/webhooks` behind an injected validator port, reject the Express middleware and header-derived webhook URLs, and keep the Account Auth Token used for webhook authenticity separate from the read-only API Key/Secret proposed for future live retrieval.
+- Recorded that `X-Twilio-Signature` is keyed on the Account Auth Token, so retrieval and webhook-validation credentials are distinct controls and cannot be unified.
+- Documentation only. No dependency was installed, no code changed, and no Twilio credential, live request, webhook exposure, Source Record persistence, AI invocation, Task creation, schema change, migration execution, deployment, or staging occurred.
+
 ### Phase 3 Microsoft Teams (mock-first)
 
 - Completed the approved Teams scope from 3.0 through 3.7: bounded meeting discovery, transcript metadata/content normalization, immutable owner-scoped Source Records, advisory action-item extraction, health/audit/observability/UI status, and end-to-end negative-path verification.
