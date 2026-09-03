@@ -240,6 +240,39 @@ describe("Phase 5.1 Twilio contracts and synthetic fixtures", () => {
     })).toThrow(TwilioContractValidationError);
   });
 
+  it("marks unanswered inbound calls as missed and never marks outbound calls missed", () => {
+    const inbound = normalizeTwilioCall({
+      sid: `CA${"5".repeat(32)}`,
+      direction: "inbound",
+      status: "no-answer",
+      from: "+15550000001",
+      to: "+15550000002",
+      startTime: "2026-08-09T15:00:00.000Z"
+    });
+    expect(inbound.missedCall).toBe(true);
+
+    for (const status of ["busy", "no-answer", "canceled"]) {
+      const outbound = normalizeTwilioCall({
+        sid: `CA${"6".repeat(32)}`,
+        direction: "outbound-api",
+        status,
+        from: "+15550000002",
+        to: "+15550000001",
+        startTime: "2026-08-09T15:00:00.000Z"
+      });
+      expect(outbound.direction).toBe("outbound");
+      expect(outbound.missedCall).toBe(false);
+    }
+  });
+
+  it("rejects call evidence that claims an outbound call was a missed inbound call", () => {
+    expect(() => parseTwilioCallEvidence({
+      ...twilioCompletedOutboundCall,
+      status: "busy",
+      missedCall: true
+    })).toThrow(TwilioContractValidationError);
+  });
+
   it("does not leak unexpected provider fields into normalized downstream evidence", () => {
     const normalized = normalizeTwilioSms(twilioProviderInputWithUnexpectedFields);
     expect(Object.keys(normalized)).not.toContain("secret");

@@ -113,7 +113,12 @@ export interface TwilioSmsEvidenceContract {
   urgentApprovalIndicator?: TwilioIndicator;
 }
 
-/** Provider-neutral call evidence; media and call-control fields are intentionally absent. */
+/**
+ * Provider-neutral call evidence; media and call-control fields are intentionally absent.
+ *
+ * `missedCall` means an inbound call the owner did not answer. Outbound calls are never
+ * marked missed, because an unanswered outbound dial is not inbound evidence for the owner.
+ */
 export interface TwilioCallEvidenceContract {
   callSid: string;
   direction: TwilioCallDirection;
@@ -264,8 +269,12 @@ export const twilioCallEvidenceSchema = z
     if (value.startedAt && value.endedAt && new Date(value.endedAt).getTime() < new Date(value.startedAt).getTime()) {
       context.addIssue({ code: z.ZodIssueCode.custom, path: ["endedAt"], message: "Call end cannot precede call start." });
     }
-    if (value.status === "no-answer" || value.status === "busy" || value.status === "canceled") {
-      if (!value.missedCall) context.addIssue({ code: z.ZodIssueCode.custom, path: ["missedCall"], message: "No-answer, busy, and canceled calls must be marked missed." });
+    const unanswered = value.status === "no-answer" || value.status === "busy" || value.status === "canceled";
+    if (value.direction === "inbound" && unanswered && !value.missedCall) {
+      context.addIssue({ code: z.ZodIssueCode.custom, path: ["missedCall"], message: "Inbound no-answer, busy, and canceled calls must be marked missed." });
+    }
+    if (value.direction === "outbound" && value.missedCall) {
+      context.addIssue({ code: z.ZodIssueCode.custom, path: ["missedCall"], message: "Outbound calls are never missed inbound calls." });
     }
   });
 

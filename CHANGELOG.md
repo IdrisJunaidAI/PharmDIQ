@@ -15,6 +15,15 @@ This file follows the spirit of [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+### Phase 5.3 Twilio signed webhook authenticity and replay boundary
+
+- Added mock-first signature validation through the official Twilio helpers, reached only through the approved `twilio/lib/webhooks/webhooks` import path behind an injectable validator port.
+- The signed URL is taken exclusively from server configuration; `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `Origin` are never used to derive it.
+- Added a bounded, process-local replay guard keyed on event type, provider SID, and a hash of the signature, so a byte-identical redelivery is rejected while distinct status callbacks for the same SID are not.
+- Corrected the Phase 5.2 call contract: `missedCall` is now required only for unanswered inbound calls and forbidden for outbound calls. Previously any outbound busy, no-answer, or canceled call failed normalization.
+- Pinned previously unpinned `latest` dependency specifiers to their already-resolved versions so adding `twilio@6.1.0` could not carry an unrelated TypeScript and OpenAI major upgrade into the release. No package version changed.
+- No webhook route was exposed, and no Twilio credential, live request, Source Record persistence, AI invocation, Task creation, outbound action, schema change, migration execution, deployment, or staging occurred.
+
 ### Phase 5.3 Twilio webhook re-scope (ADR 0009)
 
 - Added `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` (status `Proposed`) resolving the Phase 5.3 SDK-dependency and credential-boundary questions the scope lock left open.

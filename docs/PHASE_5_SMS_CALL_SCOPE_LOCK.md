@@ -1,6 +1,6 @@
 # Phase 5 SMS and Call Log Scope Lock
 
-Status: Phase 5.2 mock-first implementation complete. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline. Phase 5.3 webhooks, 5.4 persistence, 5.5 AI, live provider access, staging, deployment, migration execution, and Phase 5 release remain separately gated.
+Status: Phase 5.3 mock-first implementation complete. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline. Phase 5.4 persistence, 5.5 AI, live webhook ingress, live provider access, staging, deployment, migration execution, and Phase 5 release remain separately gated.
 
 ## 1. Authority and verified baseline
 
@@ -75,7 +75,7 @@ No recording, media, call-control, or outbound endpoint is part of the MVP.
 - **Replay protection:** a valid signature proves authenticity, not freshness. Phase 5.3 must apply a separate bounded PharmDIQ replay guard using stable event/request identity and a bounded acceptance window where provider semantics permit it. Mock replay state may be in memory; durable distributed replay storage is outside this MVP and requires a separate database/security review.
 - **Least privilege:** Twilio has no Microsoft-style OAuth scope model for this boundary. A future restricted API key must grant only the provider's current read/list permissions for Messages and Calls; exact permission identifiers must be verified against the actual live Twilio account/key model, not invented in Phase 5.0.
 - **No write expansion:** no `Messages.create`, call creation/control, recording mutation, delete, or outbound webhook action is reachable through Phase 5 ingestion paths.
-- **Dependency and credential decision:** `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` resolves the SDK-dependency and credential questions for Phase 5.3. It pins the official `twilio` package, restricts the import surface to `twilio/lib/webhooks/webhooks` behind an injected validator port, rejects the Express middleware and header-derived webhook URLs, and separates the Account Auth Token used for webhook authenticity from the read-only API Key/Secret proposed for future live retrieval. The ADR is `Proposed`; Phase 5.3 implementation is gated on its acceptance.
+- **Dependency and credential decision:** `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` resolves the SDK-dependency and credential questions for Phase 5.3. It pins the official `twilio` package, restricts the import surface to `twilio/lib/webhooks/webhooks` behind an injected validator port, rejects the Express middleware and header-derived webhook URLs, and separates the Account Auth Token used for webhook authenticity from the read-only API Key/Secret proposed for future live retrieval. The ADR is `Accepted` and Phase 5.3 is implemented against it.
 
 ## 6. Existing components reused unchanged
 

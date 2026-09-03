@@ -6,7 +6,7 @@ PharmDIQ
 
 ## Current Version
 
-Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 and Phase 5.2 Twilio mock-first foundations are complete, and Phase 5.3 is re-scoped but not implemented.
+Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase 4.0 through Phase 4.7 Zoom foundations are complete and released; Phase 5.1 through Phase 5.3 Twilio mock-first foundations are complete.
 
 ## Current Branch
 
@@ -14,7 +14,7 @@ Latest released Git tag: `v0.14.0`. Application manifest version: `0.1.0`. Phase
 
 ## Current Phase
 
-Phase 5.3 - Signed Twilio webhook authenticity and replay boundary, currently gated on acceptance of ADR 0009. Phase 5.1 and Phase 5.2 are complete. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
+Phase 5.4 - Twilio SMS and call-log Source Record persistence. Phase 5.1 through Phase 5.3 are complete and ADR 0009 is Accepted. Phase 2 is released as `v0.12.0`, Phase 3 as `v0.13.0`, and Phase 4 as `v0.14.0`. Live provider access, live AI, live database validation, migration execution, deployment, and staging remain separately gated.
 
 ## Journal Maintenance Rule
 
@@ -90,6 +90,54 @@ After every future completed subfeature, update this document before stopping fo
 - Accept or revise ADR 0009 before Subfeature 5.3 implementation begins.
 
 **Next Planned Subfeature:** Subfeature 5.3 Signed Webhook Authenticity and Replay Boundary, after ADR 0009 acceptance.
+
+### Phase 5.3 Signed Twilio Webhook Authenticity and Replay Boundary
+
+**Date:** 2026-09-03
+
+**Objective:** Validate authentic inbound Twilio events and apply separate bounded replay protection, without exposing a route, reading a live credential, granting outbound capability, persisting evidence, invoking AI, changing schema, executing migrations, deploying, or staging.
+
+**Implementation:** Added `src/lib/integrations/twilio-webhook-validation.ts` and `src/lib/integrations/twilio-observability.ts`, plus domain exports and 40 focused tests. Signature validation delegates to the official Twilio helpers behind the `TwilioSignatureValidator` port, imported only through the approved deep path `twilio/lib/webhooks/webhooks`. The signed URL comes exclusively from `TWILIO_WEBHOOK_PUBLIC_URL`; `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `Origin` are never consulted. JSON requests are validated through a PharmDIQ-computed `bodySHA256`, so the request's own declared hash is never trusted. Validation order is method, cheap payload bounds, signature shape, authenticity, account filter, provider identity, freshness, replay, then normalization.
+
+**Replay design correction:** The Phase 5.1 candidate replay key included the receipt instant, which would have made every redelivery look new. Phase 5.3 introduces `buildTwilioWebhookReplayKey`, keyed on event type, provider SID, and a hash of the signature. A byte-identical redelivery collides; a legitimately distinct status callback for the same SID does not. The raw signature is hashed and never logged, stored in metrics, or written to audit.
+
+**Phase 5.2 contract remediation:** `twilioCallEvidenceSchema` previously required `missedCall` for every no-answer, busy, or canceled call, while `normalizeTwilioCall` only sets it for inbound calls. Any outbound call with one of those statuses therefore failed normalization, which would have rejected legitimate provider data. The refinement now requires `missedCall` for unanswered inbound calls and forbids it for outbound calls, matching the documented meaning of the field.
+
+**Dependency decision applied:** `twilio@6.1.0` was added at an exact pin per ADR 0009. To keep an unrelated multi-major upgrade out of this change, the previously unpinned `latest` specifiers were pinned to the versions the committed lockfile already resolved. No package version changed; only specifier strings changed, plus the new Twilio entry.
+
+**Files Added:**
+
+- `src/lib/integrations/twilio-webhook-validation.ts`
+- `src/lib/integrations/twilio-observability.ts`
+- `src/lib/__tests__/twilio-webhook-validation.test.ts`
+
+**Files Modified:**
+
+- `.env.example`
+- `CHANGELOG.md`
+- `package.json`
+- `pnpm-lock.yaml`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/ENVIRONMENT_VARIABLES.md`
+- `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`
+- `src/domains/integrations/index.ts`
+- `src/lib/__tests__/twilio-contracts.test.ts`
+- `src/lib/integrations/twilio-contracts.ts`
+
+**Validation:** Prisma Client generation, TypeScript, ESLint, full Vitest suite (42 test files, 410 tests), and a production build passed. Signature tests use an independently reimplemented known-answer generator rather than the SDK, so the adapter is verified rather than compared against itself. A repository guard test enforces the approved import path, the two approved helpers, absence of any Twilio client construction, and absence of the rejected Express middleware helpers. No Twilio credential, live request, webhook exposure, Source Record persistence, AI invocation, Task creation, schema change, migration execution, database contact, deployment, or staging activity occurred.
+
+**Known Limitations:**
+
+- Replay state is process-local and does not survive a restart or span instances. It is not sufficient for production ingress on its own.
+- No webhook route is exported. Live ingress, TLS termination, and URL registration remain Track A gates.
+- Auth Token rotation and secondary-token support are still unverified against a live Twilio account.
+- The deep import path is not part of the Twilio package's public API contract; the injected validator port bounds that risk.
+
+**Outstanding Tasks:**
+
+- Phase 5.4 must persist normalized webhook and retrieval evidence without writing the signature header into Source Record metadata.
+
+**Next Planned Subfeature:** Subfeature 5.4 SMS and call-log Source Record persistence and atomic idempotency.
 
 ## Completed Subfeatures
 
