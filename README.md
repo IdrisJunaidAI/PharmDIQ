@@ -6,7 +6,7 @@ This repository starts PharmDIQ as a production-oriented Next.js application wit
 
 ## Current Phase
 
-Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-first foundation, and the Phase 4 Zoom mock-first foundation are released in `v0.12.0`, `v0.13.0`, and `v0.14.0`, respectively. Phase 5.1 Twilio contracts and Phase 5.2 bounded retrieval/normalization are complete on `feature/phase-5-twilio`. Phase 5 remains mock-first and advisory: no live provider call, live database validation, migration execution, deployment, or staging validation has occurred:
+Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-first foundation, and the Phase 4 Zoom mock-first foundation are released in `v0.12.0`, `v0.13.0`, and `v0.14.0`, respectively. Phase 5 Twilio SMS and call-log ingestion is complete on `feature/phase-5-twilio` and awaiting review. Phase 5 remains mock-first and advisory: no live provider call, live webhook ingress, live database validation, migration execution, deployment, or staging validation has occurred:
 
 - Executive dashboard with active workload, risk, meetings, follow-ups, and daily command report preview.
 - Manual task entry flow backed by typed validation.
@@ -30,7 +30,9 @@ Phase 1, the Phase 2 Microsoft Graph Outlook foundation, the Phase 3 Teams mock-
 - Mock-first Zoom advisory action-item extraction using the provider-neutral AI Gateway, bounded prompts, evidence provenance, confidence/explainability, owner-scoped deduplication, and no automatic Task creation.
 - Zoom health, audit, observability, and integration UI now represent mock readiness, read-only permissions, download-security policy, migration dependency, provider validation, and production blockers without exposing sensitive data.
 - Phase 4 mock end-to-end verification and completion evidence are recorded in `docs/PHASE_4_COMPLETION_REPORT.md`; Phase 4 was merged to `main` and released as `v0.14.0`.
-- Phase 5 SMS and call-log scope, provider boundary, security constraints, implementation sequence, and Phase 5.1/5.2 status are recorded in `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`; Source Record persistence, webhooks, AI, and live provider access remain separately gated.
+- Phase 5 SMS and call-log scope, provider boundary, security constraints, and implementation sequence are recorded in `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md`; Phase 5.1 through 5.7 are complete and mock validated.
+- The Twilio dependency and credential boundary is fixed by `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md`: webhook authenticity requires the Account Auth Token, retrieval uses a separate read-only API Key, and the signed URL always comes from server configuration.
+- Phase 5 mock end-to-end verification and completion evidence are recorded in `docs/PHASE_5_COMPLETION_REPORT.md`; live Twilio credentials, live webhook ingress, durable replay storage, migration execution, staging, deployment, and any Phase 5 release tag remain separately gated.
 - Documentation for product requirements, architecture, security, credentials, integrations, database, deployment, and testing.
 - Phase 3 scope lock and completion evidence in `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` and `docs/PHASE_3_COMPLETION_REPORT.md`.
 
@@ -243,6 +245,8 @@ PharmDIQ is designed for least privilege OAuth access, encrypted token storage, 
 - [Phase 3 Completion Report](docs/PHASE_3_COMPLETION_REPORT.md)
 - [Phase 4 Zoom Scope Lock](docs/PHASE_4_ZOOM_SCOPE_LOCK.md)
 - [Phase 4 Completion Report](docs/PHASE_4_COMPLETION_REPORT.md)
+- [Phase 5 SMS and Call-Log Scope Lock](docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md)
+- [Phase 5 Completion Report](docs/PHASE_5_COMPLETION_REPORT.md)
 - [Zoom Setup](docs/ZOOM_SETUP.md)
 - [SMS Setup](docs/SMS_SETUP.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)

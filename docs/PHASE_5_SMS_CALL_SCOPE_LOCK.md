@@ -1,6 +1,6 @@
 # Phase 5 SMS and Call Log Scope Lock
 
-Status: Phase 5.6 mock-first implementation complete. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline. Phase 5.7 completion, live webhook ingress, live provider access, staging, deployment, migration execution, and Phase 5 release remain separately gated.
+Status: Phase 5 mock-first implementation complete through Subfeature 5.7. This document remains the authoritative Phase 5 architecture and implementation sequence for the released `v0.14.0` baseline. Merge, any Phase 5 release tag, live webhook ingress, live provider access, durable replay storage, staging, deployment, and migration execution remain separately gated. Completion evidence is recorded in `docs/PHASE_5_COMPLETION_REPORT.md`.
 
 ## 1. Authority and verified baseline
 

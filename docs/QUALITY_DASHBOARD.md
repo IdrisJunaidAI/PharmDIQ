@@ -6,15 +6,15 @@
 | --- | --- |
 | Project name | PharmDIQ |
 | Current branch | `feature/phase-5-twilio` |
-| Current phase | Phase 5.2 - Bounded Twilio SMS and call-log retrieval/normalization |
-| Latest completed subfeature | Phase 5.2 bounded Twilio SMS and call-log retrieval/normalization |
-| Current milestone | Phase 5.2 mock-first retrieval complete |
-| Current release status | Phase 2 `v0.12.0`, Phase 3 `v0.13.0`, and Phase 4 `v0.14.0` released; Phase 5.2 mock-first retrieval complete |
+| Current phase | Phase 5.7 - Mock end-to-end verification and Phase 5 completion evidence |
+| Latest completed subfeature | Phase 5.7 Twilio mock end-to-end verification and completion report |
+| Current milestone | Phase 5 mock-first implementation complete, pending review |
+| Current release status | Phase 2 `v0.12.0`, Phase 3 `v0.13.0`, and Phase 4 `v0.14.0` released; Phase 5 complete on branch with no tag created |
 | Current deployment status | No-Go |
 | Current Go / No-Go status | Conditional Go for future staging planning; No-Go for staging deployment and production deployment |
-| Recommended next action | Implement Phase 5.3 signed webhook authenticity and replay boundary after credential/ingress review; keep live Twilio/AI, migration execution, deployment, staging, and Phase 5 release claims separately blocked |
+| Recommended next action | Review `docs/PHASE_5_COMPLETION_REPORT.md` and decide the merge and release gates; keep live Twilio credentials, live webhook ingress, durable replay storage, migration execution, deployment, staging, and Phase 6 separately blocked |
 
-This dashboard is the operational quality snapshot for the released Phase 4 baseline and Phase 5.2 mock-first checkpoint. It does not approve live provider access, live AI, live database validation, staging, production deployment, or Phase 5.3 implementation.
+This dashboard is the operational quality snapshot for the released Phase 4 baseline and the completed Phase 5 mock-first implementation. It does not approve live provider access, live webhook ingress, live AI, live database validation, staging, production deployment, merge, a release tag, or Phase 6 implementation.
 
 ## Quality Scorecard
 
@@ -51,8 +51,8 @@ This dashboard is the operational quality snapshot for the released Phase 4 base
 | AI provider safety | Healthy | Mock provider tests and integration tests | No real AI provider calls or API keys are required. |
 | Task persistence safety | Healthy | Integration tests assert no Task records are created or updated | Task persistence remains a future controlled subfeature. |
 | Audit logging safety | Healthy | Audit framework tests and deduplication-to-audit integration tests | Audit events remain in memory only. |
-| Integration UI | Complete | `/integrations`, `/admin/health`, Microsoft status API, Outlook/Teams/Zoom descriptors, health components, and integration tests | Existing pages accurately distinguish configuration, read-only scopes, mock readiness, download-security policy, live validation, write boundaries, and production blockers without sensitive payloads. |
-| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, Phase 3 scope lock/completion report, Phase 4 Zoom scope lock/completion report, Phase 5 scope lock, architecture, testing, SDLC, deployment, and phase docs reviewed or updated | Documentation is current through the Phase 5.2 mock-first checkpoint; older report-time release wording is labeled historical where retained. |
+| Integration UI | Complete | `/integrations`, `/admin/health`, Microsoft status API, Outlook/Teams/Zoom/Twilio descriptors, health components, and integration tests | Existing pages accurately distinguish configuration, read-only scopes, mock readiness, download-security policy, live validation, write boundaries, and production blockers without sensitive payloads. |
+| Documentation | Complete | README, CHANGELOG, DEVELOPMENT_LOG, Phase 3 scope lock/completion report, Phase 4 Zoom scope lock/completion report, Phase 5 scope lock/completion report, ADR 0009, architecture, testing, SDLC, deployment, and phase docs reviewed or updated | Documentation is current through the Phase 5 completion report; older report-time release wording is labeled historical where retained. |
 | ADR coverage | Complete | 8 ADRs plus `docs/ADR/README.md` index | ADR index is the architecture catalog entry point. |
 | Health dashboard | Complete | `/api/health` and `/admin/health` include integration, e2e workflow, and observability readiness statuses | Health output reports safe statuses only. |
 | Deployment readiness | Blocked | Deployment readiness section below | Production readiness is No-Go. |
@@ -66,12 +66,12 @@ Latest validation results for the current repository state:
 | `pnpm prisma generate` | Passed | Prisma Client generated successfully. |
 | `pnpm typecheck` | Passed | TypeScript validation completed with `tsc --noEmit`. |
 | `pnpm lint` | Passed | ESLint completed. |
-| `pnpm test` | Passed | 41 test files and 367 tests passed for the Phase 5.2 mock-first retrieval checkpoint. |
+| `pnpm test` | Passed | 46 test files and 468 tests passed for the completed Phase 5 mock-first implementation. |
 | `pnpm build` | Passed | Next.js production build completed. |
 | `git diff --check` | Passed | No whitespace errors reported. |
 | Lightweight secret-pattern scan | Passed for touched files | No real secret-shaped values found in touched files. |
-| Test file count | 41 | Repository test files under `src/**/*.test.ts`. |
-| Total test count | 367 | Latest Vitest run across 41 files. |
+| Test file count | 46 | Repository test files under `src/**/*.test.ts`. |
+| Total test count | 468 | Latest Vitest run across 46 files. |
 | Statement coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Branch coverage percentage | Not Yet Measured | No coverage command is configured in `package.json`. |
 | Performance benchmark | Not Yet Measured | No performance benchmark suite is configured yet. |
@@ -173,7 +173,7 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | --- | --- | --- |
 | `README.md` | Complete | Current project summary, validation commands, and documentation index are maintained. |
 | `CHANGELOG.md` | Complete | Official release history through Phase 2 tag `v0.12.0`, with Phase 3 mock-first completion recorded under Unreleased. |
-| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed engineering journal through the Phase 5.2 mock-first checkpoint. |
+| `docs/DEVELOPMENT_LOG.md` | Complete | Detailed engineering journal through Phase 5.7. |
 | `docs/PROJECT_CONSTITUTION.md` | Complete | Authoritative governance baseline. No change required for this documentation-only dashboard. |
 | `docs/TECHNICAL_ARCHITECTURE.md` | Complete | Documents architecture, integration testing, e2e workflow testing, and CI validation boundaries. |
 | `docs/SECURITY_MODEL.md` | Complete | Documents credential, integration, AI, deduplication, audit, integration testing, e2e workflow testing, and readiness security rules. |
@@ -183,6 +183,9 @@ End to end workflow tests do not use live Outlook, live AI providers, production
 | `docs/PHASE_3_TEAMS_SCOPE_LOCK.md` | Complete | Authoritative Teams MVP scope, boundaries, sequence, and 3.7 status. |
 | `docs/PHASE_3_COMPLETION_REPORT.md` | Complete | Mock-first Teams completion evidence and remaining live/release gates. |
 | `docs/PHASE_4_COMPLETION_REPORT.md` | Complete | Mock-first Zoom completion evidence and remaining live/release gates; no release approval. |
+| `docs/PHASE_5_SMS_CALL_SCOPE_LOCK.md` | Complete | Authoritative Twilio MVP scope, boundaries, sequence, and 5.7 status. |
+| `docs/PHASE_5_COMPLETION_REPORT.md` | Complete | Mock-first Twilio completion evidence, corrections made during the phase, and remaining live/ingress/release gates; no merge or release approval. |
+| `docs/ADR/0009-twilio-webhook-validation-and-credential-boundary.md` | Complete | Accepted Twilio dependency, import surface, credential split, and signed-URL decisions. |
 | `docs/TESTING_PLAN.md` | Complete | Documents current automated test layers, e2e workflow testing, CI validation, readiness review validation, and remaining test expansion. |
 | `docs/OBSERVABILITY_PLAN.md` | Complete | Safe observability strategy and gaps. |
 | `docs/OPERATIONS_RUNBOOK.md` | Complete | Operational triage and validation runbook. |
